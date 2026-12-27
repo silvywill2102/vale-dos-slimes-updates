@@ -1,5 +1,5 @@
 {
-  "_regra": "ALINHAMENTO LINK x APK: toda rodada sobe ESTE numero JUNTO com GAME_VERSION, a entrada nova no topo de PATCH_NOTES (index.html) E assets/version.js - os quatro sempre iguais, nunca um sem os outros. E este arquivo que o vigia de atualizacao confere; o version.js e o carimbo que o APK le sem bloqueio de CORS: versao maior publicada = link e APK se atualizam sozinhos ao abrir, ate os dois mostrarem o mesmo numero no selo da tela de abertura.",
-  "date": "26/12/2026",
-  "version": "1.0.29"
+  "_regra": "ALINHAMENTO LINK x APK: toda rodada sobe ESTE numero JUNTO com GAME_VERSION, a entrada nova no topo de PATCH_NOTES (index.html) E assets/version.js - os quatro sempre iguais, nunca um sem os outros. SINCRONIZACAO DIRETA: publicar index.html + assets/version.json + assets/version.js (ideal: assets/ inteiro) na raiz do repositorio publico silvywill2102/vale-dos-slimes-updates, branch main - e de la que o vigia (fim do index.html) confere e baixa a versao nova, sem depender do link publico sincronizar. Versao maior publicada no repositorio = link e APK se atualizam sozinhos ao abrir, sem baixar APK de novo.",
+  "date": "27/12/2026",
+  "version": "1.0.30"
 }

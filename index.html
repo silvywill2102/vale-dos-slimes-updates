@@ -1,7 +1,11 @@
 <!doctype html>
+<!--VALE_VERSION:1.0.31 GAME_VERSION = "1.0.31" "version":"1.0.31" version: 1.0.31-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
+<meta name="vale-version" content="1.0.31" />
+<meta name="version" content="1.0.31" />
+<script>window.__valeVersion="1.0.31";window.GAME_VERSION="1.0.31";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#10160f" />
@@ -17,11 +21,11 @@
 <meta name="apple-mobile-web-app-title" content="Vale dos Slimes" />
 <meta name="application-name" content="Vale dos Slimes" />
 <meta name="description" content="Vale dos Slimes (beta) — RPG de aventura em mundo infinito: sete classes, missões sem fim e mini-chefes. Adicione à tela inicial para jogar pelo ícone, em tela cheia." />
-<link rel="manifest" href="assets/manifest.webmanifest?v=1.0.30" />
+<link rel="manifest" href="assets/manifest.webmanifest?v=1.0.31" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
 <title>Vale dos Slimes · Beta — RPG de mundo infinito</title>
-<link rel="preload" as="image" href="assets/capa-natal.webp?v=1.0.30" />
+<link rel="preload" as="image" href="assets/capa-natal.webp?v=1.0.31" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet" />
@@ -1287,9 +1291,9 @@
     background-image:
       linear-gradient(180deg, rgba(7,11,6,0) 0%, rgba(7,11,6,0) 46%,
         rgba(7,11,6,.30) 60%, rgba(7,11,6,.88) 76%, rgba(7,11,6,.97) 100%),
-      url("assets/capa-natal.webp?v=1.0.30"),
+      url("assets/capa-natal.webp?v=1.0.31"),
       linear-gradient(rgba(7,11,6,.78), rgba(7,11,6,.78)),
-      url("assets/capa-natal.webp?v=1.0.30");
+      url("assets/capa-natal.webp?v=1.0.31");
     background-size: cover, min(100%, 56.25dvh) auto, cover, cover;
     background-position: center, center top, center, center;
     background-repeat: no-repeat;
@@ -1353,9 +1357,9 @@
       background-image:
         linear-gradient(90deg, rgba(7,11,6,0) 0%, rgba(7,11,6,0) 48%,
           rgba(7,11,6,.80) 70%, rgba(7,11,6,.95) 100%),
-        url("assets/capa-natal.webp?v=1.0.30"),
+        url("assets/capa-natal.webp?v=1.0.31"),
         linear-gradient(rgba(7,11,6,.80), rgba(7,11,6,.80)),
-        url("assets/capa-natal.webp?v=1.0.30");
+        url("assets/capa-natal.webp?v=1.0.31");
       background-size: cover, auto 100%, cover, cover;
       background-position: center, left center, center, center;
       align-items: center; justify-content: flex-end;
@@ -2166,7 +2170,7 @@
   setTimeout(showBootProblem, 9000);
 })();
 </script>
-<script src="assets/three.min.js?v=1.0.30"></script>
+<script src="assets/three.min.js?v=1.0.31"></script>
 <script>
 (function () {
   "use strict";
@@ -16170,13 +16174,22 @@
      assets/version.json: é ele que o vigia de atualização (fim da
      página) confere para o link e o APK pegarem a correção sozinhos,
      sem sincronizar na mão e sem reinstalar. Nunca reuse um número. */
-  var GAME_VERSION = "1.0.30";
+  var GAME_VERSION = "1.0.31";
   /* Pontes para o vigia de atualização (script no fim da página):
      versão em execução, estado atual e salvar antes de recarregar. */
   window.__valeVersion = GAME_VERSION;
   window.__valeState = function () { return state; };
   window.__valeSaveNow = function () { try { saveGame(true, true); } catch (e) {} };
   var PATCH_NOTES = [
+    { version: "1.0.31", date: "27/12/2026",
+      title: "\U0001F527 Sincronização direta consertada — o APK acha a versão nova",
+      fixes: [
+        "\U0001F50D CAUSA ACHADA E CORRIGIDA: o APK lia só o começo do arquivo publicado procurando o marcador de versão, mas o marcador ficava quase 1 MB para dentro da página — por isso ele respondia “sem marcador de versão” no GitHub e no jsDelivr e mantinha a versão guardada, mesmo com a nova publicada certinha no repositório. Agora o marcador fica nas PRIMEIRAS linhas da página (e no topo dos arquivos de versão), em vários formatos, para qualquer rota encontrar na hora.",
+        "\U0001F504 SINCRONIZA DIRETO DE VERDADE: publicada esta versão no repositório, o APK confere, encontra o marcador, baixa e aplica sozinho ao abrir — ou na hora pelo botão ⬆ Atualizar do APK e pelo 🔄 Puxar atualização da nuvem aqui dentro. Sem baixar APK de novo e sem perder o save; nunca volta para versão antiga.",
+        "\U0001F6E3️ MAIS ROTAS RESERVA: além do GitHub direto e do jsDelivr, o vigia agora pergunta também no Statically e no githack (espelhos do mesmo repositório) antes das rotas antigas, e fica sempre com a MAIOR versão que responder. Uma rota fora do ar não trava mais a atualização.",
+        "\U0001F3F7️ Confira no selo da tela de abertura: “Beta · versão 1.0.31 · link e APK alinhados ✓”. Se o seu APK ainda mostra a 1.0.29 guardada, toque em ⬆ Atualizar: com o marcador no topo, ele tem que encontrar esta 1.0.31 e puxar sozinho."
+      ],
+      news: [] },
     { version: "1.0.30", date: "27/12/2026",
       title: "🔄 Sincronização direta + 🎨 upgrade gráfico e texturas arrumadas",
       fixes: [
@@ -36559,8 +36572,10 @@
   var SYNC_REPO = "silvywill2102/vale-dos-slimes-updates";
   var CLOUD_BASES = [
     "https://raw.githubusercontent.com/" + SYNC_REPO + "/main/",
-    "https://silvywill2102.github.io/vale-dos-slimes-updates/",
     "https://cdn.jsdelivr.net/gh/" + SYNC_REPO + "@main/",
+    "https://cdn.statically.io/gh/" + SYNC_REPO + "/main/",
+    "https://raw.githack.com/" + SYNC_REPO + "/main/",
+    "https://silvywill2102.github.io/vale-dos-slimes-updates/",
     "https://muse.ai/s/prototipo-de-rpg-pixel-fd72xo26z3xlb/" +
       "7ogXpglVjJUZdfQCBQSh6lz0h-l1dF41n0j4k0J7TMo/",
     "https://muse.ai/s/prototipo-de-rpg-pixel-fd72xo26z3xlb/"
@@ -36583,6 +36598,20 @@
       if (na !== nb) return na > nb ? 1 : -1;
     }
     return 0;
+  }
+  /* Versao de uma pagina baixada: marcador do topo (primeiras
+     linhas, e ele que o APK le), GAME_VERSION e nota do topo tem
+     que ser TODOS o mesmo numero; qualquer divergencia = pagina
+     pela metade, nao entra. */
+  function pageVersionOf(html) {
+    var marks = [];
+    var re = /VALE_VERSION[:=]\s*(\d+\.\d+\.\d+)|GAME_VERSION\s*=\s*"(\d+\.\d+\.\d+)"/g, m;
+    while ((m = re.exec(html)) !== null) marks.push(m[1] || m[2]);
+    if (!marks.length) return null;
+    for (var i = 1; i < marks.length; i++) {
+      if (marks[i] !== marks[0]) return null;
+    }
+    return marks[0];
   }
   function currentVersion() {
     if (window.__valeVersion) return String(window.__valeVersion);
@@ -37019,9 +37048,8 @@
           kb + " baixados · aqui dentro do APK, sem baixar APK de novo " +
           "e sem perder o save.", pct);
       }, cross).then(function (html) {
-        var m = html.match(/GAME_VERSION\s*=\s*"(\d+\.\d+\.\d+)"/);
         var nm = html.match(/PATCH_NOTES\s*=\s*\[\s*\{\s*version:\s*"(\d+\.\d+\.\d+)"/);
-        var pageVersion = m ? m[1] : null;
+        var pageVersion = pageVersionOf(html);
         var noteVersion = nm ? nm[1] : null;
         if (!pageVersion || cmpVer(pageVersion, current) <= 0 ||
             pageVersion !== version || noteVersion !== version) {
@@ -37228,8 +37256,7 @@
               kb + " baixados · sozinho, sem baixar o APK de novo " +
               "e sem perder o save.", pct);
           }).then(function (html) {
-          var m = html.match(/GAME_VERSION\s*=\s*"(\d+\.\d+\.\d+)"/);
-          var pageVersion = m ? m[1] : null;
+          var pageVersion = pageVersionOf(html);
           /* TUDO JUNTO: só troca quando página, nota no topo e
              versão publicada são o MESMO número. Publicação pela
              metade (HTML novo, notas/version.json atrasados, ou o

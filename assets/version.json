@@ -1,0 +1,5 @@
+{
+  "_regra": "ALINHAMENTO LINK x APK: toda rodada sobe ESTE numero JUNTO com GAME_VERSION, a entrada nova no topo de PATCH_NOTES (index.html) E assets/version.js - os quatro sempre iguais, nunca um sem os outros. E este arquivo que o vigia de atualizacao confere; o version.js e o carimbo que o APK le sem bloqueio de CORS: versao maior publicada = link e APK se atualizam sozinhos ao abrir, ate os dois mostrarem o mesmo numero no selo da tela de abertura.",
+  "date": "26/12/2026",
+  "version": "1.0.29"
+}

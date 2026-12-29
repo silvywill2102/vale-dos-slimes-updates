@@ -1,11 +1,11 @@
 <!doctype html>
-<!--VALE_VERSION:1.0.33 GAME_VERSION = "1.0.33" "version":"1.0.33" version: 1.0.33-->
+<!--VALE_VERSION:1.0.34 GAME_VERSION = "1.0.34" "version":"1.0.34" version: 1.0.34-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="vale-version" content="1.0.33" />
-<meta name="version" content="1.0.33" />
-<script>window.__valeVersion="1.0.33";window.GAME_VERSION="1.0.33";</script>
+<meta name="vale-version" content="1.0.34" />
+<meta name="version" content="1.0.34" />
+<script>window.__valeVersion="1.0.34";window.GAME_VERSION="1.0.34";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#10160f" />
@@ -21,11 +21,11 @@
 <meta name="apple-mobile-web-app-title" content="Vale dos Slimes" />
 <meta name="application-name" content="Vale dos Slimes" />
 <meta name="description" content="Vale dos Slimes (beta) — RPG de aventura em mundo infinito: sete classes, missões sem fim e mini-chefes. Adicione à tela inicial para jogar pelo ícone, em tela cheia." />
-<link rel="manifest" href="assets/manifest.webmanifest?v=1.0.33" />
+<link rel="manifest" href="assets/manifest.webmanifest?v=1.0.34" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
 <title>Vale dos Slimes · Beta — RPG de mundo infinito</title>
-<link rel="preload" as="image" href="assets/capa-ano-novo.svg?v=1.0.33" />
+<link rel="preload" as="image" href="assets/capa-ano-novo.svg?v=1.0.34" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet" />
@@ -42,8 +42,8 @@
   #stage { position: absolute; inset: 0; }
   [hidden] { display: none !important; }
   #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; touch-action: none; cursor: grab; }
-  /* Neve do tema de Natal: sobre o mundo, sob HUD/controles, sem capturar toque */
-  #natalSnow { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 3; pointer-events: none; }
+  /* Fogos de Ano Novo: sobre o mundo, sob HUD/controles, sem capturar toque */
+  #anoNovoFogos { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 3; pointer-events: none; }
   #game:active { cursor: grabbing; }
   #game3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
 
@@ -1295,9 +1295,9 @@
     background-image:
       linear-gradient(180deg, rgba(5,9,20,0) 0%, rgba(5,9,20,0) 46%,
         rgba(5,9,20,.30) 60%, rgba(5,9,20,.88) 76%, rgba(5,9,20,.97) 100%),
-      url("assets/capa-ano-novo.svg?v=1.0.33"),
+      url("assets/capa-ano-novo.svg?v=1.0.34"),
       linear-gradient(rgba(5,9,20,.78), rgba(5,9,20,.78)),
-      url("assets/capa-ano-novo.svg?v=1.0.33");
+      url("assets/capa-ano-novo.svg?v=1.0.34");
     background-size: cover, min(100%, 56.25dvh) auto, cover, cover;
     background-position: center, center top, center, center;
     background-repeat: no-repeat;
@@ -1361,9 +1361,9 @@
       background-image:
         linear-gradient(90deg, rgba(5,9,20,0) 0%, rgba(5,9,20,0) 48%,
           rgba(5,9,20,.80) 70%, rgba(5,9,20,.95) 100%),
-        url("assets/capa-ano-novo.svg?v=1.0.33"),
+        url("assets/capa-ano-novo.svg?v=1.0.34"),
         linear-gradient(rgba(5,9,20,.80), rgba(5,9,20,.80)),
-        url("assets/capa-ano-novo.svg?v=1.0.33");
+        url("assets/capa-ano-novo.svg?v=1.0.34");
       background-size: cover, auto 100%, cover, cover;
       background-position: center, left center, center, center;
       align-items: center; justify-content: flex-end;
@@ -1629,10 +1629,10 @@
         <div><b>Drops temáticos:</b> cada monstro só derruba coisas dele mesmo — slime dá gel/núcleo, lobo dá pele/presa, aranha dá seda/veneno, esqueleto dá osso/crânio, escorpião dá ferrão/carapaça, yeti dá pele/cristal de gelo, elemental dá essência de fogo… Equipamento de monstro também é temático dele. Poções, moedas e XP continuam como recompensa geral.</div>
         <div><b>Monstros (26 tipos):</b> slimes, goblins, lobos, javalis que investem, cobras e sapos venenosos, escorpiões do deserto, harpias voadoras, bruxas que atiram magia, ursos, ogros, trolls, yetis da neve, cavaleiros caídos, elementais de fogo, golems, <b>zumbis</b> que se regeneram, <b>ents</b> (árvores vivas que enraízam você), <b>bandidos de máscara</b> que roubam moedas e fogem feridos, <b>corvos sombrios</b> que mergulham, <b>salamandras ígneas</b> que cospem fogo e <b>raposas astutas</b> que esquivam — cada bioma tem os seus, e longe da vila eles ficam mais fortes. O Necromante pode erguer qualquer um deles, em horda de até 3!</div>
         <div><b>👑 Mini-chefes:</b> algumas áreas têm um dono — Rei dos Bandidos, Ent Ancião, Escorpião Imperador, Yeti Rei, Zumbi Lorde e Golem Ancestral. São bem maiores, têm nome, nível e barra próprios, habilidade especial telegrafada (anel vermelho = saia daí!), fúria com vida baixa e <b>drop único temático garantido</b>. Aparecem no minimapa quando descobertos e voltam depois de 15 minutos. O Necromante pode erguer o mini-chefe derrotado (×1, custa mais mana).</div>
-        <div><b>🌀 Eventos:</b> de tempos em tempos um evento surge no mapa, anunciado com barra de tempo, seta e minimapa: <b>portal de masmorra</b> (salas de pedra, mobs, chefe no fundo e baú com tesouro — se o tempo acabar lá dentro, você não perde nada: saia pelo portal quando quiser), invasão de monstros, slimes de ouro e caçada a mini-chefe. A recompensa acompanha seu nível. <b>🎄 No Natal</b> (dezembro até 6 de janeiro) o Vale entra no tema: cartaz de Natal na abertura, neve caindo, árvore com presentes nas cidades, slimes de gorro, luzinhas nas pontes e o evento <b>Slimes de Natal</b> — derrote os slimes de gorro e ganhe moedas, XP e um presente garantido.</div>
+        <div><b>🌀 Eventos:</b> de tempos em tempos um evento surge no mapa, anunciado com barra de tempo, seta e minimapa: <b>portal de masmorra</b> (salas de pedra, mobs, chefe no fundo e baú com tesouro — se o tempo acabar lá dentro, você não perde nada: saia pelo portal quando quiser), invasão de monstros, slimes de ouro e caçada a mini-chefe. A recompensa acompanha seu nível. <b>🎆 No Ano Novo</b> (até 6 de janeiro de 2027) o Natal acabou e o Vale entra na virada: cartaz de Ano Novo na abertura, fogos periódicos no céu das cidades, bandeirinhas festivas nas praças, slimes de chapéu de festa e o evento <b>🎆 Slimes da Virada</b> — derrote os slimes dourados e prateados de chapéu de festa e ganhe o presente da virada: moedas, XP, poções, essência festiva, confete e chance de item raro. Eles também derrubam confete e essência festiva, e a alma deles conta para o Necromante como slime elite.</div>
         <div><b>💬 Mundo vivo (MMORPG local):</b> aventureiros de todas as classes andam pelas cidades, conversam, têm lojinhas na praça e lutam com monstros no mapa — nome, nível e classe sobre a cabeça. Toque em <b>💬 MUNDO</b> para o chat do mundo, convidar alguém para o <b>grupo</b> (+5% XP, ajuda no combate), entrar/criar <b>guilda</b> (+5% XP) e ver o <b>ranking</b>. Eventos e mini-chefes são anunciados no chat. É um mundo local do jogo, sem internet — a quantidade de aventureiros transitando você controla em <b>Mostrar aventureiros: Todos / Poucos / Esconder excesso</b> (Configurações ou aqui no 💬 MUNDO), sem mexer na qualidade gráfica.</div>
         <div><b>🍀 Sorte:</b> cada ponto vale +0,9% de crítico, +1,8% de moedas e XP, +2,5% de chance de drop, +3,2% de equipamento, chance de drop extra, mais elites e variantes elementais no mapa, raridade maior e bônus na fusão do Sucateiro. <b>Sorte de equipamento e encantamento também conta</b> (cada 8% = 1 ponto), junto com habilidades de sorte e subclasse — tudo num placar só, mostrado em ⭐ ATRIBUTOS. A Sorte aumenta a chance de cair drop sem distorcer a tabela do mob: item raro continua raro, só cai mais vezes no total.</div>
-        <div><b>Cidades e zona segura:</b> a Vila dos Slimes é cercada, com portões e placa — <b>dentro dela nenhum mob entra nem ataca</b>; se um monstro te perseguir até a entrada, ele para na cerca e volta. Explorando longe, você descobre <b>novas cidades</b> geradas pelo mapa (deserto, neve, pântano…), cada uma com nome, casas, praça, mercadora, ferreiro, curandeira e guarda — todas zonas seguras, marcadas no minimapa depois de descobertas. Entre as cidades, os mobs são mais fortes!</div>
+        <div><b>Cidades e zona segura:</b> a Vila dos Slimes é cercada, com portões e placa — <b>dentro dela nenhum mob entra nem ataca</b>; se um monstro te perseguir até a entrada, ele para na cerca e volta. Explorando longe, você descobre <b>novas cidades</b> geradas pelo mapa (deserto, neve, pântano…) — agora bem mais espaçadas, viagem de verdade entre uma e outra —, cada uma com nome, casas, praça, mercadora, ferreiro, curandeira e guarda, todas zonas seguras e marcadas no minimapa depois de descobertas (cidade já descoberta nunca some). Entre as cidades, os mobs são mais fortes!</div>
         <div><b>Vila viva:</b> além do Ancião Bram, fale com o ferreiro Dario (comprar e melhorar armas), a mercadora Lia (poções e equipamentos), a curandeira Mira (cura total), o guarda Rurik e os aldeões.</div>
         <div><b>🏆 Conquistas, skins e ★ Mestria:</b> toque em <b>🏆 CONQUISTAS</b> (ou na pausa) para ver progresso e recompensas de combate, níveis, missões, exploração, raridades, fusões, almas e espíritos — vale retroativo ao que você já fez. Algumas conquistas desbloqueiam <b>skins próprias da sua classe</b> (só visual, sem capa): armadura/robe em camadas, ornamentos, brilho e arma combinando — equipe ou volte ao padrão no painel. E em <b>👤 APARÊNCIA</b> (na criação, na pausa, no cartão do personagem e no painel de skins) você escolhe tom de pele, estilo e cor do cabelo, cor dos olhos, rosto (barba, bigode, cicatriz, maquiagem, sardas…) e cor principal da roupa, com prévia girando; fica salvo por personagem e combina com a skin equipada. Ao chegar ao <b>nível 100</b>, abre a <b>★ MESTRIA</b>: escolha uma <b>subclasse</b> da sua classe e volte ao <b>★ Mestria Nv. 1</b> <b>sem perder nada</b> — equipamento, mochila, moedas, atributos, habilidades, conquistas, skins e estatísticas ficam iguais, e a nova progressão é própria: curva de XP mais exigente, <b>+5 pontos de atributo por nível</b> e escolha de habilidade de mestria nos níveis 10, 20, 30… Mobs e drops acompanham sua força total.</div>
         <div><b>Configurações:</b> botão ⚙ — volume, gráficos <b>⚡ DESEMPENHO × ✨ QUALIDADE</b> (Desempenho deixa leve para celular antigo; Qualidade capricha no visual; só muda se <b>você</b> trocar e fica salvo), tamanho e transparência dos controles, <b>🎨 Gráfico 3.0 (prévia)</b> liga/desliga para comparar antes × depois, <b>zoom da câmera</b>, vibração, minimapa e números de dano.</div>
@@ -8053,9 +8053,8 @@ three/build/three.module.js:
   });
   var well = { x: 15.5 * TILE, y: 17.5 * TILE };
   addSolid(well.x - 24, well.y - 14, 48, 34);
-  // tronco da árvore de Natal da praça (só na época): ninguém atravessa
-  if (typeof natalAtivo === "function" && natalAtivo())
-    addSolid(18.8 * TILE - 13, 16.9 * TILE - 6, 26, 20);
+  // Bandeirinhas de Ano Novo da praça: postes finos e faixas no alto,
+  // sem colisão — ninguém fica preso na decoração da virada.
   var pond = { x: 26.5 * TILE, y: 32.5 * TILE, rx: 3.4 * TILE, ry: 2.2 * TILE };
   addSolid(pond.x - pond.rx + 14, pond.y - pond.ry + 16, pond.rx * 2 - 28, pond.ry * 2 - 26);
 
@@ -8073,7 +8072,7 @@ three/build/three.module.js:
   /* ---- Cidades: zonas seguras delimitadas, geradas pelo mapa infinito ----
      A vila inicial e novas cidades longe daqui: cerca com portões, praça,
      casas, NPCs e a regra de ouro — nenhum mob hostil entra nem ataca dentro. */
-  var CITY_CELL = 115; // uma cidade potencial a cada ~115 tiles
+  var CITY_CELL = 115; // grade das cidades (posição/id estáveis p/ o save)
   var INITIAL_CITY = { id: "vila", name: "Vila dos Slimes", tx: 15.5, ty: 19.5, r: 18, biome: "campo", initial: true };
   var CITY_NAMES = {
     campo:    ["Vale", "Colina", "Prado", "Riacho", "Campina"],
@@ -8088,18 +8087,26 @@ three/build/three.module.js:
   function cityInCell(cx, cy) {
     if (cityCacheSeed !== worldSeed) { cityCache = {}; cityCacheSeed = worldSeed; }
     var key = cx + "," + cy;
-    if (key in cityCache) return cityCache[key];
+    // cidade já descoberta NUNCA some na redução de vilas (1.0.34):
+    // quem o jogador já achou continua no mesmo lugar, com ancião e
+    // placa no mapa; só as não descobertas ficam mais espaçadas.
+    var discovered = (typeof player !== "undefined" && player && player.cities)
+      ? player.cities["c" + cx + "_" + cy] : null;
+    if (key in cityCache && (cityCache[key] || !discovered)) return cityCache[key];
     var city = null;
-    if (seedHash(cx, cy, 301) > 0.2) { // ~80% das células têm cidade
+    if (discovered || seedHash(cx, cy, 301) > 0.62) { // ~38% das células (antes ~80%): vilas bem mais espaçadas
       var tx = cx * CITY_CELL + 30 + seedHash(cx, cy, 302) * 55;
       var ty = cy * CITY_CELL + 30 + seedHash(cx, cy, 303) * 55;
       var dvx = tx - VILLAGE.x, dvy = ty - VILLAGE.y;
-      if (Math.sqrt(dvx * dvx + dvy * dvy) > 80) { // longe da vila inicial
+      if (discovered || Math.sqrt(dvx * dvx + dvy * dvy) > 80) { // longe da vila inicial (descoberta fica onde estava)
         var biome = biomeAt(Math.round(tx), Math.round(ty));
         var names = CITY_NAMES[biome] || CITY_NAMES.campo;
         var name = names[Math.floor(seedHash(cx, cy, 304) * names.length)] + " " +
                    CITY_SUFFIX[Math.floor(seedHash(cx, cy, 305) * CITY_SUFFIX.length)];
-        city = { id: "c" + cx + "_" + cy, name: name, tx: tx, ty: ty,
+        city = { id: "c" + cx + "_" + cy,
+                 name: discovered && discovered.name ? discovered.name : name,
+                 tx: discovered && isFinite(discovered.tx) ? discovered.tx : tx,
+                 ty: discovered && isFinite(discovered.ty) ? discovered.ty : ty,
                  r: 12.5 + seedHash(cx, cy, 306) * 2, biome: biome, cx: cx, cy: cy };
       }
     }
@@ -8963,6 +8970,9 @@ three/build/three.module.js:
     essencia_terra: { name: "Essência da Terra", type: "material", icon: "fragmento", rarity: "incomum", sell: 36, heal: 18, desc: "Pedra morna de um mob da terra. Use para +18 de vida ou funda num item de resistência." },
     essencia_sombra: { name: "Essência das Sombras", type: "material", icon: "frasco", rarity: "raro", sell: 52, buffAtk: 9, buffDur: 55, desc: "Névoa escura que sussurra. Use para +9 de ataque por 55s ou funda num item de dreno." },
     cinza_elemental: { name: "Cinzas do Elemental", type: "material", icon: "cinza", rarity: "incomum", sell: 36, heal: 12, desc: "Cinzas ainda mornas do elemental de fogo. Venda por 36 moedas ou funda numa arma de fogo." },
+    /* drops da virada: só dos Slimes da Virada e do presente do evento */
+    essencia_festiva: { name: "Essência Festiva", type: "material", icon: "essencia", rarity: "raro", sell: 66, buffAtk: 9, buffDur: 60, desc: "Faísca dourada dos fogos da virada, ainda estalando. Use para +9 de ataque por 60s, venda por 66 moedas ou funda (Sucateiro) num item de fogo/sorte." },
+    confete_virada: { name: "Confete da Virada", type: "material", icon: "confete", rarity: "incomum", sell: 26, heal: 14, desc: "Confete colorido que caiu dos slimes de chapéu de festa. Use para +14 de vida (festa também cura), venda por 26 moedas ou funda num amuleto da sorte." },
     /* itens ÚNICOS: só nascem da fusão de drops temáticos do Sucateiro */
     adaga_presosso: { name: "Adaga Presa-e-Osso", type: "equip", slot: "weapon", icon: "dagger", rarity: "unico", sell: 150, atk: 13, crit: 8, effect: { type: "sangramento", value: 3 }, desc: "Presa de fera amarrada num cabo de osso. Ataque +13, Crítico +8%. Efeito único: sangramento." },
     lanca_presa: { name: "Lança da Presa Selvagem", type: "equip", slot: "weapon", icon: "dagger", rarity: "unico", sell: 170, atk: 16, crit: 6, speed: 8, effect: { type: "sangramento", value: 4 }, desc: "Presa enorme na ponta de um cabo de osso. Ataque +16, Crítico +6%, Velocidade +8. Efeito único: sangramento forte." },
@@ -11793,7 +11803,9 @@ three/build/three.module.js:
     fogo:    { slime: ["#ffb03c", "#e86a2e", "#7a2e12"], goblinSkin: "#c97a4a", label: "" },
     gelo:    { slime: ["#d8f2fc", "#a8d8ec", "#4d7a96"], goblinSkin: "#b8d4de", label: "" },
     veneno:  { slime: ["#a8e86a", "#6db83d", "#33521a"], goblinSkin: "#8ab85e", label: "" },
-    sombra:  { slime: ["#8a7ab8", "#5d4d8a", "#241a3d"], goblinSkin: "#7a6d96", label: "" }
+    sombra:  { slime: ["#8a7ab8", "#5d4d8a", "#241a3d"], goblinSkin: "#7a6d96", label: "" },
+    ouro:    { slime: ["#ffe89a", "#e8b93c", "#8a6210"], goblinSkin: "#d8b96a", label: "Dourado " },
+    prata:   { slime: ["#f4f6f8", "#c9d2dc", "#6b7684"], goblinSkin: "#c9d2dc", label: "Prateado " }
   };
   var MOB_TYPES = {
     slime:     { name: "Slime", hp: 30, atk: 6, speed: 62, xp: 14, coins: 4, r: 14, sight: 148, windup: 0.42, atkCd: 1.05, reach: 56, burst: "#6d9a4a",
@@ -12277,13 +12289,13 @@ three/build/three.module.js:
       floor: "#524a3e", floorAlt: "#494237", wall: "#322a20", wallTop: "#473b2a", accent: "#ffd75e" }
   ];
   var eventSeq = 0;
-  /* Tema de Natal: dezembro inteiro e até 6 de janeiro (pela data do
-     aparelho). Cartaz na tela inicial, neve caindo, árvore com
-     presentes nas cidades, slimes de gorro, guirlanda de luzinhas nas
-     pontes e o evento Slimes de Natal na rotação dos eventos. */
-  function natalAtivo() {
-    var d = new Date(), m = d.getMonth();
-    return m === 11 || (m === 0 && d.getDate() <= 6);
+  /* Ano Novo no Vale (Natal encerrado na 1.0.34): tema e evento da
+     virada valem até 06/01/2027 inclusive, pela data do aparelho.
+     Depois disso somem sozinhos — fogos, bandeirinhas, chapéu de
+     festa nos slimes e o evento saem da rotação, que volta ao
+     normal. O cartaz de Ano Novo da tela inicial fica. */
+  function anoNovoAtivo() {
+    return Date.now() < new Date(2027, 0, 7).getTime();
   }
   function eventTier() { return clamp(1 + Math.floor(effLevel() / 12), 1, 5); }
   function findEventPos(minTiles, maxTiles) {
@@ -12304,8 +12316,8 @@ three/build/three.module.js:
   function startWorldEvent(forcedType) {
     if (worldEvent || dungeon || state !== "playing") return false;
     var types = ["masmorra", "invasao", "tesouro", "cacada"];
-    if (natalAtivo()) types.push("natal", "natal"); // evento de Natal em destaque na época
-    var type = forcedType && (types.indexOf(forcedType) >= 0 || forcedType === "natal")
+    if (anoNovoAtivo()) types.push("virada", "virada"); // 🎆 Slimes da Virada em destaque na época
+    var type = forcedType && types.indexOf(forcedType) >= 0
       ? forcedType : types[Math.floor(Math.random() * types.length)];
     var tier = eventTier();
     var pos = findEventPos(type === "masmorra" ? 24 : 20, type === "masmorra" ? 40 : 34);
@@ -12336,20 +12348,24 @@ three/build/three.module.js:
         enemies.push(slime); ev.spawned++;
       }
       ev.goal = ev.spawned;
-    } else if (type === "natal") {
-      ev.name = "Slimes de Natal"; ev.icon = "🎄";
-      ev.goal = 6; ev.remaining = ev.total = 240;
-      for (var ni = 0; ni < 6; ni++) {
-        var na = ni / 6 * Math.PI * 2;
-        var nx = pos.x + Math.cos(na) * 90, ny = pos.y + Math.sin(na) * 90;
-        var nland = nearestLandPos(nx, ny, 10, true);
-        if (!nland) continue;
-        var nslime = spawnEnemy("slime", nland.x, nland.y, { elite: true });
-        nslime.eventTag = ev.id; nslime.natal = true;
-        nslime.coins = Math.round(nslime.coins * 5);
-        nslime.xp = Math.round(nslime.xp * 0.9);
-        nslime.name = "Slime de Natal";
-        enemies.push(nslime); ev.spawned++;
+    } else if (type === "virada") {
+      ev.name = "Slimes da Virada"; ev.icon = "🎆";
+      ev.goal = 7; ev.remaining = ev.total = 240;
+      for (var vi = 0; vi < 7; vi++) {
+        var va = vi / 7 * Math.PI * 2;
+        var vx = pos.x + Math.cos(va) * 95, vy = pos.y + Math.sin(va) * 95;
+        var vland = nearestLandPos(vx, vy, 10, true);
+        if (!vland) continue;
+        var vslime = spawnEnemy("slime", vland.x, vland.y, { elite: true });
+        vslime.eventTag = ev.id; vslime.virada = true;
+        vslime.element = null; // dourado/prateado puro, sem variante elemental por cima
+        vslime.prata = vi % 2 === 1;
+        vslime.golden = !vslime.prata;
+        vslime.tint = vslime.prata ? "prata" : "ouro";
+        vslime.coins = Math.round(vslime.coins * 6);
+        vslime.xp = Math.round(vslime.xp * 1.0);
+        vslime.name = vslime.prata ? "Slime Prateado da Virada" : "Slime Dourado da Virada";
+        enemies.push(vslime); ev.spawned++;
       }
       ev.goal = ev.spawned;
     } else { // cacada
@@ -12363,6 +12379,7 @@ three/build/three.module.js:
       if (!player.bossesSeen) player.bossesSeen = {};
     }
     worldEvent = ev;
+    if (type === "virada") { launchFogos(2); sfx.virada(); } // fogos estouram no céu anunciando a festa
     chatAdd(null, ev.icon + " EVENTO: " + ev.name + " surgiu no mapa! Siga a seta roxa.", true);
     showBanner(ev.icon + " EVENTO: " + ev.name.toUpperCase() + "!");
     showToast("Siga a seta " + ev.icon + " no topo da tela — você tem " +
@@ -12386,13 +12403,28 @@ three/build/three.module.js:
       showBanner("★ EVENTO COMPLETO! +" + coins + " moedas");
       showToast(ev.name + " concluído: +" + coins + " moedas e +" + xp + " XP!", "good");
       gainXp(xp);
-      if (ev.type === "natal" || Math.random() < 0.55 + ev.tier * 0.08) {
+      if (ev.type === "virada") {
+        // presente da virada garantido: poções + essência festiva +
+        // confete, escalando com o tier do evento (nível/Sorte já
+        // entram nas moedas/XP acima e na chance do item abaixo)
+        launchFogos(3); sfx.virada(); // comemoração no céu ao completar
+        addToBag("potion", 2 + ev.tier);
+        addToBag("pocao_maior", 1);
+        if (hasMana()) addToBag("pocao_mana", 1 + (ev.tier >= 3 ? 1 : 0));
+        addToBag("essencia_festiva", 1 + (ev.tier >= 4 ? 1 : 0));
+        addToBag("confete_virada", 2 + ev.tier);
+        showToast("🎆 Presente da virada: poções, essência festiva e confete na mochila!", "rare");
+      }
+      var itemChance = ev.type === "virada"
+        ? Math.min(0.95, 0.55 + ev.tier * 0.08 + luckScore() * 0.01)
+        : 0.55 + ev.tier * 0.08;
+      if (Math.random() < itemChance) {
         var pool = ["sword_iron", "armor_leather", "bow_hunter", "staff_oak", "dagger",
                     "ring_luck", "amulet_hunter", "boots_swift", "helm_iron", "shield_wood"];
         var itemId = pool[Math.floor(Math.random() * pool.length)];
         var inst = rollEquipment(itemId, true, { elite: ev.tier >= 3, bonus: 3 + ev.tier });
         player.bagItems.push(inst); noteItemRarity(inst);
-        showToast((ev.type === "natal" ? "🎁 Presente de Natal: " : "🎁 Recompensa: ") +
+        showToast((ev.type === "virada" ? "🎁 Item da virada: " : "🎁 Recompensa: ") +
           instName(inst) + " (" + RARITIES[inst.rarity].name + ")!", "rare");
       }
       sfx.level(); updateHud();
@@ -12751,6 +12783,15 @@ three/build/three.module.js:
     "alguém pra masmorra quando o portal abrir?",
     "guilda recrutando! benefício de XP pra todo mundo"
   ];
+  var ADV_CHAT_ANO_NOVO = [
+    "feliz ano novo, Vale! 🎆 que 2027 traga drop raro pra todo mundo",
+    "viu os slimes dourados da virada? de chapéu de festa!",
+    "fogos na praça de novo hoje à noite, quem vem? 🎇",
+    "meta de 2027: subir de nível e não apanhar de slime kkk",
+    "confete da virada na mochila rende bem na venda, testem",
+    "feliz 2027! a vila tá toda de bandeirinha e luzinha ✨",
+    "quem completar Slimes da Virada ganha presente, bora grupo?"
+  ];
   var ADV_BUBBLES = ["oi!", "bora caçar?", "viu o evento?", "preciso de poção",
     "que drop bom!", "cuidado aí fora", "subi de nível!", "minha loja tá aberta",
     "grupo?", "esse mob é forte", "kkk", "boa sorte!"];
@@ -12927,7 +12968,10 @@ three/build/three.module.js:
       if (chatTimer <= 0) {
         chatTimer = rand(24, 48);
         var talker = adventurers[Math.floor(Math.random() * adventurers.length)];
-        if (talker && talker !== partyMember) chatAdd(talker, ADV_CHAT[Math.floor(Math.random() * ADV_CHAT.length)]);
+        if (talker && talker !== partyMember) {
+          var chatPool = anoNovoAtivo() && Math.random() < 0.45 ? ADV_CHAT_ANO_NOVO : ADV_CHAT;
+          chatAdd(talker, chatPool[Math.floor(Math.random() * chatPool.length)]);
+        }
       }
       if (chatReplyT > 0) {
         chatReplyT -= dt;
@@ -13008,7 +13052,9 @@ three/build/three.module.js:
           a.ty = (city ? city.ty * TILE : a.homeY) + Math.sin(ang) * rr;
           a.stateT = rand(4, 9);
           if (Math.random() < 0.3) { a.state = "chat"; a.stateT = rand(2.4, 5); a.moving = false;
-            a.bubble = ADV_BUBBLES[Math.floor(Math.random() * ADV_BUBBLES.length)]; a.bubbleT = 3.2; }
+            a.bubble = anoNovoAtivo() && Math.random() < 0.4
+              ? ["feliz ano novo! 🎆", "feliz 2027! ✨", "viu os fogos?", "slime de chapéu!"][Math.floor(Math.random() * 4)]
+              : ADV_BUBBLES[Math.floor(Math.random() * ADV_BUBBLES.length)]; a.bubbleT = 3.2; }
         }
       }
       if (a.foe && (a.foe.dead || a.foe.ambushHidden)) a.foe = null;
@@ -13491,7 +13537,9 @@ three/build/three.module.js:
   setInterval(function () {
     if (settings.musicVol <= 0 || !soundOn || state === "dead") return;
     var scale = [262, 294, 330, 392, 440, 523, 587];
-    var seq = [0, 2, 4, 3, 5, 4, 2, 1, 0, 2, 3, 4, 6, 5, 4, 2];
+    var seq = (typeof anoNovoAtivo === "function" && anoNovoAtivo())
+      ? [4, 5, 6, 5, 4, 6, 4, 2, 4, 5, 6, 4, 5, 4, 2, 4] // clima festivo da virada
+      : [0, 2, 4, 3, 5, 4, 2, 1, 0, 2, 3, 4, 6, 5, 4, 2];
     var f = scale[seq[musicStep % seq.length]]; musicStep++;
     try {
       if (!audioCtx) return; // só depois do primeiro toque (regra do navegador)
@@ -13516,7 +13564,13 @@ three/build/three.module.js:
     potion: function () { [520, 700, 920].forEach(function(f,i){ setTimeout(function(){ beep(f,.1,"triangle",.05); }, i*70); }); },
     sell: function () { [1180, 880, 1320].forEach(function(f,i){ setTimeout(function(){ beep(f,.09,"square",.04); }, i*65); }); },
     rare: function () { [880, 1174, 1568].forEach(function(f,i){ setTimeout(function(){ beep(f,.16,"triangle",.06); }, i*100); }); },
-    quest: function () { [784, 1046].forEach(function(f,i){ setTimeout(function(){ beep(f,.13,"triangle",.06); }, i*110); }); }
+    quest: function () { [784, 1046].forEach(function(f,i){ setTimeout(function(){ beep(f,.13,"triangle",.06); }, i*110); }); },
+    fogos: function () { // estouro de fogos: sobe, estala e cai em fagulhas
+      beep(320, .32, "sine", .035, 720);
+      setTimeout(function () { beep(1180, .16, "square", .028, -760); }, 300);
+      setTimeout(function () { beep(1568, .2, "triangle", .03, -900); }, 380);
+    },
+    virada: function () { [659, 784, 988, 1319, 1568].forEach(function(f,i){ setTimeout(function(){ beep(f,.16,"triangle",.055); }, i*95); }); }
   };
 
   /* ================= Entrada: teclado + joystick ================= */
@@ -15071,6 +15125,20 @@ three/build/three.module.js:
       addFloater(en.x, en.y - 60, ELEMENTS[en.element].icon + " " +
         ITEMS[ELEMENTS[en.element].essence].name + "!", ELEMENTS[en.element].color, 18);
     }
+    if (en.virada) {
+      // drop temático da festa: confete garantido + essência festiva
+      // com chance que a Sorte empurra; estouro de confete colorido
+      pickups.push({ x: en.x + rand(-18, 18), y: en.y + rand(-8, 14),
+                     kind: "item", itemId: "confete_virada", t: 0 });
+      if (Math.random() < Math.min(0.85, 0.45 + luckScore() * 0.012)) {
+        pickups.push({ x: en.x + rand(-22, 22), y: en.y + rand(-6, 16),
+                       kind: "item", itemId: "essencia_festiva", t: 0 });
+        addFloater(en.x, en.y - 60, "🎆 Essência Festiva!", "#ffd75e", 18);
+      }
+      burst(en.x, en.y - 18, "#ffd75e", 10);
+      burst(en.x, en.y - 22, "#ff8ad8", 8);
+      burst(en.x, en.y - 14, "#5fd3c9", 8);
+    }
     // Sorte = QUANTIDADE tambem: segundo drop temático, ponderado pela
     // tabela (antes era uniforme: o item raro caía igual ao comum)
     if (Math.random() < luckExtraDropChance()) {
@@ -15573,6 +15641,10 @@ three/build/three.module.js:
     var dx = who.x - player.x, dy = who.y - player.y;
     player.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
     if (who.role !== "bram" && who.role !== "ancião") {
+      if (anoNovoAtivo() && who.role !== "aldeao" && who.lines && Math.random() < 0.55)
+        who = Object.assign({}, who, { lines: [
+          "🎆 Feliz Ano Novo, herói! Feliz 2027 — a praça tá de bandeirinha, luzinha e confete até 6 de janeiro."
+        ].concat(who.lines) });
       if (who.role === "ferreiro") {
         startDialogue(who.lines, function () { openShop("ferreiro", who.name); }, who.name);
       } else if (who.role === "mercadora") {
@@ -15590,7 +15662,9 @@ three/build/three.module.js:
           }, who.name);
       } else if (who.role === "aldeao") {
         var line = who.lines[who.lineIdx % who.lines.length]; who.lineIdx++;
-        startDialogue([line], null, who.name);
+        startDialogue(anoNovoAtivo() && Math.random() < 0.55
+          ? ["🎆 Feliz Ano Novo! Feliz 2027 — viu as bandeirinhas e os fogos na praça?", line]
+          : [line], null, who.name);
       } else {
         startDialogue(who.lines, null, who.name);
       }
@@ -15623,6 +15697,7 @@ three/build/three.module.js:
         "Recompensa ao terminar: " + rewardText(quest) + ". Missões concluídas até agora: " + questCount + ".",
         "Dica: quanto mais longe da vila, mais fortes os monstros — mas os drops e recompensas também melhoram. Se ficar ferido, use o botão POÇÃO; quando um monstro mostrar “!”, use a ESQUIVA!"
       ];
+      if (anoNovoAtivo()) linesA.push("🎆 E feliz Ano Novo! Se cruzar com os Slimes da Virada — dourados e prateados, de chapéu de festa — derrote o grupo: o presente da virada vale a festa. Feliz 2027!");
       var sellA = sellHintLine(); if (sellA) linesA.push(sellA);
       startDialogue(linesA, function () { player.hp = effMaxHp(); updateHud(); }, who.name);
     }
@@ -17924,6 +17999,12 @@ three/build/three.module.js:
         1 + Math.min(0.6, luckScore() * 0.012)); // Sorte rende no AFK, sem distorcer a tabela
       if (got && ITEMS[got] && ITEMS[got].type !== "equip")
         dropCounts[got] = (dropCounts[got] || 0) + 1;
+    }
+    if (anoNovoAtivo()) { // farm AFK também cruza com a festa da virada
+      var confeteAfk = Math.min(6, Math.floor(hours * 1.2) + (minutes >= 30 ? 1 : 0));
+      if (confeteAfk > 0) dropCounts.confete_virada = (dropCounts.confete_virada || 0) + confeteAfk;
+      if (hours >= 2 || Math.random() < 0.25 + luckScore() * 0.01)
+        dropCounts.essencia_festiva = (dropCounts.essencia_festiva || 0) + 1;
     }
     var potions = Math.min(8, Math.floor(hours * 1.6) + (minutes >= 30 ? 1 : 0));
     if (potions > 0) dropCounts.potion = (dropCounts.potion || 0) + potions;
@@ -20864,13 +20945,25 @@ three/build/three.module.js:
      assets/version.json: é ele que o vigia de atualização (fim da
      página) confere para o link e o APK pegarem a correção sozinhos,
      sem sincronizar na mão e sem reinstalar. Nunca reuse um número. */
-  var GAME_VERSION = "1.0.33";
+  var GAME_VERSION = "1.0.34";
   /* Pontes para o vigia de atualização (script no fim da página):
      versão em execução, estado atual e salvar antes de recarregar. */
   window.__valeVersion = GAME_VERSION;
   window.__valeState = function () { return state; };
   window.__valeSaveNow = function () { try { saveGame(true, true); } catch (e) {} };
   var PATCH_NOTES = [
+    { version: "1.0.34", date: "29/12/2026",
+      title: "🎆 Fim do Natal, começo da virada: Slimes da Virada, clima festivo, menos vilas e multidão leve",
+      fixes: [
+        "🎄 NATAL ENCERRADO DE TUDO: saiu o evento Slimes de Natal da rotação e sumiu o tema natalino ativo — nada de neve caindo, árvore de Natal nas praças, gorro de Papai Noel nos slimes nem guirlanda nas pontes. O cartaz de Ano Novo da tela inicial fica.",
+        "🎆 EVENTO NOVO — SLIMES DA VIRADA: na rotação dos eventos temporários, um grupo de 7 slimes dourados e prateados de chapéu de festa surge no mapa com fogos estourando no céu, barra de tempo, seta e marcador como os outros eventos. Derrote todos no tempo e ganhe o PRESENTE DA VIRADA garantido: moedas e XP pelo seu nível (Sorte conta), poções, essência festiva e confete na mochila, mais chance de item raro que cresce com o nível do evento e a sua Sorte. Cada slime da virada derruba confete garantido e essência festiva com chance, a alma dele conta para o Necromante como slime elite, e missão de caçar slime e farm AFK reconhecem a festa (AFK também traz confete/essência).",
+        "✨ CLIMA FESTIVO ATÉ 06/01/2027: fogos periódicos no céu das vilas/cidades e no evento, confete leve caindo nas praças, bandeirinhas e luzinhas coloridas nas praças e no beiral das casas, banner legível \u201cFeliz Ano Novo! ★ Feliz 2027 ★\u201d amarrado nos postes da praça, plaquinha \u201c🎆 Feliz Ano Novo!\u201d no portão da cidade, slimes de chapéu de festa pelo mapa, NPCs e aventureiros com falas de Ano Novo e som de fogos/música festiva no sistema de som que já existia. Tudo leve, sem cobrir centro/HUD/personagem e sem bloom; ⚡ Desempenho entra na versão leve (menos fagulhas/confete, intervalo maior) e a qualidade continua sendo a SUA escolha. Depois de 06/01/2027 tema e evento somem sozinhos e a rotação volta ao normal.",
+        "🏘️ MENOS VILAS: as cidades geradas ficaram bem mais espaçadas (de ~80% para ~38% das áreas do mapa têm cidade), então viajar entre vilas virou viagem de verdade. Cidade que você JÁ descobriu nunca some: continua no mesmo lugar, com ancião, placa no mapa e teleporte de missão coerentes — só as não descobertas ficaram mais raras.",
+        "⚡ OTIMIZAÇÃO COM MUITOS MOBS POR PERTO, sem baixar a qualidade que você escolheu: com multidão na tela, mob longe e calmo pensa/anima em rodízio com o tempo acumulado, percepção e separação de pares distantes espaçam, fagulha elemental longe espera e modelo 3D distante anima a cada 2 quadros (posição sempre). Perto e em combate continua ritmo cheio: hitbox, dano, perseguição e mini-chefe intactos.",
+        "💾 NADA SE PERDE: conta, personagens, save, cidades descobertas, configurações e a qualidade escolhida continuam exatamente como estavam.",
+        "🏷️ Confira no selo da tela de abertura: \u201cBeta · versão 1.0.34 · link e APK alinhados \u2713\u201d. Se o seu APK ainda mostra versão menor, toque em ⬆ Atualizar: ele puxa esta sozinho, sem baixar APK de novo e sem perder o save."
+      ],
+      news: [] },
     { version: "1.0.33", date: "29/12/2026",
       title: "🎆 Cartaz de Ano Novo na tela inicial — Feliz 2027!",
       fixes: [
@@ -21951,6 +22044,8 @@ three/build/three.module.js:
       s = pxRect(10,2,4,6,"#dff4ff")+pxRect(8,8,8,8,"#a8d8ec")+pxRect(10,16,4,6,"#6fa8c4")+pxRect(11,5,2,10,"#ffffff");
     } else if (icon === "essencia") {
       s = pxRect(10,3,4,5,"#ffd75e")+pxRect(7,8,10,7,"#ff9a3c")+pxRect(5,13,14,6,"#e86a1e")+pxRect(10,11,4,5,"#fff3cf");
+    } else if (icon === "confete") {
+      s = '<path d="M4 6 l5 -2 -1 5z" fill="#ffd75e"/><path d="M14 3 l6 2 -4 4z" fill="#ff8ad8"/><path d="M6 13 l6 -1 -2 6z" fill="#5fd3c9"/><path d="M15 12 l5 3 -6 2z" fill="#b18cff"/><path d="M10 19 l4 -3 1 5z" fill="#ff9a3c"/>';
     } else if (icon === "cinza") {
       s = pxRect(6,12,12,5,"#8a8d94")+pxRect(8,8,8,5,"#a8abb2")+pxRect(10,15,4,3,"#ff9a3c")+pxRect(7,17,10,3,"#5d6066");
     } else if (icon === "boots") {
@@ -22854,7 +22949,8 @@ three/build/three.module.js:
     fragmento_armadura: "ferro", insignia_caida: "ferro",
     erva_bruxa: "bruxa", frasco_bruxa: "bruxa",
     nucleo: "pedra", fragmento_pedra: "pedra",
-    saquinho_goblin: "saque", escama_cobra: "veneno", musgo_troll: "gel"
+    saquinho_goblin: "saque", escama_cobra: "veneno", musgo_troll: "gel",
+    essencia_festiva: "fogo", confete_virada: "saque"
   };
   function uniqueRecipeFor(entries) {
     var tags = {}, dropCount = 0, baseSlot = null, baseIcon = null;
@@ -22929,7 +23025,8 @@ three/build/three.module.js:
     erva_bruxa: "amuleto", frasco_bruxa: "amuleto", erva: "amuleto",
     potion: "amuleto", pocao_maior: "amuleto", pocao_mana: "anel",
     saquinho_goblin: "anel", carne_podre: "armadura", madeira_viva: "cajado",
-    mascara_bandido: "capacete", pena_corvo: "arco"
+    mascara_bandido: "capacete", pena_corvo: "arco",
+    essencia_festiva: "anel", confete_virada: "amuleto"
   };
   function fusionPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
   function fusionRandInt(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
@@ -24072,20 +24169,36 @@ three/build/three.module.js:
     return Math.sqrt(ent.vx * ent.vx + ent.vy * ent.vy);
   }
   function updateEnemies(dt) {
+    // multidão por perto: orçamento de IA/efeitos sem baixar a
+    // qualidade escolhida — perto/combate em ritmo cheio, longe e
+    // calmo em rodízio (tempo acumulado, hitbox/combate intactos)
+    var crowd = 0;
+    for (var ci9 = 0; ci9 < enemies.length; ci9++) {
+      var ce = enemies[ci9];
+      if (!ce.dead && Math.abs(ce.x - player.x) < 900 && Math.abs(ce.y - player.y) < 900) crowd++;
+    }
+    var crowdHeavy = crowd > 16;
     enemies.forEach(function (en) {
       /* IA em dois ritmos: mob longe da tela (vagando, sem perseguir)
          pensa ~4-5x/s com o tempo acumulado — o mundo continua vivo
          sem gastar o quadro de quem está na frente do jogador.
          Perto, perseguindo ou mini-chefe: ritmo cheio, sempre. */
       var edt = dt;
-      if (!en.dead && en.state !== "chase" && !en.miniboss) {
+      if (!en.dead && en.state !== "chase" && !en.miniboss && en.windupT <= 0) {
         var farDx = en.x - player.x, farDy = en.y - player.y;
-        if (farDx * farDx + farDy * farDy > 1150 * 1150) {
+        var farD2 = farDx * farDx + farDy * farDy;
+        en._pd2 = farD2;
+        var stagger = farD2 > 1150 * 1150 ? 0.22
+          : crowdHeavy && farD2 > 760 * 760 ? 0.11 : 0;
+        if (stagger) {
           en._farAcc = (en._farAcc || 0) + dt;
-          if (en._farAcc < 0.22) return;
+          if (en._farAcc < stagger) return;
           edt = Math.min(en._farAcc, 0.3);
           en._farAcc = 0;
         } else en._farAcc = 0;
+      } else {
+        var cdx = en.x - player.x, cdy = en.y - player.y;
+        en._pd2 = cdx * cdx + cdy * cdy;
       }
       if (en.dead) {
         // queda do derrotado: desliza com o empurrão, tomba e o relógio
@@ -24135,7 +24248,8 @@ three/build/three.module.js:
           revealAmbush(en, true);
         return;
       }
-      if (en.element && settings.quality !== "baixa") {
+      if (en.element && settings.quality !== "baixa" &&
+          !(crowdHeavy && en._pd2 > 460 * 460)) { // fagulha elemental longe espera na multidão
         en.elemT = (en.elemT || 0) - edt;
         if (en.elemT <= 0) {
           en.elemT = settings.quality === "alta" ? 0.16 : 0.3;
@@ -24170,7 +24284,7 @@ three/build/three.module.js:
       var percFresh = dPlayer < 520 || en.state === "chase" || en.windupT > 0 ||
         en._percT <= 0;
       if (percFresh) {
-        en._percT = 0.12 + ((Math.abs(en.x * 7 + en.y * 13) | 0) % 5) * 0.02;
+        en._percT = (crowdHeavy ? 0.24 : 0.12) + ((Math.abs(en.x * 7 + en.y * 13) | 0) % 5) * 0.02;
         en._foeAlly = null;
         if (allies.length) allies.forEach(function (al) {
           var da = dist(al, en);
@@ -24398,6 +24512,10 @@ three/build/three.module.js:
         if (a.dead || b.dead || a.ambushHidden || b.ambushHidden) continue;
         var dx = b.x - a.x, dy = b.y - a.y;
         if (dx > 190 || dx < -190 || dy > 190 || dy < -190) continue; // longe: nem mede
+        // multidão: separação de pares longe do jogador em rodízio
+        // (par perto/combate separa todo quadro, como antes)
+        if (crowdHeavy && a._pd2 > 620 * 620 && b._pd2 > 620 * 620 &&
+            ((i * 31 + j + frameCount) & 1)) continue;
         var d = Math.sqrt(dx * dx + dy * dy);
         var needSep = (mobRadiusToward(a, b.x, b.y) + mobRadiusToward(b, a.x, a.y)) * 0.85 + 4;
         if (d > 0 && d < needSep) {
@@ -25416,6 +25534,23 @@ three/build/three.module.js:
     ctx.quadraticCurveTo(x + w / 2, roofTopY - 8, x + w * 0.84, roofTopY + 8);
     ctx.lineTo(x + w + 8, roofBaseY);
     ctx.stroke();
+    if (anoNovoAtivo()) { // luzinhas da virada penduradas no beiral
+      var bulbCols2 = ["#ffd75e", "#ff8ad8", "#5fd3c9", "#b18cff", "#ff9a3c"];
+      ctx.strokeStyle = "rgba(50,36,18,.8)"; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(x - 4, roofBaseY + 2);
+      ctx.quadraticCurveTo(x + w / 2, roofBaseY + 15, x + w + 4, roofBaseY + 2);
+      ctx.stroke();
+      for (var bl = 0; bl < 11; bl++) {
+        var bt2 = (bl + 0.5) / 11;
+        var bx2 = x - 4 + bt2 * (w + 8);
+        var by2 = roofBaseY + 2 + 26 * bt2 * (1 - bt2);
+        ctx.fillStyle = bulbCols2[bl % bulbCols2.length];
+        ellipsePath(bx2, by2 + 3.5, 3.1, 3.8); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,.75)";
+        ellipsePath(bx2 - 1, by2 + 2.2, 1.1, 1.4); ctx.fill();
+      }
+    }
     ctx.fillStyle = shade(h.roof, -30); // cumeeira arredondada
     ctx.beginPath(); ctx.roundRect(x + w / 2 - 30, roofTopY - 7, 60, 11, 5); ctx.fill();
     if (h.tower) { // torre redonda de pedra com telhado cônico e janela em arco
@@ -28337,18 +28472,26 @@ three/build/three.module.js:
     ellipsePath(en.x, cy + ry * 0.3, rx * 0.34, ry * 0.3); ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,.28)";
     ellipsePath(en.x - rx * 0.12, cy + ry * 0.18, rx * 0.13, ry * 0.1); ctx.fill();
-    if (natalAtivo() || en.natal) {
-      // gorro de Natal: faixa branca, cone vermelho tombado, pompom
-      var hx = topX + rx * 0.12, hy = cy - ry * 1.02;
-      ctx.fillStyle = "#c22e2e";
+    if (anoNovoAtivo() || en.virada) {
+      // chapéu de festa da virada: cone listrado em pé, aba e pompom
+      var hx = topX + rx * 0.1, hy = cy - ry * 1.02;
+      var hatA = en.prata ? "#8a7ab8" : "#c9862e", hatB = en.prata ? "#e8ecf2" : "#ffd75e";
+      ctx.fillStyle = hatA;
       ctx.beginPath();
-      ctx.moveTo(hx - rx * 0.42, hy);
-      ctx.quadraticCurveTo(hx + rx * 0.05, hy - ry * 0.95, hx + rx * 0.78, hy - ry * 0.62);
-      ctx.quadraticCurveTo(hx + rx * 0.3, hy - ry * 0.3, hx + rx * 0.42, hy);
+      ctx.moveTo(hx - rx * 0.4, hy);
+      ctx.lineTo(hx + rx * 0.08, hy - ry * 1.05);
+      ctx.lineTo(hx + rx * 0.44, hy);
       ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#f6f2e8";
-      ellipsePath(hx, hy + 1.5 * sc, rx * 0.46, ry * 0.15); ctx.fill();
-      ellipsePath(hx + rx * 0.8, hy - ry * 0.6, 4.2 * sc, 4.2 * sc); ctx.fill();
+      ctx.strokeStyle = hatB; ctx.lineWidth = 2.6 * sc; ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(hx - rx * 0.26, hy - ry * 0.34);
+      ctx.lineTo(hx + rx * 0.32, hy - ry * 0.3);
+      ctx.moveTo(hx - rx * 0.1, hy - ry * 0.68);
+      ctx.lineTo(hx + rx * 0.22, hy - ry * 0.65);
+      ctx.stroke();
+      ctx.fillStyle = hatB;
+      ellipsePath(hx, hy + 1.5 * sc, rx * 0.46, ry * 0.14); ctx.fill();
+      ellipsePath(hx + rx * 0.09, hy - ry * 1.08, 4.4 * sc, 4.4 * sc); ctx.fill();
     }
     var eyeY = cy + ry * 0.02;
     eye(en.x - rx * 0.32, eyeY, 3.3 * sc, "#223d18");
@@ -28377,7 +28520,7 @@ three/build/three.module.js:
       ellipsePath(en.x - rx * 0.92, bottom - 1.5 * sc, 3.4 * sc, 2.2 * sc); ctx.fill();
       ellipsePath(en.x + rx * 0.9, bottom - 1.2 * sc, 2.8 * sc, 1.9 * sc); ctx.fill();
     }
-    if (en.elite) crown(topX, cy - ry * 1.02, sc);
+    if (en.elite && !anoNovoAtivo() && !en.virada) crown(topX, cy - ry * 1.02, sc); // na virada o chapéu de festa ocupa o topo
   }
 
   function drawGoblin(en) {
@@ -30172,8 +30315,12 @@ three/build/three.module.js:
     if (en.elite) crown(hx, hy - 16 * sc, sc * 0.85);
   }
   function drawMobByKind(en) {
-    if (en.golden) { // slime de ouro do evento: brilho dourado inconfundivel
+    if (en.golden) { // slime de ouro/da virada: brilho dourado inconfundivel
       ctx.fillStyle = "rgba(255,205,60," + (0.35 + Math.sin(time * 6) * 0.15) + ")";
+      ellipsePath(en.x, en.y + 12 * en.scale, 30 * en.scale, 11 * en.scale); ctx.fill();
+    }
+    if (en.prata) { // slime prateado da virada: brilho prateado
+      ctx.fillStyle = "rgba(220,232,245," + (0.38 + Math.sin(time * 6 + 2) * 0.15) + ")";
       ellipsePath(en.x, en.y + 12 * en.scale, 30 * en.scale, 11 * en.scale); ctx.fill();
     }
     // Animação corporal fluida para todos os mobs/aliados: respiração,
@@ -31407,6 +31554,14 @@ three/build/three.module.js:
       ctx.beginPath(); ctx.roundRect(gx - tw / 2, gy - 75, tw, 24, 6); ctx.fill();
       ctx.fillStyle = "#3a2403"; ctx.textAlign = "center";
       ctx.fillText(label, gx, gy - 58);
+      if (anoNovoAtivo()) { // plaquinha da virada pendurada sob a do portão
+        ctx.fillStyle = "#7a2e3e";
+        ctx.beginPath(); ctx.roundRect(gx - 62, gy - 46, 124, 21, 6); ctx.fill();
+        ctx.strokeStyle = "#ffd75e"; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.fillStyle = "#fff3cf";
+        ctx.font = "800 12.5px 'Alegreya Sans', sans-serif";
+        ctx.fillText("🎆 Feliz Ano Novo!", gx, gy - 32);
+      }
     }
   }
   function drawCityWell(city) {
@@ -31430,12 +31585,68 @@ three/build/three.module.js:
     ctx.closePath(); ctx.fill();
     ctx.strokeStyle = "rgba(50,32,16,.55)"; ctx.lineWidth = 2; ctx.stroke();
   }
+  function drawAnoNovoFlags(x, y) {
+    // praça festiva (2D): postes assentados, bandeirinhas e luzinhas
+    // coloridas e banner legível "Feliz Ano Novo / Feliz 2027" —
+    // no lugar da árvore de Natal, sem tampar quem passa
+    var cols = ["#ffd75e", "#ff8ad8", "#5fd3c9", "#b18cff", "#ff9a3c", "#e8ecf2"];
+    shadow(x, y + 14, 104);
+    [-74, 74].forEach(function (px) {
+      ctx.fillStyle = "#8d7a68";
+      ellipsePath(x + px, y + 12, 11, 4.5); ctx.fill(); // base de pedra
+      capsule(x + px, y + 12, x + px, y - 88, 5.5, "#6b4a2a");
+      ctx.fillStyle = "#ffd75e";
+      ellipsePath(x + px, y - 92, 4.5, 4.5); ctx.fill();
+    });
+    for (var row = 0; row < 2; row++) {
+      var topY = y - 86 + row * 24, sag = 17 - row * 4;
+      ctx.strokeStyle = "rgba(60,44,24,.85)"; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(x - 74, topY);
+      ctx.quadraticCurveTo(x, topY + sag * 2, x + 74, topY);
+      ctx.stroke();
+      for (var i = 0; i < 11; i++) {
+        var t = (i + 0.5) / 11;
+        var fx = x - 74 + t * 148;
+        var fy = topY + 4 * sag * t * (1 - t) + Math.sin(time * 3 + i * 1.3 + row) * 1.6;
+        ctx.fillStyle = cols[(i + row * 3) % cols.length];
+        ctx.beginPath();
+        ctx.moveTo(fx - 6.5, fy); ctx.lineTo(fx + 6.5, fy); ctx.lineTo(fx, fy + 14);
+        ctx.closePath(); ctx.fill();
+        // luzinha acesa entre as bandeirinhas
+        ctx.fillStyle = cols[(i + row * 2 + 2) % cols.length];
+        ellipsePath(fx + 6.5, fy + 3, 2.4, 2.4); ctx.fill();
+      }
+    }
+    // banner central legível, amarrado nos postes
+    ctx.strokeStyle = "rgba(60,44,24,.9)"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x - 74, y - 40); ctx.lineTo(x - 66, y - 38);
+    ctx.moveTo(x + 66, y - 38); ctx.lineTo(x + 74, y - 40);
+    ctx.stroke();
+    ctx.fillStyle = "#7a2e3e";
+    ctx.beginPath(); ctx.roundRect(x - 66, y - 42, 132, 40, 7); ctx.fill();
+    ctx.strokeStyle = "#ffd75e"; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.fillStyle = "#fff3cf";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "800 16px 'Alegreya Sans', sans-serif";
+    ctx.fillText("Feliz Ano Novo!", x, y - 31);
+    ctx.font = "800 14px 'Alegreya Sans', sans-serif";
+    ctx.fillStyle = "#ffd75e";
+    ctx.fillText("★ Feliz 2027 ★", x, y - 13);
+    ctx.textBaseline = "alphabetic";
+  }
   function cityDrawables(city, camX, camY, vw, vh, drawables) {
     var cx = city.tx * TILE, cy = city.ty * TILE, r = city.r * TILE;
     if (cx + r < camX - 90 || cx - r > camX + vw + 90 || cy + r < camY - 120 || cy - r > camY + vh + 90) return;
     cityHouses(city).forEach(function (h) {
       drawables.push({ y: (h.y + h.h) * TILE, fn: function () { drawHouse(h); } });
     });
+    if (anoNovoAtivo()) {
+      var flagX = (city.initial ? 18.8 : city.tx + 3.3) * TILE;
+      var flagY = (city.initial ? 16.9 : city.ty + 3.1) * TILE;
+      drawables.push({ y: flagY + 14, fn: function () { drawAnoNovoFlags(flagX, flagY); } });
+    }
     if (!city.initial) {
       drawables.push({ y: cy + 16, fn: function () { drawCityWell(city); } });
       cityNpcs(city).forEach(function (n) {
@@ -32075,16 +32286,6 @@ three/build/three.module.js:
           darkMat, function () { return "#b08a58"; }, null, railSkip);
       });
       samples = keepSamples;
-      if (natalAtivo()) {
-        // guirlanda de Natal: luzinhas coloridas ao longo do corrimão
-        var bulbCols = ["#ff5040", "#ffd75e", "#5fd35f", "#5fa8ff", "#ff8ad8"];
-        samples = railSamples;
-        [-0.74, 0.74].forEach(function (lat) {
-          extrude([[lat - 0.05, 0.62], [lat - 0.05, 0.72], [lat + 0.05, 0.72], [lat + 0.05, 0.62]],
-            darkMat, function (s, i) { return bulbCols[i % bulbCols.length]; }, null, railSkip);
-        });
-        samples = keepSamples;
-      }
     }
     /* Rampa de terra nas cabeceiras: liga o tabuleiro à trilha sem
        degrau nem ponta solta sobre a grama — a ponte nasce da trilha
@@ -33502,6 +33703,18 @@ three/build/three.module.js:
     [.42, 1.32].forEach(function (dy) {
       g3Mesh(new THREE.BoxGeometry(.9, .09, .12), g3Mat("#2c2c30", .45, .8), 0, dy, d / 2 + .045, grp);
     });
+    if (anoNovoAtivo()) { // luzinhas da virada no beiral da frente
+      var bulbCols3 = ["#ffd75e", "#ff8ad8", "#5fd3c9", "#b18cff", "#ff9a3c"];
+      var nBulb = settings.quality === "baixa" ? 7 : 11;
+      for (var bl3 = 0; bl3 < nBulb; bl3++) {
+        var bt3 = (bl3 + .5) / nBulb;
+        var bulb3 = g3Ball(.055, g3Mat(bulbCols3[bl3 % bulbCols3.length], .3, 0,
+          { emissive: bulbCols3[bl3 % bulbCols3.length], ei: 1.1 }),
+          -w / 2 + bt3 * w, wallH - .12 - Math.sin(bt3 * Math.PI) * .22,
+          d / 2 + .24, grp);
+        bulb3.castShadow = false;
+      }
+    }
     var lampH = g3Ball(.11, g3Mat("#ffca7a", .3, 0, { emissive: "#ff9d3c", ei: 1.25 }),
       .78, 1.95, d / 2 + .22, grp);
     lampH.castShadow = false;
@@ -33933,53 +34146,76 @@ three/build/three.module.js:
     grp.position.set(x / TILE, g3GroundY(x, y), y / TILE);
     return grp;
   }
-  /* Árvore de Natal da praça: pinheiro em camadas com neve nas
-     pontas, bolas coloridas, estrela no topo e presentes embaixo.
-     Só aparece na época (natalAtivo), ao lado do poço da cidade. */
-  function g3NatalTree(x, y) {
+  /* Bandeirinhas de Ano Novo da praça (3D): dois postes com faixas
+     de triângulos coloridos e faixa dourada "2027" — no lugar da
+     árvore de Natal, ao lado do poço. Só na época (anoNovoAtivo). */
+  var _anoNovoBannerTex = null;
+  function anoNovoBannerTex() {
+    if (_anoNovoBannerTex) return _anoNovoBannerTex;
+    var c = document.createElement("canvas"); c.width = 1024; c.height = 308;
+    var g = c.getContext("2d");
+    g.fillStyle = "#7a2e3e"; g.fillRect(0, 0, 1024, 308);
+    g.strokeStyle = "#ffd75e"; g.lineWidth = 14;
+    g.strokeRect(14, 14, 996, 280);
+    g.fillStyle = "#fff3cf"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = "800 118px 'Alegreya Sans', sans-serif";
+    g.fillText("Feliz Ano Novo!", 512, 104);
+    g.fillStyle = "#ffd75e";
+    g.font = "800 96px 'Alegreya Sans', sans-serif";
+    g.fillText("★ Feliz 2027 ★", 512, 228);
+    var tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = G3._aniso || 8;
+    _anoNovoBannerTex = tex;
+    return tex;
+  }
+  function g3AnoNovoFlags(x, y) {
     var grp = new THREE.Group();
-    var trunk = g3Mat("#5c4632", .92, 0, { map: g3Tex("wood") });
-    g3Mesh(new THREE.CylinderGeometry(.16, .22, .8, 9), trunk, 0, .4, 0, grp);
-    g3Mesh(new THREE.CylinderGeometry(.62, .72, .22, 12),
-      g3Mat("#8d7a68", .95, 0, { map: g3Tex("stone") }), 0, .11, 0, grp); // base de pedra
-    var pine = g3Mat("#2e5c34", .88), pine2 = g3Mat("#35703e", .88);
-    var snowMat = g3Mat("#eef3f6", .7);
-    [[1.35, 1.5, 1.15], [1.05, 1.35, 2.05], [.74, 1.2, 2.9], [.44, 1.0, 3.65]]
-      .forEach(function (layer, li) {
-        g3Mesh(new THREE.ConeGeometry(layer[0], layer[1], 13),
-          li % 2 ? pine2 : pine, 0, layer[2], 0, grp);
-        var cap = g3Mesh(new THREE.ConeGeometry(layer[0] * .55, layer[1] * .42, 13),
-          snowMat, 0, layer[2] + layer[1] * .3, 0, grp);
-        cap.castShadow = false; // neve assentada na parte alta da camada
-      });
-    var bulbCols = ["#ff5040", "#ffd75e", "#5fa8ff", "#ff8ad8", "#5fd35f"];
-    for (var bi = 0; bi < 42; bi++) {
-      var bt = bi / 42, bang = bt * Math.PI * 7.5 + .6;
-      var brad = 1.28 * (1 - bt * .78), by = .95 + bt * 3.1;
-      var bulb = g3Ball(.055, g3Mat(bulbCols[bi % bulbCols.length], .3, 0,
-        { emissive: bulbCols[bi % bulbCols.length], ei: .9 }),
-        Math.cos(bang) * brad, by, Math.sin(bang) * brad, grp);
-      bulb.castShadow = false;
-    }
-    var star = g3Mesh(new THREE.OctahedronGeometry(.24),
-      g3Mat("#ffd75e", .25, .6, { emissive: "#ffbe3c", ei: 1.1 }), 0, 4.42, 0, grp);
-    star.scale.set(1, 1.45, .38); star.castShadow = false;
-    // presentes embaixo da árvore
-    [[.95, .55, "#c22e2e", "#ffd75e", .5], [-.9, .7, "#2e5aa8", "#f6f2e8", .42],
-     [.45, 1.05, "#35703e", "#ffd75e", .38], [-.55, -1.0, "#7a3b8a", "#ffd75e", .46],
-     [1.05, -.6, "#c9862e", "#c22e2e", .36]].forEach(function (gift) {
-      var gs = gift[4];
-      var box = g3Mesh(new THREE.BoxGeometry(gs, gs * .72, gs),
-        g3Mat(gift[2], .6), gift[0], gs * .36 + .02, gift[1], grp);
-      box.rotation.y = gift[0] * 1.7;
-      var ribbon = g3Mesh(new THREE.BoxGeometry(gs * 1.02, gs * .74, gs * .24),
-        g3Mat(gift[3], .45), gift[0], gs * .36 + .02, gift[1], grp);
-      ribbon.rotation.y = box.rotation.y;
-      var ribbon2 = g3Mesh(new THREE.BoxGeometry(gs * .24, gs * .74, gs * 1.02),
-        g3Mat(gift[3], .45), gift[0], gs * .36 + .02, gift[1], grp);
-      ribbon2.rotation.y = box.rotation.y;
+    var wood = g3Mat("#6b4a2a", .92, 0, { map: g3Tex("wood") });
+    [-1.7, 1.7].forEach(function (px) {
+      g3Mesh(new THREE.CylinderGeometry(.06, .085, 2.5, 8), wood, px, 1.25, 0, grp);
+      g3Ball(.11, g3Mat("#ffd75e", .3, .6, { emissive: "#ffbe3c", ei: .7 }),
+        px, 2.58, 0, grp).castShadow = false;
+      g3Mesh(new THREE.CylinderGeometry(.3, .38, .18, 10),
+        g3Mat("#8d7a68", .95, 0, { map: g3Tex("stone") }), px, .09, 0, grp);
     });
-    g3Blob(1.7, grp, 1, 1);
+    var cols = ["#ffd75e", "#ff8ad8", "#5fd3c9", "#b18cff", "#ff9a3c", "#e8ecf2"];
+    [2.42, 1.92].forEach(function (topY, row) {
+      var sag = row ? .34 : .44;
+      var pts = [];
+      for (var i = 0; i <= 12; i++) {
+        var t = i / 12;
+        pts.push([-1.7 + t * 3.4, topY - sag * 4 * t * (1 - t), 0]);
+      }
+      g3Tube(pts, .016, .016, g3Mat("#4c3823", .9), grp, { rad: 5, tub: 24 })
+        .castShadow = false;
+      for (var fi = 0; fi < 9; fi++) {
+        var ft = (fi + .5) / 9;
+        var fx = -1.7 + ft * 3.4;
+        var fy = topY - sag * 4 * ft * (1 - ft);
+        var flag = g3Mesh(new THREE.ConeGeometry(.17, .42, 4),
+          g3Mat(cols[(fi + row * 3) % cols.length], .75), fx, fy - .2, 0, grp);
+        flag.rotation.x = Math.PI; flag.rotation.y = Math.PI / 4;
+        flag.scale.z = .28; flag.castShadow = false;
+        var bulbF = g3Ball(.045, g3Mat(cols[(fi + row * 2 + 2) % cols.length], .3, 0,
+          { emissive: cols[(fi + row * 2 + 2) % cols.length], ei: 1.15 }),
+          fx + .19, fy - .04, 0, grp);
+        bulbF.castShadow = false; // luzinha entre as bandeirinhas
+      }
+    });
+    // banner legível amarrado nos postes, texto dos dois lados
+    var bannerMat = new THREE.MeshBasicMaterial({ map: anoNovoBannerTex() });
+    var bannerF = g3Mesh(new THREE.PlaneGeometry(3.05, .92), bannerMat, 0, 1.22, .035, grp);
+    bannerF.castShadow = false; bannerF.receiveShadow = false;
+    var bannerB = g3Mesh(new THREE.PlaneGeometry(3.05, .92), bannerMat, 0, 1.22, -.035, grp);
+    bannerB.rotation.y = Math.PI;
+    bannerB.castShadow = false; bannerB.receiveShadow = false;
+    g3Mesh(new THREE.BoxGeometry(3.12, .07, .05), wood, 0, 1.71, 0, grp); // travessa do banner
+    [-1.45, 1.45].forEach(function (tx3) {
+      g3Mesh(new THREE.CylinderGeometry(.018, .018, .34, 5),
+        g3Mat("#4c3823", .9), tx3, 1.86, 0, grp).castShadow = false; // cordões aos postes
+    });
+    g3Blob(2.1, grp, 1, .55);
     grp.position.set(x / TILE, g3GroundY(x, y), y / TILE);
     return grp;
   }
@@ -37751,7 +37987,8 @@ three/build/three.module.js:
       case "slime": {
         g = new THREE.Group();
         var colr = tint === "areia" ? "#c9a24e" : tint === "gelo" ? "#7fc4de"
-          : tint === "pantano" ? "#688a3e" : tint === "pedra" ? "#857c6c" : "#3fa843";
+          : tint === "pantano" ? "#688a3e" : tint === "pedra" ? "#857c6c"
+          : tint === "ouro" ? "#e8b93c" : tint === "prata" ? "#c9d2dc" : "#3fa843";
         if (elemCol) colr = elemCol;
         var bodyMat = gfx3On() && settings.quality === "alta"
           ? new THREE.MeshPhysicalMaterial({ color: colr, roughness: .14,
@@ -37810,19 +38047,26 @@ three/build/three.module.js:
         g3Mesh(new THREE.TorusGeometry(.4, .045, 8, 22),
           g3Mat(colr, .35, 0, { emissive: colr, ei: .3 }), 0, .06, 0, g)
           .rotation.x = Math.PI / 2; // base gelatinosa no chão
-        if (natalAtivo() || (en && en.natal)) {
-          // gorro de Natal do slime: faixa branca, cone vermelho
-          // tombado para o lado e pompom na ponta
+        if (anoNovoAtivo() || (en && en.virada)) {
+          // chapéu de festa da virada: cone listrado em pé (dourado ou
+          // roxo/prateado), aba e pompom — no lugar do gorro de Natal
+          var prataHat = en && en.prata;
           var hatGrp = new THREE.Group();
-          hatGrp.position.set(.05, .7, -.02); hatGrp.rotation.z = -.22;
+          hatGrp.position.set(.04, .7, -.02); hatGrp.rotation.z = -.14;
           g.add(hatGrp);
-          var brim = g3Mesh(new THREE.TorusGeometry(.21, .055, 8, 20),
-            g3Mat("#f6f2e8", .85), 0, 0, 0, hatGrp);
+          var brim = g3Mesh(new THREE.TorusGeometry(.2, .05, 8, 20),
+            g3Mat(prataHat ? "#e8ecf2" : "#ffd75e", .5, .3), 0, 0, 0, hatGrp);
           brim.rotation.x = Math.PI / 2; brim.castShadow = false;
-          var cone = g3Mesh(new THREE.ConeGeometry(.2, .42, 14),
-            g3Mat("#c22e2e", .7), .07, .2, 0, hatGrp);
-          cone.rotation.z = -.5; cone.castShadow = false;
-          g3Ball(.07, g3Mat("#f6f2e8", .85), .26, .36, 0, hatGrp).castShadow = false;
+          var cone = g3Mesh(new THREE.ConeGeometry(.19, .46, 14),
+            g3Mat(prataHat ? "#8a7ab8" : "#c9862e", .55, .2), 0, .23, 0, hatGrp);
+          cone.castShadow = false;
+          [.1, .24].forEach(function (hy2, hi) {
+            var ring = g3Mesh(new THREE.TorusGeometry(.155 - hi * .055, .028, 7, 18),
+              g3Mat(prataHat ? "#e8ecf2" : "#ffd75e", .45, .35), 0, hy2, 0, hatGrp);
+            ring.rotation.x = Math.PI / 2; ring.castShadow = false;
+          });
+          g3Ball(.075, g3Mat(prataHat ? "#e8ecf2" : "#fff3cf", .6), 0, .5, 0, hatGrp)
+            .castShadow = false;
         }
         g.userData.parts = { body: body, squash: true, eyes: slimeEyes, pupils: slimePupils, core: core };
         break;
@@ -38635,7 +38879,8 @@ three/build/three.module.js:
       }
     }
     g3MobFinish(kind, g, en);
-    if (en && (en.elite || en.miniboss || en.boss)) {
+    if (en && (en.elite || en.miniboss || en.boss) &&
+        !(kind === "slime" && (anoNovoAtivo() || en.virada))) {
       /* Elite/mini-chefe coroado de verdade no 3D (a missão já dizia
          "elite coroado"): faixa dourada, pontas e gema, na altura da
          cabeça de cada espécie. */
@@ -38676,7 +38921,7 @@ three/build/three.module.js:
       ((en && en.element) || "-") + "|" +
       (en && (en.elite || en.miniboss || en.boss) ? "elite" : "-") + "|" +
       settings.quality + "|" + (gfx3On() ? "g3" : "g2") + "|" +
-      (natalAtivo() ? "natal" : "-");
+      (anoNovoAtivo() ? "ano-novo" : "-");
     var tpl = G3_MOB_TEMPLATES.get(key);
     if (!tpl) {
       if (G3_MOB_TEMPLATES.size > 72) G3_MOB_TEMPLATES.clear();
@@ -39697,14 +39942,14 @@ three/build/three.module.js:
         }
         want("cf" + city.id, function () { return g3FenceCity(city); },
              city.tx * TILE, city.ty * TILE);
-        if (natalAtivo()) {
-          // árvore de Natal na praça, ao lado do poço (sem tampar
-          // casa, NPC nem o caminho do portão)
-          var treeTx = city.initial ? 18.8 : city.tx + 3.3;
-          var treeTy = city.initial ? 16.9 : city.ty + 3.1;
-          want("natalTree" + city.id, function () {
-            return g3NatalTree(treeTx * TILE, treeTy * TILE);
-          }, treeTx * TILE, treeTy * TILE, "structure");
+        if (anoNovoAtivo()) {
+          // bandeirinhas da virada na praça, ao lado do poço (sem
+          // tampar casa, NPC nem o caminho do portão)
+          var flagTx = city.initial ? 18.8 : city.tx + 3.3;
+          var flagTy = city.initial ? 16.9 : city.ty + 3.1;
+          want("anoNovoFlags" + city.id, function () {
+            return g3AnoNovoFlags(flagTx * TILE, flagTy * TILE);
+          }, flagTx * TILE, flagTy * TILE, "structure");
         }
       });
       want("well", function () { return g3Well(well.x, well.y); }, well.x, well.y, "structure");
@@ -40029,7 +40274,7 @@ three/build/three.module.js:
              ((b.x - player.x) * (b.x - player.x) + (b.y - player.y) * (b.y - player.y));
     });
     if (foeList.length > 24) foeList.length = 24;
-    foeList.forEach(function (en) {
+    foeList.forEach(function (en, foeIdx) {
       put(en, en, function () { return g3MobModel(en.kind, en); }, function (model) {
         var fly = en.flying ? 1.25 + Math.sin(time * 3.4 + (en._animSeed || 0) * 3) * .22 : 0;
         var gy = g3Place(model, en, fly);
@@ -40037,8 +40282,11 @@ three/build/three.module.js:
         var sc = en.scale || 1;
         if (!model.userData.parts || !model.userData.parts.squash) model.scale.set(sc * 1.06, sc * 1.06, sc * 1.06);
         var moving = model.userData._spd > 10;
-        g3AnimateMob(model, en, moving, model.userData._phase);
-        if (model.userData.parts && model.userData.parts.armL) {
+        // multidão: mob distante anima em rodízio (posição/rotação
+        // todo quadro; junta a cada 2 quadros) — qualidade intacta
+        var animSkip = foeList.length > 16 && foeIdx >= 12 && (frameCount & 1);
+        if (!animSkip) g3AnimateMob(model, en, moving, model.userData._phase);
+        if (!animSkip && model.userData.parts && model.userData.parts.armL) {
           var atkP = en.dead ? 0 : en.strikeT > 0
             ? .34 + (1 - clamp(en.strikeT / .2, 0, 1)) * .66
             : en.windupT > 0
@@ -41101,50 +41349,120 @@ three/build/three.module.js:
     frameErrors++;
     if (frameErrors <= 3 && window.console && console.error) console.error("Quadro pulado:", e);
   }
-  /* Neve do tema de Natal: flocos caindo sobre o mundo (canvas
-     próprio sob o HUD, sem capturar toque). Quantidade pela
-     qualidade que o jogador escolheu — nunca muda a qualidade dele. */
-  var natalSnowCv = null, natalSnowCtx = null, natalFlakes = [];
-  function updateNatalSnow(dt) {
-    var on = natalAtivo() && state === "playing" && !dungeon;
+  /* Fogos + confete de Ano Novo (até 06/01/2027): canvas próprio
+     sobre o mundo e sob HUD/controles, sem capturar toque e sem
+     cobrir o centro — estouros no alto da tela, confete leve só
+     nas praças/cidades. Quantidade pela qualidade que o jogador
+     escolheu (⚡ Desempenho = menos fagulhas e intervalo maior);
+     a qualidade dele nunca muda sozinha. Sem bloom. */
+  var fogosCv = null, fogosCtx = null, fogosSparks = [], fogosConfete = [];
+  var fogosTimer = 2.5, fogosReduced = false;
+  try {
+    fogosReduced = !!(window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  } catch (e) {}
+  var FOGOS_COLS = ["#ffd75e", "#ff8ad8", "#5fd3c9", "#b18cff", "#ff9a3c", "#e8ecf2", "#8be15d"];
+  function launchFogos(n) {
+    if (!anoNovoAtivo()) return;
+    var w = window.innerWidth || 360, h = window.innerHeight || 640;
+    var per = settings.quality === "alta" ? 52
+      : settings.quality === "media" ? 38 : 24;
+    if (fogosReduced) per = Math.round(per / 2);
+    for (var b = 0; b < (n || 1); b++) {
+      var cx = w * (0.2 + Math.random() * 0.6);
+      var cy = h * (0.13 + Math.random() * 0.17); // céu, longe do centro/HUD
+      var col = FOGOS_COLS[Math.floor(Math.random() * FOGOS_COLS.length)];
+      for (var i = 0; i < per; i++) {
+        var ang = (i / per) * Math.PI * 2 + Math.random() * 0.24;
+        var spd = 46 + Math.random() * 128;
+        fogosSparks.push({ x: cx, y: cy, vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 24, t: 0,
+          life: 0.85 + Math.random() * 0.75,
+          color: Math.random() < 0.72 ? col
+            : FOGOS_COLS[Math.floor(Math.random() * FOGOS_COLS.length)],
+          size: 1.6 + Math.random() * 1.9 });
+      }
+    }
+    if (fogosSparks.length > 420) fogosSparks.splice(0, fogosSparks.length - 420);
+    try { sfx.fogos(); } catch (e) {}
+  }
+  function updateFogos(dt) {
+    var nearCity = false;
+    try {
+      nearCity = !!safeCityAt(player.x, player.y) ||
+        nearestCityDistTiles(player.x, player.y) < 5;
+    } catch (e) {}
+    var on = anoNovoAtivo() && state === "playing" && !dungeon &&
+      (nearCity || fogosSparks.length > 0);
     if (!on) {
-      if (natalSnowCv && natalSnowCv.style.display !== "none")
-        natalSnowCv.style.display = "none";
+      if (fogosCv && fogosCv.style.display !== "none")
+        fogosCv.style.display = "none";
+      if (!anoNovoAtivo()) { fogosSparks.length = 0; fogosConfete.length = 0; }
       return;
     }
-    if (!natalSnowCv) {
-      natalSnowCv = document.createElement("canvas");
-      natalSnowCv.id = "natalSnow";
-      natalSnowCv.setAttribute("aria-hidden", "true");
-      document.body.appendChild(natalSnowCv);
-      natalSnowCtx = natalSnowCv.getContext("2d");
+    if (!fogosCv) {
+      fogosCv = document.createElement("canvas");
+      fogosCv.id = "anoNovoFogos";
+      fogosCv.setAttribute("aria-hidden", "true");
+      document.body.appendChild(fogosCv);
+      fogosCtx = fogosCv.getContext("2d");
     }
     var w = window.innerWidth || 360, h = window.innerHeight || 640;
-    if (natalSnowCv.width !== w || natalSnowCv.height !== h) {
-      natalSnowCv.width = w; natalSnowCv.height = h;
+    if (fogosCv.width !== w || fogosCv.height !== h) {
+      fogosCv.width = w; fogosCv.height = h;
     }
-    natalSnowCv.style.display = "block";
-    var target = settings.quality === "alta" ? 150
-      : settings.quality === "media" ? 90 : 45;
-    while (natalFlakes.length < target)
-      natalFlakes.push({ x: Math.random() * w, y: Math.random() * h,
-        r: .8 + Math.random() * 2.1, v: 26 + Math.random() * 46,
-        ph: Math.random() * 6.28, sw: 8 + Math.random() * 20 });
-    if (natalFlakes.length > target) natalFlakes.length = target;
-    var g = natalSnowCtx;
+    fogosCv.style.display = "block";
+    // fogos periódicos no céu da vila/cidade
+    if (nearCity && !fogosReduced) {
+      fogosTimer -= dt;
+      if (fogosTimer <= 0) {
+        fogosTimer = settings.quality === "alta" ? 3 + Math.random() * 2.4
+          : settings.quality === "media" ? 4.4 + Math.random() * 2.8
+          : 6.5 + Math.random() * 4;
+        launchFogos(1);
+      }
+    }
+    // confete leve caindo na praça (só perto de cidade)
+    var confTarget = !nearCity || fogosReduced ? 0
+      : settings.quality === "alta" ? 42
+      : settings.quality === "media" ? 28 : 14;
+    while (fogosConfete.length < confTarget)
+      fogosConfete.push({ x: Math.random() * w, y: Math.random() * h,
+        vy: 24 + Math.random() * 34, ph: Math.random() * 6.28,
+        sw: 10 + Math.random() * 22, rot: Math.random() * 6.28,
+        vr: (Math.random() - 0.5) * 5,
+        color: FOGOS_COLS[Math.floor(Math.random() * FOGOS_COLS.length)] });
+    if (fogosConfete.length > confTarget) fogosConfete.length = confTarget;
+    var g = fogosCtx;
     g.clearRect(0, 0, w, h);
-    g.fillStyle = "rgba(255,255,255,.88)";
     var tNow = performance.now() / 1000;
-    g.beginPath(); // um caminho só p/ todos os flocos (antes: 1 fill por floco)
-    for (var i = 0; i < natalFlakes.length; i++) {
-      var f = natalFlakes[i];
-      f.y += f.v * dt;
-      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
-      var fx = f.x + Math.sin(tNow * .9 + f.ph) * f.sw * .14;
-      g.moveTo(fx + f.r, f.y);
-      g.arc(fx, f.y, f.r, 0, 6.283);
+    for (var ci = 0; ci < fogosConfete.length; ci++) {
+      var cf = fogosConfete[ci];
+      cf.y += cf.vy * dt; cf.rot += cf.vr * dt;
+      if (cf.y > h + 8) { cf.y = -8; cf.x = Math.random() * w; }
+      var cfx = cf.x + Math.sin(tNow * 1.4 + cf.ph) * cf.sw * 0.4;
+      g.save();
+      g.translate(cfx, cf.y); g.rotate(cf.rot);
+      g.globalAlpha = 0.82;
+      g.fillStyle = cf.color;
+      g.fillRect(-3.4, -1.7, 6.8, 3.4);
+      g.restore();
     }
-    g.fill();
+    g.globalAlpha = 1;
+    g.lineCap = "round";
+    for (var si = fogosSparks.length - 1; si >= 0; si--) {
+      var sp = fogosSparks[si];
+      sp.t += dt;
+      if (sp.t >= sp.life) { fogosSparks.splice(si, 1); continue; }
+      var px = sp.x, py = sp.y;
+      sp.vy += 58 * dt; // gravidade leve: fagulha cai devagar
+      sp.vx *= (1 - 0.9 * dt); sp.vy *= (1 - 0.55 * dt);
+      sp.x += sp.vx * dt; sp.y += sp.vy * dt;
+      g.globalAlpha = Math.max(0, 1 - sp.t / sp.life);
+      g.strokeStyle = sp.color; g.lineWidth = sp.size;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(sp.x, sp.y); g.stroke();
+    }
+    g.globalAlpha = 1;
   }
   function frame(ts) {
     requestAnimationFrame(frame); // agenda já: erro nenhum para o motor
@@ -41175,7 +41493,7 @@ three/build/three.module.js:
       noteFrameError(e);
       try { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; } catch (e2) {}
     }
-    try { updateNatalSnow(dtReal); } catch (e) {}
+    try { updateFogos(dtReal); } catch (e) {}
     var nowMs = (window.performance && performance.now) ? performance.now() : ts;
     var cost = nowMs - t0;
     if (!perfWin.start) perfWin.start = nowMs;
@@ -41213,6 +41531,14 @@ three/build/three.module.js:
   window.__valeDosSlimes = {
     debug: {
       forceEvent: function (type) { return startWorldEvent(type); },
+      fogos: function (n) { launchFogos(n || 2); return fogosSparks.length; },
+      cityCount: function (rad) {
+        rad = rad || 6; var n = 0, cells = 0;
+        for (var cx = -rad; cx <= rad; cx++) for (var cy = -rad; cy <= rad; cy++) {
+          cells++; if (cityInCell(cx, cy)) n++;
+        }
+        return { cities: n, cells: cells };
+      },
       endEvent: function () { if (worldEvent) endWorldEvent(false); },
       spawnMob: function (kind, opts) {
         opts = opts || {};
@@ -41294,6 +41620,8 @@ three/build/three.module.js:
                event: worldEvent ? { type: worldEvent.type, name: worldEvent.name, x: worldEvent.x, y: worldEvent.y,
                                      remaining: worldEvent.remaining, progress: worldEvent.progress, goal: worldEvent.goal } : null,
                nextEventIn: nextEventIn,
+               anoNovo: { ativo: anoNovoAtivo(), fogos: fogosSparks.length,
+                          confete: fogosConfete.length },
                dungeon: dungeon ? { theme: dungeon.theme.id, name: dungeon.theme.name, bossDead: dungeon.bossDead,
                                     chestOpened: dungeon.chestOpened, chestX: dungeon.chestX, chestY: dungeon.chestY,
                                     exitX: dungeon.exitX, exitY: dungeon.exitY } : null,

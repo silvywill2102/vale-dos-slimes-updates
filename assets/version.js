@@ -1,4 +1,4 @@
-window.__valeCloudVersion="1.0.32";/*VALE_VERSION:1.0.32 "version":"1.0.32"*/
+window.__valeCloudVersion="1.0.33";/*VALE_VERSION:1.0.33 "version":"1.0.33"*/
 /* Carimbo da versão publicada, lido de dentro do APK via <script>
    (rota sem bloqueio de CORS). REGRA: o marcador fica na PRIMEIRA
    linha deste arquivo e sobe JUNTO com o marcador do topo do

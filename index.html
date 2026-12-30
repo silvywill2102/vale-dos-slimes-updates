@@ -1,11 +1,11 @@
 <!doctype html>
-<!--VALE_VERSION:1.0.36 GAME_VERSION = "1.0.36" "version":"1.0.36" version: 1.0.36-->
+<!--VALE_VERSION:1.0.37 GAME_VERSION = "1.0.37" "version":"1.0.37" version: 1.0.37-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="vale-version" content="1.0.36" />
-<meta name="version" content="1.0.36" />
-<script>window.__valeVersion="1.0.36";window.GAME_VERSION="1.0.36";</script>
+<meta name="vale-version" content="1.0.37" />
+<meta name="version" content="1.0.37" />
+<script>window.__valeVersion="1.0.37";window.GAME_VERSION="1.0.37";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#10160f" />
@@ -21,11 +21,11 @@
 <meta name="apple-mobile-web-app-title" content="Vale dos Slimes" />
 <meta name="application-name" content="Vale dos Slimes" />
 <meta name="description" content="Vale dos Slimes (beta) — RPG de aventura em mundo infinito: sete classes, missões sem fim e mini-chefes. Adicione à tela inicial para jogar pelo ícone, em tela cheia." />
-<link rel="manifest" href="assets/manifest.webmanifest?v=1.0.36" />
+<link rel="manifest" href="assets/manifest.webmanifest?v=1.0.37" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
 <title>Vale dos Slimes · Beta — RPG de mundo infinito</title>
-<link rel="preload" as="image" href="assets/capa-ano-novo.svg?v=1.0.36" />
+<link rel="preload" as="image" href="assets/capa-ano-novo.svg?v=1.0.37" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet" />
@@ -1295,9 +1295,9 @@
     background-image:
       linear-gradient(180deg, rgba(5,9,20,0) 0%, rgba(5,9,20,0) 46%,
         rgba(5,9,20,.30) 60%, rgba(5,9,20,.88) 76%, rgba(5,9,20,.97) 100%),
-      url("assets/capa-ano-novo.svg?v=1.0.36"),
+      url("assets/capa-ano-novo.svg?v=1.0.37"),
       linear-gradient(rgba(5,9,20,.78), rgba(5,9,20,.78)),
-      url("assets/capa-ano-novo.svg?v=1.0.36");
+      url("assets/capa-ano-novo.svg?v=1.0.37");
     background-size: cover, min(100%, 56.25dvh) auto, cover, cover;
     background-position: center, center top, center, center;
     background-repeat: no-repeat;
@@ -1361,9 +1361,9 @@
       background-image:
         linear-gradient(90deg, rgba(5,9,20,0) 0%, rgba(5,9,20,0) 48%,
           rgba(5,9,20,.80) 70%, rgba(5,9,20,.95) 100%),
-        url("assets/capa-ano-novo.svg?v=1.0.36"),
+        url("assets/capa-ano-novo.svg?v=1.0.37"),
         linear-gradient(rgba(5,9,20,.80), rgba(5,9,20,.80)),
-        url("assets/capa-ano-novo.svg?v=1.0.36");
+        url("assets/capa-ano-novo.svg?v=1.0.37");
       background-size: cover, auto 100%, cover, cover;
       background-position: center, left center, center, center;
       align-items: center; justify-content: flex-end;
@@ -20945,13 +20945,27 @@ three/build/three.module.js:
      assets/version.json: é ele que o vigia de atualização (fim da
      página) confere para o link e o APK pegarem a correção sozinhos,
      sem sincronizar na mão e sem reinstalar. Nunca reuse um número. */
-  var GAME_VERSION = "1.0.36";
+  var GAME_VERSION = "1.0.37";
   /* Pontes para o vigia de atualização (script no fim da página):
      versão em execução, estado atual e salvar antes de recarregar. */
   window.__valeVersion = GAME_VERSION;
   window.__valeState = function () { return state; };
   window.__valeSaveNow = function () { try { saveGame(true, true); } catch (e) {} };
   var PATCH_NOTES = [
+    { version: "1.0.37", date: "30/12/2026",
+      title: "🧍 Detalhes esculpidos: rosto, cabelo em mechas, armadura anatômica e árvores mais vivas",
+      fixes: [
+        "👀 ROSTO ESCULPIDO DE VERDADE: mandíbula afunilando até um queixo pequeno e redondo (acabou o bloco quadrado), maçãs cheias, testa curva, olhos com íris grande cobrindo o branco e pálpebra esculpida por cima (sem olho arregalado), sobrancelha grossa afunilando na ponta, nariz curto com ponta redonda e asas, boca mais larga com lábio inferior cheio e orelha com hélice. Vale para as 7 classes ♂/♀, NPCs, aventureiros e humanoides.",
+        "💇 CABELO EM MECHAS SOBREPOSTAS: a franja perdeu a borda reta — agora são duas camadas de mechas grossas sobrepostas, com comprimentos irregulares e pontas, varrendo um pouco para o lado como nas suas fotos. O topo virou mechas grossas varridas para trás (acabou a coroa de espetos). O cabelo longo feminino perdeu a placa lisa nas costas: feixe de mechas em S com movimento e pontas em alturas diferentes, e mechas da frente caindo sobre os ombros.",
+        "🛡️ ARMADURA SUAVIZADA E ANATÔMICA: a placa agora veste o corpo como uma segunda pele curvada — couraça colada no peito e na cintura de cada anatomia (♂ e ♀), lames do abdômen abraçando a cintura em placas sobrepostas (acabou o efeito mola), saia de placas seguindo o quadril e subindo nas laterais para a perna andar, ombreiras proporcionais abraçando o ombro sem esmagar o pescoço, cotoveleira e joelheira acompanhando as juntas, greva e placa da coxa coladas na perna e brilho do aço controlado. Equipamento equipado continua aparecendo com material, cor e efeitos da peça.",
+        "🧤 MÃOS, BOTAS E ROUPA COM ACABAMENTO: fileira dos nós dos dedos no dorso da mão, dedos abrindo levemente com unhas, bota com costura da biqueira, calcanhar e fivela da tira, fivelas de verdade nas tiras do peito e costuras pespontadas na roupa de tecido. Trapézio ligando pescoço e ombros sem degrau.",
+        "🌳 ÁRVORES UM DEGRAU ACIMA: copa com mais variação de tom e volume (tufos menores e irregulares, topo pegando sol, parte de baixo na sombra), galhos grossos e visíveis ligando o tronco à copa com galhos secundários até a borda, tronco com mais curva, nó e raízes agarrando o chão. Espécie por bioma e translucidez na frente da câmera mantidas.",
+        "🌵 CACTOS COM ACABAMENTO LEVE: leque de espinhos em cada areola, flor em duas camadas de pétalas com estames e montinho de areia assentando a base — sem redesenhar o que já estava bom.",
+        "⚡ DESEMPENHO E SUA ESCOLHA: detalhe concentrado onde o olho vê, ⚡ Desempenho segue leve, otimização de multidão mantida e a qualidade continua sendo a SUA escolha — nada muda sozinho. Arma com pegada e movimento próprios, escudo em pé na frente e sem capa, como sempre.",
+        "💾 NADA SE PERDE: conta, personagens, save, aparência, equipamentos, cidades descobertas e configurações continuam exatamente como estavam — esta rodada só refina o visual.",
+        "🏷️ Confira no selo da tela de abertura: \u201cBeta · versão 1.0.37 · link e APK alinhados \u2713\u201d. Se o seu APK ainda mostra versão menor, toque em ⬆ Atualizar: ele puxa esta sozinho, sem baixar APK de novo e sem perder o save."
+      ],
+      news: [] },
     { version: "1.0.36", date: "30/12/2026",
       title: "🎨 Reformulação geral: personagem das suas referências, árvores, cactos e cenário orgânico",
       fixes: [
@@ -33889,8 +33903,11 @@ three/build/three.module.js:
       var pp = geo.attributes.position;
       for (var v = 0; v < pp.count; v++) {
         var px = pp.getX(v), py = pp.getY(v), pz = pp.getZ(v);
+        /* copa 1.0.37: volume irregular de folhagem, nao bola lisa --
+           duas frequencias de deslocamento por vertice */
         var j = 1 + (seedHash(Math.round((px + r) * 61), Math.round((py + pz + r) * 61),
-                              401 + (x * 13 | 0)) - .5) * .14;
+                              401 + (x * 13 | 0)) - .5) * .24 +
+                Math.sin(Math.atan2(pz, px) * 5 + py * 4.2 + x * 3) * .055;
         pp.setXYZ(v, px * j, py * j * (squash || .82), pz * j);
       }
       geo.computeVertexNormals();
@@ -33949,10 +33966,12 @@ three/build/three.module.js:
           var cx2 = lean * s * (yy / bodyH);
           g3Ball(.021 * s, spineMat, cx2 + Math.sin(th2) * rr, yy, Math.cos(th2) * rr, grp)
             .castShadow = false;
-          if (q === "alta")
+          if (q === "alta") for (var fan = -1; fan <= 1; fan++)
             g3Tube([[cx2 + Math.sin(th2) * rr, yy, Math.cos(th2) * rr],
-                    [cx2 + Math.sin(th2) * (rr + .055 * s), yy + .03 * s, Math.cos(th2) * (rr + .055 * s)]],
-              .006 * s, .0015 * s, spineMat, grp, { rad: 4, tub: 3 }).castShadow = false;
+                    [cx2 + Math.sin(th2 + fan * .16) * (rr + .05 * s),
+                     yy + (.032 - Math.abs(fan) * .014) * s,
+                     Math.cos(th2 + fan * .16) * (rr + .05 * s)]],
+              .005 * s, .0012 * s, spineMat, grp, { rad: 4, tub: 3 }).castShadow = false;
         }
       }
       // flor aberta em taca no topo + botoes
@@ -33963,9 +33982,23 @@ three/build/three.module.js:
           topX + Math.cos(pa2) * .11 * s, bodyH + .13 * s, Math.sin(pa2) * .11 * s, grp, 1, .5, 1);
         petal.rotation.z = Math.cos(pa2) * .55; petal.rotation.x = -Math.sin(pa2) * .55;
       }
-      g3Ball(.062 * s, g3Mat("#ffd75e", .5), topX, bodyH + .16 * s, 0, grp);
+      for (var pt2 = 0; pt2 < 6; pt2++) { // camada interna da flor
+        var pa3 = pt2 / 6 * Math.PI * 2 + .4;
+        var petal2 = g3Ball(.058 * s, g3Mat("#f6c3da", .55),
+          topX + Math.cos(pa3) * .062 * s, bodyH + .17 * s,
+          Math.sin(pa3) * .062 * s, grp, 1, .55, 1);
+        petal2.rotation.z = Math.cos(pa3) * .35; petal2.rotation.x = -Math.sin(pa3) * .35;
+      }
+      g3Ball(.055 * s, g3Mat("#ffd75e", .5), topX, bodyH + .175 * s, 0, grp);
+      if (q !== "baixa") for (var stm = 0; stm < 7; stm++) // estames
+        g3Ball(.013 * s, g3Mat("#fff3b0", .5),
+          topX + Math.cos(stm * 2.4) * .032 * s, bodyH + .215 * s,
+          Math.sin(stm * 2.4) * .032 * s, grp).castShadow = false;
       if (seed > .45) g3Ball(.05 * s, g3Mat("#e87ab0", .55),
         topX + .17 * s, bodyH + .02 * s, .1 * s, grp, 1, 1.25, 1); // botao fechado
+      // montinho de areia assentando a base (acabamento leve)
+      g3Ball(.62 * s, g3Mat("#d9bd8a", .97), 0, -.04 * s, 0, grp, 1.25, .22, 1.25)
+        .castShadow = false;
       // assentado: pedrinhas e mato seco na base
       for (var st = 0; st < 5; st++) {
         var sta = seedHash(st, 5, 505) * 6.28, std = (.45 + seedHash(st, 6, 506) * .4) * s;
@@ -34014,6 +34047,13 @@ three/build/three.module.js:
         }
         tuft(.06 * s, ty + .05 * s, 0, tr * .52, pine, .68);
       }
+      for (var prt = 0; prt < 5; prt++) { // raizes do pinheiro
+        var pra = prt * 1.26 + seed * 3;
+        g3Tube([[Math.cos(pra) * .16 * s, .34 * s, Math.sin(pra) * .16 * s],
+                [Math.cos(pra) * .42 * s, .1 * s, Math.sin(pra) * .42 * s],
+                [Math.cos(pra) * .66 * s, -.02 * s, Math.sin(pra) * .66 * s]],
+          .085 * s, .026 * s, barkDark, grp, { rad: 6, tub: 8 });
+      }
       tuft(.09 * s, 4.32 * s, 0, .3 * s, pineL, 1.15); // ponta viva
       if (pr.biome === "neve") tuft(.09 * s, 4.52 * s, 0, .17 * s, snowM, .8);
     } else if (pr.treeType === "morta") {
@@ -34058,25 +34098,35 @@ three/build/three.module.js:
       }
     } else { // folhosa: tronco com curva, galhos e copa em camadas
       var tall = pr.biome === "floresta" ? 1.18 : pr.biome === "pantano" ? .92 : 1;
-      var bend2 = (seed - .5) * .34;
-      g3Sculpt([[0, .46, .46, 0, 0], [.5, .36, .36, bend2 * .12, 0],
-                [1.2, .28, .28, bend2 * .35, 0], [1.9, .21, .21, bend2 * .65, 0],
-                [2.45, .14, .14, bend2, 0]
+      var bend2 = (seed - .5) * .44;
+      g3Sculpt([[0, .52, .52, 0, 0], [.28, .42, .42, bend2 * .05, 0],
+                [.7, .345, .345, bend2 * .16, 0], [1.3, .27, .27, bend2 * .4, 0],
+                [1.9, .205, .205, bend2 * .68, 0], [2.45, .135, .135, bend2, 0]
                ].map(function (p) {
         return [p[0] * tall * s, p[1] * s, p[2] * s, p[3] * s, 0];
       }), bark, grp, { capT: .08 * s,
-        disp: function (th, y) { return Math.sin(th * 10 + y * 2.2) * .014 * s; } });
+        disp: function (th, y) { return Math.sin(th * 10 + y * 2.2) * .016 * s +
+          Math.sin(th * 5 - y * 3.1) * .01 * s; } });
+      if (q !== "baixa") { // no do tronco + galho quebrado
+        var knotA = seed * 6.28;
+        g3Ball(.068 * s, barkDark, Math.cos(knotA) * .255 * s + bend2 * .3 * s,
+          1.15 * tall * s, Math.sin(knotA) * .255 * s, grp, .8, 1.3, .8);
+        g3Tube([[bend2 * .5 * s, 1.62 * tall * s, 0],
+                [bend2 * .5 * s + Math.cos(knotA + 2.4) * .42 * s, 1.78 * tall * s,
+                 Math.sin(knotA + 2.4) * .42 * s]],
+               .05 * s, .02 * s, bark, grp, { rad: 6, tub: 8 });
+      }
       for (var rt = 0; rt < 6; rt++) { // raizes expostas curvadas
         var ra = rt * 1.05 + seed * 3;
-        g3Tube([[Math.cos(ra) * .22 * s, .42 * s, Math.sin(ra) * .22 * s],
-                [Math.cos(ra) * .52 * s, .13 * s, Math.sin(ra) * .52 * s],
-                [Math.cos(ra) * .86 * s, -.02 * s, Math.sin(ra) * .86 * s]],
-          .1 * s, .028 * s, bark, grp, { rad: 7, tub: 10 });
+        g3Tube([[Math.cos(ra) * .2 * s, .5 * s, Math.sin(ra) * .2 * s],
+                [Math.cos(ra) * .48 * s, .16 * s, Math.sin(ra) * .48 * s],
+                [Math.cos(ra) * .78 * s, -.02 * s, Math.sin(ra) * .78 * s]],
+          .13 * s, .035 * s, bark, grp, { rad: 7, tub: 10 });
       }
-      var leafCols = pr.biome === "pantano" ? ["#46663a", "#557a44", "#38542e", "#6b8f52"]
-        : pr.biome === "floresta" ? ["#35652e", "#447a38", "#2a5226", "#548c42"]
-        : pr.biome === "neve" ? ["#4a7050", "#5a8560", "#3c5e42", "#6f9a72"]
-        : ["#4c843c", "#5f9a48", "#3e7032", "#76b058"];
+      var leafCols = pr.biome === "pantano" ? ["#46663a", "#557a44", "#38542e", "#6b8f52", "#2f4a28", "#7fa463"]
+        : pr.biome === "floresta" ? ["#35652e", "#447a38", "#2a5226", "#548c42", "#21431e", "#67a04e"]
+        : pr.biome === "neve" ? ["#4a7050", "#5a8560", "#3c5e42", "#6f9a72", "#334f38", "#86b088"]
+        : ["#4c843c", "#5f9a48", "#3e7032", "#76b058", "#335e28", "#8cc46a"];
       var leafMats = leafCols.map(function (c) {
         return g3Mat(c, .93, 0, { tex: "leaf", bump: .035 });
       });
@@ -34091,10 +34141,22 @@ three/build/three.module.js:
         var mz = Math.sin(ma) * wide * .62;
         var my = topY + (.55 + seedHash(mb, 21, 601) * .75) * s;
         centers.push([mx, my, mz]);
-        g3Tube([[bend2 * .65 * s, 1.9 * tall * s, 0],
-                [topX2 + Math.cos(ma) * wide * .3, topY + .28 * s, Math.sin(ma) * wide * .3],
-                [mx, my - .18 * s, mz]],
-          .085 * s, .03 * s, bark, grp, { rad: 7, tub: 12 });
+        /* galho visivel ligando tronco a copa (1.0.37): nasce mais
+           baixo, grosso na base, e um secundario abre p/ a borda */
+        g3Tube([[bend2 * .55 * s, 1.72 * tall * s, 0],
+                [topX2 + Math.cos(ma) * wide * .32, topY + .22 * s, Math.sin(ma) * wide * .32],
+                [mx, my - .2 * s, mz]],
+          .105 * s, .034 * s, bark, grp, { rad: 7, tub: 12 });
+        if (q !== "baixa") {
+          var ta3 = ma + .55;
+          g3Tube([[topX2 + Math.cos(ma) * wide * .34, topY + .26 * s,
+                   Math.sin(ma) * wide * .34],
+                  [topX2 + Math.cos(ta3) * wide * .68, my - .32 * s,
+                   Math.sin(ta3) * wide * .68],
+                  [topX2 + Math.cos(ta3) * wide * .9, my - .18 * s,
+                   Math.sin(ta3) * wide * .9]],
+            .042 * s, .016 * s, barkDark, grp, { rad: 6, tub: 10 });
+        }
       }
       centers.push([topX2, topY + 1.25 * s, 0]);
       // miolo escuro (volume interno, nao bola chapada)
@@ -34105,22 +34167,28 @@ three/build/three.module.js:
              leafMats[i % 2], .8);
       });
       // camada externa: tufos menores ao redor, topo pegando sol
-      var outerN = q === "baixa" ? 7 : q === "alta" ? 16 : 11;
+      var outerN = q === "baixa" ? 7 : q === "alta" ? 22 : 15;
       for (var ob = 0; ob < outerN; ob++) {
         var oa = seedHash(ob, 41, 603) * Math.PI * 2;
-        var od = wide * (.55 + seedHash(ob, 43, 604) * .5);
-        var oy = topY + (.35 + seedHash(ob, 47, 605) * 1.5) * s;
+        var od = wide * (.5 + seedHash(ob, 43, 604) * .58);
+        var oy = topY + (.3 + seedHash(ob, 47, 605) * 1.55) * s;
         var sunSide = Math.cos(oa + 2.2) > .25 && oy > topY + .9 * s;
+        var shadeSide = Math.cos(oa + 2.2) < -.45 && oy < topY + .8 * s;
         tuft(topX2 + Math.cos(oa) * od, oy, Math.sin(oa) * od,
-             (.34 + seedHash(ob, 53, 606) * .26) * s,
-             sunSide ? leafMats[3] : leafMats[ob % 3], .8);
+             (.27 + seedHash(ob, 53, 606) * .24) * s,
+             sunSide ? leafMats[3 + (ob % 2) * 2] :
+             shadeSide ? leafMats[4] : leafMats[ob % 3],
+             .68 + seedHash(ob, 59, 608) * .3);
       }
       // saias pendentes na borda de baixo da copa
-      var skirtN = q === "baixa" ? 4 : 8;
+      var skirtN = q === "baixa" ? 4 : 9;
       for (var sk = 0; sk < skirtN; sk++) {
-        var ska = sk / skirtN * Math.PI * 2 + seed * 2;
-        tuft(topX2 + Math.cos(ska) * wide * .82, topY + .18 * s,
-             Math.sin(ska) * wide * .82, .42 * s, leafMats[sk % 2], .95);
+        var ska = sk / skirtN * Math.PI * 2 + seed * 2 + seedHash(sk, 67, 609) * .4;
+        tuft(topX2 + Math.cos(ska) * wide * (.76 + seedHash(sk, 71, 610) * .16),
+             topY + (.1 + seedHash(sk, 73, 611) * .22) * s,
+             Math.sin(ska) * wide * (.76 + seedHash(sk, 71, 610) * .16),
+             (.34 + seedHash(sk, 79, 612) * .16) * s,
+             leafMats[sk % 3 === 2 ? 4 : sk % 2], .92);
       }
       if (pr.biome === "pantano" && q !== "baixa") // musgo espanhol
         for (var ms = 0; ms < 6; ms++) {
@@ -35679,9 +35747,9 @@ three/build/three.module.js:
     var hairMat = g3Mat(o.hair || "#4a3421", .55, 0, { tex: "hair", bump: .022 });
     var hairDark = g3Mat(shade(o.hair || "#4a3421", -30), .62, 0, { tex: "hair", bump: .022 });
     var steel = g3Mat(o.darkPlate ? (o.plateColor || "#454c56") : "#7c8794",
-      o.darkPlate ? .36 : .32, o.darkPlate ? .64 : .82, { tex: "plate", bump: .012 });
+      o.darkPlate ? .44 : .42, o.darkPlate ? .58 : .72, { tex: "plate", bump: .007 });
     var steelDark = g3Mat(o.darkPlate ? shade(o.plateColor || "#3a3f47", -36) : "#4e5761",
-      .48, .8, { tex: "plate", bump: .026 });
+      .54, .68, { tex: "plate", bump: .014 });
     var edgeMat = g3Mat("#a7b2bd", .3, .88, { tex: "plate", bump: .014 });
     var trimMat = o.darkPlate ? edgeMat : accentMat;
     var leather = g3Mat(o.leatherColor || "#6b4a2e", .9, 0, { tex: "leather", bump: .045 });
@@ -35752,7 +35820,7 @@ three/build/three.module.js:
                ? Math.sin(th * 8 + yy * 7) * .0026 * u * g3G(yy + .24, .2) : 0); // dobra da calça
         } });
       if (o.armorLegs && !o.thighCloth) { // cuissard: placa sobre a coxa
-        var cuS = o.darkPlate ? 1.12 : 1;
+        var cuS = o.darkPlate ? 1.04 : .97;
         g3Patch(function (uu, vv) {
           var th = (uu - .5) * 2.5, y = (-.03 - vv * .36) * u;
           var rx = (.112 - vv * .04) * cuS * bulk * u, rz = (.122 - vv * .042) * cuS * bulk * u;
@@ -35779,7 +35847,7 @@ three/build/three.module.js:
       g3Ball((fem ? .05 : .055) * bulk * u, o.bareLegs ? skin : shinMat, 0, 0, .012 * u,
         knee, .92, .95, .9); // joelho
       if (o.armorLegs) { // joelheira em placa + greva + lames
-        var pkS = o.darkPlate ? 1.3 : 1.05;
+        var pkS = o.darkPlate ? 1.14 : .98;
         g3Patch(function (uu, vv) {
           var th = (uu - .5) * 1.9, y = (.055 - vv * .15) * u;
           var r = (.068 + Math.sin(vv * Math.PI) * .02) * pkS * bulk * u;
@@ -35790,8 +35858,8 @@ three/build/three.module.js:
         pkTip.scale.x = .8;
         g3Patch(function (uu, vv) { // greva frontal seguindo a canela
           var th = (uu - .5) * 2.35, y = (-.07 - vv * .35) * u;
-          var rx = (.066 - vv * .026) * bulk * u, rz = (.076 - vv * .032) * bulk * u;
-          var ridge = g3G(th, .22) * .009 * u;
+          var rx = (.061 - vv * .024) * bulk * u, rz = (.07 - vv * .03) * bulk * u;
+          var ridge = g3G(th, .22) * .006 * u;
           return [Math.sin(th) * (rx + ridge), y, -.008 * u + Math.cos(th) * (rz + ridge)];
         }, 14, 10, steel, knee, .008 * u);
         if (det) g3Tube([[0, -.08 * u, .082 * u], [0, -.24 * u, .068 * u],
@@ -35835,6 +35903,22 @@ three/build/three.module.js:
           bootMat, ankle, { detail: det }); // cano sobre o tornozelo
         g3RingTube(.047 * bulk * u, .051 * bulk * u, .035 * u, .008 * u,
           o.armorLegs ? trimMat : leatherDark, ankle, { cz: -.004 * u });
+        if (det) { // bota com forma: costura da biqueira + calcanhar
+          var toePts = [];
+          for (var tp = 0; tp <= 8; tp++) {
+            var ta2 = (tp / 8 - .5) * 2.2;
+            toePts.push([Math.sin(ta2) * .043 * bulk * u,
+                         (-.052 + Math.cos(ta2) * .012) * u,
+                         (.118 + Math.cos(ta2) * .014) * u]);
+          }
+          g3Tube(toePts, .0042 * u, .0042 * u, leatherDark, ankle,
+                 { rad: 5, tub: 16 }).castShadow = false;
+          g3Sculpt(P([[ -.092,.034,.03,0,-.082],[-.062,.037,.033,0,-.084],
+                      [-.04,.035,.03,0,-.082]]),
+            leatherDark, ankle, { detail: det }); // calcanhar
+          g3Ball(.011 * u, accentMat, side * .049 * bulk * u, .012 * u, .01 * u,
+            ankle, .5, 1, 1.25).castShadow = false; // fivela da tira
+        }
         if (o.darkPlate) { // biqueira e faixa vermelhas + espinho do calcanhar
           g3LoftZ([[.12 * u,.04 * bulk * u,.03 * u,-.062 * u],
                    [.17 * u,.03 * bulk * u,.022 * u,-.07 * u],
@@ -35854,7 +35938,7 @@ three/build/three.module.js:
     }
     var legL = leg(-1), legR = leg(1);
     [legL, legR].forEach(function (lg) { // perna curta e volumosa, bota grande
-      lg.hip.scale.set(1.14, .9, 1.14);
+      lg.hip.scale.set(1.08, .9, 1.08);
       lg.ankle.scale.set(1.22, 1.06, 1.18);
     });
     // ---------- quadril, tronco e couraça esculpidos ----------
@@ -35925,15 +36009,18 @@ three/build/three.module.js:
          [.26,.132,.096,0,.002],[.34,.173,.113,0,.004],[.42,.203,.127,0,.004],
          [.49,.197,.117,0,0],[.545,.168,.101,0,-.006],[.59,.12,.083,0,-.01],[.625,.074,.064,0,-.012]];
     if (o.armor) { // couraça: mesma escultura, um palmo maior, em placa
+      /* ARMADURA ANATOMICA 1.0.37: a placa veste o corpo como uma
+         segunda pele curvada -- peito, cintura e quadril do proprio
+         personagem (♂/♀), sem caixa rigida sobre o tronco */
       var cuirassProf = torsoProf.map(function (p) {
-        return [p[0], p[1] + .013, p[2] + .013, p[3], p[4]];
+        return [p[0], p[1] + .0085, p[2] + .0085, p[3], p[4]];
       });
       g3Sculpt(P(cuirassProf), steel, torso, { detail: det, disp: torsoDisp(true) });
       // gambesão de malha aparecendo sob a couraça
       g3Sculpt(P([[ -.02,.16,.116,0,-.004],[.05,.156,.112,0,-.002],[.12,.15,.108,0,0]]),
         o.darkPlate ? clothDark : mail, torso, { detail: det });
       // gorjal e filetes do decote e das cavas
-      g3Sculpt(P([[.545,.128,.1,0,-.008],[.585,.112,.09,0,-.01],[.62,.098,.08,0,-.012]]),
+      g3Sculpt(P([[.545,.122,.095,0,-.008],[.58,.107,.086,0,-.01],[.608,.094,.077,0,-.012]]),
         steelDark, torso, { detail: det });
       g3RingTube((fem ? .112 : .13) * bulk * u, (fem ? .094 : .108) * bulk * u,
         .585 * u, .009 * u, trimMat, torso, { cz: -.01 * u,
@@ -35948,13 +36035,23 @@ three/build/three.module.js:
         }
         g3Tube(pts, .0085 * u, .0085 * u, trimMat, torso, { tub: 28, rad: 7 });
       });
-      if (det) { // lames segmentadas do abdômen (placas sobrepostas)
-        [[.155, .012], [.215, .016], [.275, .02]].forEach(function (lm, li6) {
-          var lrx = (fem ? .122 : .146) + lm[1], lrz = (fem ? .09 : .108) + lm[1] * .8;
-          g3RingTube(lrx * bulk * u, lrz * bulk * u, lm[0] * u, .008 * u,
-            li6 % 2 ? steelDark : trimMat, torso,
-            { cz: .002 * u, a0: -2.25, a1: 2.25,
-              dip: function (a) { return -g3G(a, .9) * .014 * u; } });
+      if (det) { /* lames do abdomen 1.0.37: placas curvadas
+        abracando a cintura e sobrepostas de cima p/ baixo, seguindo
+        a anatomia -- nada de aneis flutuando como mola */
+        [[.3, .128, .096], [.238, .12, .09], [.176, .114, .086]].forEach(
+        function (lm, li6) {
+          var lrx = (fem ? lm[1] * .88 : lm[1]), lrz = (fem ? lm[2] * .9 : lm[2]);
+          g3Patch(function (uu, vv) {
+            var th = (uu - .5) * 4.1;
+            var flare = 1 + vv * .045;
+            return [Math.sin(th) * lrx * flare * bulk * u,
+                    (lm[0] - vv * .052 - g3G(th, .95) * .012) * u,
+                    .002 * u + Math.cos(th) * lrz * flare * bulk * u];
+          }, 20, 5, li6 % 2 ? steelDark : steel, torso, .006 * u);
+          g3RingTube(lrx * 1.045 * bulk * u, lrz * 1.045 * bulk * u,
+            (lm[0] - .052) * u, .005 * u, trimMat, torso,
+            { cz: .002 * u, a0: -2.05, a1: 2.05,
+              dip: function (a) { return -g3G(a, .95) * .012 * u; } });
         });
         [-1, 1].forEach(function (sd) { // arco sob o peitoral
           var arcPts = [];
@@ -35979,33 +36076,36 @@ three/build/three.module.js:
                        [0, .42 * u, (fem ? .128 : .146) * u],
                        [0, .28 * u, (fem ? .112 : .13) * u],
                        [0, .17 * u, (fem ? .1 : .116) * u]],
-        .009 * u, .007 * u, trimMat, torso, { rad: 6, tub: 16 }); // crista da couraça
+        .0062 * u, .005 * u, trimMat, torso, { rad: 6, tub: 16 }); // crista suave da couraca
       var emblemMat = o.armorVis && o.armorVis.gem
         ? g3Mat(o.armorVis.gem, .3, .2, { emissive: o.armorVis.gem, ei: .45 })
         : accentMat;
-      var emblem = o.boneClasp ? null : g3Ball(.034 * u, emblemMat, 0, .47 * u, (fem ? .128 : .142) * u,
+      var emblem = o.boneClasp ? null : g3Ball(.026 * u, emblemMat, 0, .47 * u, (fem ? .122 : .136) * u,
         torso, 1, 1.18, .42);
       if (emblem) emblem.castShadow = false;
       if (det) [-1, 1].forEach(function (sd) { // rebites do peitoral
-        for (var rv = 0; rv < 4; rv++)
-          g3Ball(.0095 * u, accentMat, sd * (.05 + rv * .04) * bulk * u,
-            (.535 - rv * .014) * u, (fem ? .1 : .118) * u, torso).castShadow = false;
+        for (var rv = 0; rv < 3; rv++)
+          g3Ball(.0068 * u, accentMat, sd * (.055 + rv * .042) * bulk * u,
+            (.53 - rv * .016) * u, (fem ? .098 : .114) * u, torso).castShadow = false;
       });
       // faulds: saiote de placas sobrepostas com borda ondulada
       var fauldN = o.darkPlate ? 3 : 2;
       for (var fb = 0; fb < fauldN; fb++) (function (fb2) {
-        var y0 = (-.005 - fb2 * .05) * u, hgt = .07 * u;
-        var rx0 = (fem ? .176 : .184) + fb2 * .012, rz0 = (fem ? .132 : .138) + fb2 * .011;
+        var y0 = (-.005 - fb2 * .048) * u, hgt = .068 * u;
+        var rx0 = (fem ? .17 : .177) + fb2 * .009, rz0 = (fem ? .127 : .132) + fb2 * .008;
         g3Patch(function (uu, vv) {
           var th = -Math.PI + uu * Math.PI * 2;
-          var flare = vv * .02;
-          var y = y0 - vv * hgt + Math.sin(th * 9) * .006 * u * vv;
+          var flare = vv * .013;
+          // barra segue o quadril: sobe nas laterais p/ a perna andar
+          var y = y0 - vv * hgt + Math.abs(Math.sin(th)) * .026 * u * vv +
+                  Math.sin(th * 9) * .004 * u * vv;
           return [Math.sin(th) * (rx0 + flare) * bulk * u, y,
                   -.004 * u + Math.cos(th) * (rz0 + flare) * bulk * u];
-        }, g3Seg(det), 6, fb2 % 2 ? steelDark : steel, torso, .008 * u);
-        g3RingTube((rx0 + .02) * bulk * u, (rz0 + .02) * bulk * u, y0 - hgt,
-          .0075 * u, trimMat, torso, { cz: -.004 * u,
-            dip: function (a) { return Math.sin(a * 9) * .006 * u; } });
+        }, g3Seg(det), 6, fb2 % 2 ? steelDark : steel, torso, .007 * u);
+        g3RingTube((rx0 + .013) * bulk * u, (rz0 + .013) * bulk * u, y0 - hgt,
+          .006 * u, trimMat, torso, { cz: -.004 * u,
+            dip: function (a) { return Math.abs(Math.sin(a)) * .026 * u +
+              Math.sin(a * 9) * .004 * u; } });
       })(fb);
       if (o.darkPlate) { // placa central pontuda + faixa da classe
         g3Patch(function (uu, vv) {
@@ -36018,7 +36118,7 @@ three/build/three.module.js:
           cloth, torso, { detail: det });
       }
       [-1, 1].forEach(function (sd) { // tassets sobre as coxas
-        var tasS = o.darkPlate ? 1.24 : 1;
+        var tasS = o.darkPlate ? 1.08 : .96;
         g3Patch(function (uu, vv) {
           var th = sd * .62 + (uu - .5) * 1.02;
           var y = (-.04 - vv * .165 * tasS) * u;
@@ -36048,8 +36148,10 @@ three/build/three.module.js:
             1 - Math.pow(x / ((fem ? .17 : .215) * bulk * u), 2))) + .006 * u;
           return [x, y, zz];
         }, 12, 2, leather, torso, .006 * u);
-        g3Ball(.016 * u, accentMat, sd * .122 * bulk * u, .5 * u, .122 * u, torso)
-          .castShadow = false;
+        g3Patch(function (uu, vv) { // fivela da tira, sobre a diagonal
+          return [sd * .116 * bulk * u + (uu - .5) * .026 * u,
+                  (.485 + (vv - .5) * .032) * u, .12 * u];
+        }, 4, 4, accentMat, torso, .005 * u).castShadow = false;
       });
       if (o.tabard) { // tabardo curvo com ponta e filetes
         var tabLen = o.longTabard ? .92 : .58;
@@ -36110,6 +36212,19 @@ three/build/three.module.js:
         g3Tube([[0, .45 * u, -(fem ? .104 : .12) * u], [0, .28 * u, -(fem ? .096 : .112) * u],
                 [0, .12 * u, -(fem ? .088 : .102) * u]],
                .0055 * u, .0055 * u, clothDark, torso, { rad: 5, tub: 12 });
+        // pesponto: costuras laterais e da barra em pontos curtos
+        [-1, 1].forEach(function (sd) {
+          for (var st2 = 0; st2 < 7; st2++) {
+            var sy2 = .42 - st2 * .045;
+            g3Tube([[sd * (fem ? .128 : .158) * bulk * u, sy2 * u, .045 * u],
+                    [sd * (fem ? .13 : .16) * bulk * u, (sy2 - .022) * u, .042 * u]],
+                   .0032 * u, .0032 * u, clothDark, torso, { rad: 4, tub: 3 })
+              .castShadow = false;
+          }
+        });
+        g3RingTube((fem ? .122 : .142) * bulk * u, (fem ? .09 : .106) * bulk * u,
+          .135 * u, .0045 * u, clothDark, torso, { cz: .002 * u,
+            dip: function (a) { return -g3G(a, .9) * .01 * u; } }); // barra costurada
       }
     }
     if (o.robe || o.dress) { // manto/vestido com pregas esculpidas até o chão
@@ -36351,10 +36466,10 @@ three/build/three.module.js:
       sh.position.set(side * shW, shoulderY - hipY, 0);
       torso.add(sh);
       var armMat = o.armor && o.sleeves ? clothDark : o.sleeves || o.robe ? cloth : skin;
-      var deltMat = o.armor || o.pauldron ? clothDark : armMat;
-      g3Sculpt(P([[ -.16,.04,.044,side * .006,0],[-.09,.062,.067,side * .01,0],
-                  [-.02,.075,.08,side * .012,0],[.045,.064,.068,side * .008,0],
-                  [.09,.038,.042,0,0]]),
+      var deltMat = o.armor ? steelDark : o.pauldron ? clothDark : armMat;
+      g3Sculpt(P([[ -.16,.037,.041,side * .005,0],[-.09,.056,.061,side * .009,0],
+                  [-.02,.068,.073,side * .011,0],[.045,.058,.062,side * .007,0],
+                  [.09,.035,.039,0,0]]),
         deltMat, sh, { detail: det, capT: .02 * u,
           disp: function (th, y) {
             return g3G(g3AngD(th, side * 1.57), .7) * g3G(y / u + .02, .09) * .012 * u;
@@ -36368,9 +36483,11 @@ three/build/three.module.js:
         var pdMat2 = o.pauldronMat ? pdMat : steelDark;
         var lames = o.spikyPauldron ? 4 : 3;
         for (var li = 0; li < lames; li++) (function (li2) {
-          var R = (.104 + li2 * .013) * pdS * bulk * u;
-          var aTop = 1.34 - li2 * .3, aBot = .5 - li2 * .34;
-          var cx = side * (.016 + li2 * .013) * u, cy = (.02 - li2 * .006) * u;
+          /* ombreira anatomica 1.0.37: proporcional ao ombro, colada
+             no deltoide e longe do pescoco, borda arredondada */
+          var R = (.084 + li2 * .01) * pdS * bulk * u;
+          var aTop = 1.32 - li2 * .3, aBot = .34 - li2 * .3;
+          var cx = side * (.026 + li2 * .01) * u, cy = (.018 - li2 * .008) * u;
           g3Patch(function (uu, vv) {
             var beta = (uu - .5) * 1.95;
             var alpha = aTop + (aBot - aTop) * vv;
@@ -36378,7 +36495,7 @@ three/build/three.module.js:
             return [cx + side * ca * Math.cos(beta) * R,
                     cy + Math.sin(alpha) * R * .92,
                     Math.cos(alpha) * Math.sin(beta) * R * .94];
-          }, 16, 8, li2 % 2 ? pdMat2 : pdMat, sh, .009 * u);
+          }, 16, 8, li2 % 2 ? pdMat2 : pdMat, sh, .011 * u);
           var rimPts = []; // borda enrolada da placa
           for (var ri = 0; ri <= 16; ri++) {
             var beta2 = (ri / 16 - .5) * 1.95, ca2 = Math.cos(aBot);
@@ -36386,7 +36503,7 @@ three/build/three.module.js:
                          cy + Math.sin(aBot) * R * .92,
                          ca2 * Math.sin(beta2) * R * .94]);
           }
-          g3Tube(rimPts, .0085 * u, .0085 * u,
+          g3Tube(rimPts, .0072 * u, .0072 * u,
             o.pauldronMat && !o.pauldronMetal ? leatherDark : trimMat, sh,
             { tub: 32, rad: 6 });
           if (det && li2 === 0) for (var rv3 = 0; rv3 < 5; rv3++) { // rebites
@@ -36433,7 +36550,7 @@ three/build/three.module.js:
       if (o.armor) { // rerebrace: placa do braço
         g3Patch(function (uu, vv) {
           var th = side * 1.05 + (uu - .5) * 3.1;
-          var y = (-.05 - vv * .21) * u, r = (.07 - vv * .014) * ab * bulk * u;
+          var y = (-.05 - vv * .21) * u, r = (.064 - vv * .013) * ab * bulk * u;
           return [Math.sin(th) * r, y, Math.cos(th) * r];
         }, 14, 8, steel, sh, .008 * u);
       } else if (o.sleeves || o.robe) { // manga com dobra no cotovelo
@@ -36449,7 +36566,7 @@ three/build/three.module.js:
            [-.08,.044,.047,0,-.002],[.005,.041,.044,0,0]]
         : [[-.295,.026,.028,0,0],[-.24,.034,.037,0,0],[-.16,.047,.051,0,-.002],
            [-.08,.055,.059,0,-.002],[.005,.051,.055,0,0]];
-      var foreScale = o.armor ? 1.24 : 1;
+      var foreScale = o.armor ? 1.13 : 1;
       g3Sculpt(foreProf.map(function (p) {
         return [p[0] * u, p[1] * ab * bulk * foreScale * u,
                 p[2] * ab * bulk * foreScale * u, 0, (p[3] || 0) * u];
@@ -36461,10 +36578,10 @@ three/build/three.module.js:
             + g3G(th, .55) * g3G(yy + .13, .11) * .006 * u;                    // flexores
         } });
       if (o.armor) { // cotoveleira + manopla com punho aberto
-        var gaS = o.darkPlate ? 1.26 : 1;
+        var gaS = o.darkPlate ? 1.12 : 1;
         g3Patch(function (uu, vv) {
           var th = Math.PI + (uu - .5) * 2.0;
-          var y = (.045 - vv * .11) * u, r = (.056 + Math.sin(vv * Math.PI) * .014) * gaS * bulk * u;
+          var y = (.04 - vv * .1) * u, r = (.05 + Math.sin(vv * Math.PI) * .011) * gaS * bulk * u;
           return [Math.sin(th) * r, y, Math.cos(th) * r];
         }, 12, 8, steel, elbow, .008 * u);
         g3Tube([[0, 0, -.06 * gaS * u], [0, .005 * u, -.105 * gaS * u],
@@ -36502,23 +36619,27 @@ three/build/three.module.js:
       g3Ball(.027 * bulk * u, handMat, -side * .026 * u, -.042 * u, .014 * u, hand,
         .82, 1.15, .85); // tênar (polegar)
       var fLen = [.82, 1, .94, .68];
+      if (det) for (var kb = 0; kb < 4; kb++) // fileira dos nos (dorso)
+        g3Ball(.0115 * bulk * u, handMat, (-.026 + kb * .0173) * bulk * u,
+          -.07 * u, .002 * u, hand, 1, .85, .9);
       for (var fg = 0; fg < (lite ? 0 : 4); fg++) {
         var fx = (-.026 + fg * .0173) * bulk * u, fl = fLen[fg];
+        var spread = (fg - 1.5) * .0045 * bulk * u; // dedos abrem na ponta
         var fr = (fem ? .0088 : .0102) * bulk * u;
         var curl = .16 + fg * .035; // cada dedo fecha um pouco mais que o vizinho
         g3Tube([[fx, -.076 * u, .01 * u],
-                [fx, (-.076 - .03 * fl) * u, (.014 + curl * .02) * u]],
+                [fx + spread * .4, (-.076 - .03 * fl) * u, (.014 + curl * .02) * u]],
                fr, fr * .88, handMat, hand, { rad: 8, tub: 8 }); // falange proximal
-        g3Ball(fr * 1.06, handMat, fx, (-.078 - .03 * fl) * u, (.015 + curl * .02) * u,
-          hand, 1, .92, .92); // nó do dedo
-        g3Tube([[fx, (-.078 - .03 * fl) * u, (.015 + curl * .02) * u],
-                [fx, (-.078 - .052 * fl) * u, (.026 + curl * .07) * u],
-                [fx, (-.08 - .066 * fl) * u, (.04 + curl * .11) * u]],
+        g3Ball(fr * 1.06, handMat, fx + spread * .4, (-.078 - .03 * fl) * u,
+          (.015 + curl * .02) * u, hand, 1, .92, .92); // nó do dedo
+        g3Tube([[fx + spread * .4, (-.078 - .03 * fl) * u, (.015 + curl * .02) * u],
+                [fx + spread * .75, (-.078 - .052 * fl) * u, (.026 + curl * .07) * u],
+                [fx + spread, (-.08 - .066 * fl) * u, (.04 + curl * .11) * u]],
                fr * .84, fr * .6, handMat, hand, { rad: 8, tub: 10 }); // falanges da ponta
         if (o.armor) // lame sobre o nó do dedo
           g3Ball(fr * 1.25, steel, fx, -.082 * u, .008 * u, hand, 1, .8, .9);
         else if (det) // unha na ponta
-          g3Ball(.0068 * u, g3Mat("#e9d9c9", .38), fx,
+          g3Ball(.0068 * u, g3Mat("#e9d9c9", .38), fx + spread,
             (-.084 - .064 * fl) * u, (.044 + curl * .11) * u, hand, 1, 1.2, .5)
             .castShadow = false;
       }
@@ -36551,6 +36672,12 @@ three/build/three.module.js:
       g3Tube([[sd * .04 * u, .055 * u, -.01 * u], [sd * .033 * u, .005 * u, .034 * u],
               [sd * .014 * u, -.045 * u, .05 * u]], .011 * u, .009 * u, skinShade, neck,
              { rad: 7 }); // esternocleidomastoideo
+      // trapezio: rampa suave do pescoco ate o ombro (1.0.37)
+      g3Tube([[sd * .038 * u, .045 * u, -.028 * u],
+              [sd * .095 * u, -.005 * u, -.03 * u],
+              [sd * (fem ? .15 : .175) * bulk * u, -.038 * u, -.018 * u]],
+             .02 * u, .026 * u, o.armor || o.robe ? clothDark : skin, neck,
+             { rad: 7, tub: 12, flatY: .62 });
     });
     if (!fem && det && !o.beard && !o.closedHelm)
       g3Ball(.014 * u, skin, 0, .02 * u, .048 * u, neck, 1, .85, .6); // pomo de Adão
@@ -36565,63 +36692,94 @@ three/build/three.module.js:
     // antes -- e a mudanca de silhueta que se ve de longe no jogo.
     head.scale.set(fem ? 1.3 : 1.34, fem ? 1.24 : 1.27, fem ? 1.26 : 1.3);
     neck.add(head);
+    /* DETALHE 1.0.37: rosto esculpido das referencias -- mandibula
+       afunilando de verdade ate um queixo pequeno e redondo (nada de
+       bloco quadrado), macas cheias, testa curta e curva. */
     var headProf = fem
-      ? [[-.03,.036,.04,0,.03],[0,.055,.06,0,.022],[.035,.068,.073,0,.014],
-         [.075,.078,.083,0,.006],[.115,.082,.089,0,0],[.155,.083,.092,0,-.004],
-         [.195,.079,.089,0,-.008],[.23,.064,.075,0,-.012],[.255,.038,.046,0,-.014]]
-      : [[-.032,.042,.046,0,.032],[0,.062,.066,0,.024],[.035,.074,.078,0,.016],
-         [.075,.084,.087,0,.008],[.115,.088,.092,0,.002],[.155,.089,.095,0,-.003],
-         [.195,.084,.091,0,-.007],[.23,.068,.078,0,-.011],[.256,.041,.049,0,-.013]];
+      ? [[-.034,.032,.037,0,.034],[-.012,.046,.053,0,.028],[.012,.057,.062,0,.02],
+         [.045,.066,.071,0,.012],[.08,.076,.081,0,.005],[.115,.081,.087,0,0],
+         [.155,.082,.09,0,-.004],[.195,.078,.087,0,-.008],
+         [.23,.063,.073,0,-.012],[.255,.037,.045,0,-.014]]
+      : [[-.036,.037,.042,0,.036],[-.012,.053,.059,0,.029],[.012,.064,.068,0,.021],
+         [.045,.072,.076,0,.013],[.08,.082,.085,0,.006],[.115,.087,.09,0,.001],
+         [.155,.088,.093,0,-.003],[.195,.083,.089,0,-.007],
+         [.23,.067,.076,0,-.011],[.256,.04,.048,0,-.013]];
     g3Sculpt(P(headProf), skin, head, { detail: det, capT: .028 * u, capB: -.012 * u,
       sub: settings.quality === "baixa" ? 3 : 5,
       disp: function (th, y) {
         var yy = y / u, d = 0;
         [-1, 1].forEach(function (sd) {
-          d += g3G(g3AngD(th, sd * .78), .34) * g3G(yy - .082, .042) *
-            (fem ? .010 : .008) * u;                                   // maçãs
-          d -= g3G(g3AngD(th, sd * .62), .3) * g3G(yy - .048, .034) *
-            (fem ? .004 : .006) * u;                                   // cova sob a maçã
-          d -= g3G(g3AngD(th, sd * .4), .3) * g3G(yy - .122, .032) * .006 * u; // órbitas
-          d += g3G(g3AngD(th, sd * 1.25), .36) * g3G(yy - .02, .045) *
-            (fem ? .002 : .010) * u;                                   // ângulo da mandíbula
-          d += g3G(g3AngD(th, sd * 1.02), .3) * g3G(yy + .008, .04) *
-            (fem ? .001 : .005) * u;                                   // linha do maxilar
+          d += g3G(g3AngD(th, sd * .72), .36) * g3G(yy - .078, .04) *
+            (fem ? .012 : .010) * u;                                   // maçãs cheias
+          d -= g3G(g3AngD(th, sd * .58), .28) * g3G(yy - .042, .03) *
+            (fem ? .003 : .005) * u;                                   // cova sob a maçã
+          d -= g3G(g3AngD(th, sd * .38), .3) * g3G(yy - .12, .03) * .005 * u; // órbitas
+          d += g3G(g3AngD(th, sd * 1.28), .34) * g3G(yy - .028, .04) *
+            (fem ? .001 : .008) * u;                                   // ângulo da mandíbula
+          d -= g3G(g3AngD(th, sd * .95), .3) * g3G(yy + .01, .034) *
+            (fem ? .004 : .002) * u;                                   // afunila p/ o queixo
           d += g3G(g3AngD(th, sd * 1.5), .4) * g3G(yy - .16, .07) * .004 * u; // têmporas
+          d -= g3G(g3AngD(th, sd * .3), .16) * g3G(yy - .032, .026) * .0022 * u; // sulco nasolabial
         });
-        d += g3G(th, .72) * g3G(yy - .148, .026) * (fem ? .004 : .009) * u; // arco superciliar
-        d += g3G(th, .3) * g3G(yy - .128, .03) * .004 * u;             // raiz do nariz
-        d -= g3G(th, .8) * g3G(yy - .205, .045) * .003 * u;            // testa plana
-        d += g3G(th, .34) * g3G(yy + .012, .032) * (fem ? .006 : .009) * u; // queixo
+        d += g3G(th, .72) * g3G(yy - .146, .024) * (fem ? .003 : .007) * u; // arco superciliar
+        d += g3G(th, .3) * g3G(yy - .126, .028) * .0035 * u;           // raiz do nariz
+        d += g3G(th, .62) * g3G(yy - .19, .05) * .004 * u;             // testa curva (nao plana)
+        d += g3G(th, .32) * g3G(yy + .014, .03) * (fem ? .005 : .007) * u; // queixo redondo p/ frente
+        d -= g3G(th, .34) * g3G(yy - .008, .016) * .0028 * u;          // vinco sob o labio
         d += g3G(g3AngD(th, Math.PI), .8) * g3G(yy - .17, .09) * .008 * u; // occipital
         return d;
       } });
     var eyeMat = g3Mat(o.eyeColor || "#2a1e14", .18);
     var eyeMeshes = [];
-    [-1, 1].forEach(function (sd) { // olhos amendoados com íris e pálpebra
-      var ex = sd * .043 * u, ey = .11 * u, ez = .084 * u;
-      var ew = g3Ball(.0295 * u, g3Mat("#fdfaf4", .18), ex, ey, ez, head,
-        fem ? 1.02 : .96, fem ? 1.3 : 1.22, .5);
+    [-1, 1].forEach(function (sd) { // olhos das referencias: iris grande
+      // cobrindo quase todo o branco, palpebra esculpida por cima --
+      // nada de olho arregalado com anel branco embaixo (1.0.37)
+      var ex = sd * .041 * u, ey = .108 * u, ez = .082 * u;
+      var ew = g3Ball(.0265 * u, g3Mat("#fdfaf4", .18), ex, ey, ez, head,
+        fem ? .98 : .94, fem ? 1.12 : 1.04, .48);
       ew.castShadow = false; eyeMeshes.push(ew);
-      var ei = g3Ball(.0235 * u, eyeMat, ex, ey + .003 * u, ez + .009 * u, head, 1, 1.18, .5);
+      var ei = g3Ball(.0238 * u, eyeMat, ex, ey - .001 * u, ez + .008 * u, head, .96, 1.08, .5);
       ei.castShadow = false; eyeMeshes.push(ei);
       if (det) // luz na metade de baixo da íris: olho vivo das referências
-        g3Ball(.0155 * u, g3Mat(shade(o.eyeColor || "#2a1e14", 72), .28),
-          ex, ey - .005 * u, ez + .0145 * u, head, 1, .78, .42).castShadow = false;
-      g3Ball(.0105 * u, g3Mat("#120c08", .18), ex, ey + .004 * u, ez + .016 * u, head, 1, 1.15, .5)
+        g3Ball(.0145 * u, g3Mat(shade(o.eyeColor || "#2a1e14", 72), .28),
+          ex, ey - .007 * u, ez + .0135 * u, head, .95, .72, .42).castShadow = false;
+      g3Ball(.0102 * u, g3Mat("#120c08", .18), ex, ey + .001 * u, ez + .015 * u, head, 1, 1.12, .5)
         .castShadow = false;
-      g3Ball(.0072 * u, g3Mat("#ffffff", .1), ex - sd * .007 * u, ey + .009 * u,
-        ez + .019 * u, head).castShadow = false;
+      g3Ball(.006 * u, g3Mat("#ffffff", .1), ex - sd * .006 * u, ey + .007 * u,
+        ez + .018 * u, head).castShadow = false;
       if (det) // reflexo menor: olho vivo, sem virar desenho
-        g3Ball(.0042 * u, g3Mat("#ffffff", .1), ex + sd * .009 * u, ey - .011 * u,
-          ez + .018 * u, head).castShadow = false;
-      var lidPts = [];
+        g3Ball(.0034 * u, g3Mat("#ffffff", .1), ex + sd * .008 * u, ey - .009 * u,
+          ez + .017 * u, head).castShadow = false;
+      // palpebra superior esculpida: faixa de pele cobrindo o topo do
+      // olho, com a linha dos cilios na borda dela
+      var lidPts = [], foldPts = [];
       for (var li3 = 0; li3 <= 6; li3++) {
         var lt = li3 / 6 - .5;
-        lidPts.push([ex + lt * .062 * u, ey + (.033 - Math.abs(lt) * .022) * u,
-                     ez + (.011 - Math.abs(lt) * .008) * u]);
+        lidPts.push([ex + lt * .056 * u, ey + (.026 - Math.abs(lt) * .02) * u,
+                     ez + (.012 - Math.abs(lt) * .009) * u]);
+        foldPts.push([ex + lt * .058 * u, ey + (.037 - Math.abs(lt) * .024) * u,
+                      ez + (.008 - Math.abs(lt) * .01) * u]);
       }
-      g3Tube(lidPts, (fem ? .0062 : .0056) * u, (fem ? .0062 : .0056) * u,
-        g3Mat("#2a1c12", .7), head, { rad: 6, tub: 12 }).castShadow = false;
+      g3Tube(foldPts, .0054 * u, .0054 * u, skin, head,
+             { rad: 6, tub: 12, flatY: .55,
+               radius: function (t) { return .0054 * u * (0.45 + Math.sin(t * Math.PI) * .75); } })
+        .castShadow = false;
+      g3Tube(lidPts, (fem ? .0058 : .0052) * u, (fem ? .0058 : .0052) * u,
+        g3Mat("#2a1c12", .7), head, { rad: 6, tub: 12,
+          radius: function (t) { return (fem ? .0058 : .0052) * u *
+            (0.35 + Math.sin(t * Math.PI) * .8); } }).castShadow = false;
+      if (det) { // linha da palpebra inferior, discreta
+        var lowPts = [];
+        for (var li5 = 0; li5 <= 6; li5++) {
+          var lt5 = li5 / 6 - .5;
+          lowPts.push([ex + lt5 * .05 * u, ey - (.025 - Math.abs(lt5) * .012) * u,
+                       ez + (.01 - Math.abs(lt5) * .008) * u]);
+        }
+        g3Tube(lowPts, .0032 * u, .0032 * u, skinShade, head,
+               { rad: 5, tub: 12, flatY: .55,
+                 radius: function (t) { return .0032 * u *
+                   (0.3 + Math.sin(t * Math.PI) * .85); } }).castShadow = false;
+      }
       if (fem) { // delineado + cílios afunilando para fora
         g3Tube([[ex + sd * .02 * u, ey + .007 * u, ez + .004 * u],
                 [ex + sd * .03 * u, ey + .013 * u, ez - .002 * u]],
@@ -36635,27 +36793,27 @@ three/build/three.module.js:
             .castShadow = false;
         }
       }
-      var browPts = []; // sobrancelha em arco afunilado
-      for (var bi2 = 0; bi2 <= 6; bi2++) {
-        var bt = bi2 / 6;
-        browPts.push([(sd * (.012 + bt * .058)) * u,
-                      ((fem ? .17 : .168) + Math.sin(bt * Math.PI) * (fem ? .008 : .004) -
-                       bt * (fem ? .005 : .01)) * u,
-                      (.091 - bt * .016) * u]);
+      var browPts = []; // sobrancelha grossa das referencias: nasce
+      // forte junto ao nariz, arqueia pouco e afunila na ponta externa
+      for (var bi2 = 0; bi2 <= 8; bi2++) {
+        var bt = bi2 / 8;
+        browPts.push([(sd * (.01 + bt * .06)) * u,
+                      ((fem ? .156 : .154) + Math.sin(bt * Math.PI * .85) *
+                         (fem ? .009 : .006) - bt * bt * (fem ? .008 : .012)) * u,
+                      (.093 - bt * bt * .02) * u]);
       }
-      g3Tube(browPts, (fem ? .006 : .0082) * u, (fem ? .0036 : .005) * u,
-        hairDark, head, { rad: 6, tub: 12, flatY: .55 });
-      if (det) { // sombra suave sob a maçã (sem linha de bolsa no olho)
-        g3Ball(.02 * u, skinShade, sd * .06 * u, .052 * u, .058 * u, head,
-          .9, .55, .3).castShadow = false;
-      }
+      g3Tube(browPts, (fem ? .0072 : .0092) * u, (fem ? .0032 : .0042) * u,
+        hairDark, head, { rad: 6, tub: 16, flatY: .58,
+          radius: function (t) { return (fem ? .0072 : .0092) * u *
+            (0.55 + Math.sin(Math.min(1, t * 1.25) * Math.PI * .62) * .62) *
+            (1 - t * t * .55); } });
       g3Ball(.031 * u, skin, sd * .09 * u, .1 * u, -.004 * u, head, .42, 1.02, .66); // orelha aparecendo
       g3Ball(.013 * u, skin, sd * .092 * u, .058 * u, -.002 * u, head, .45, 1, .58); // lóbulo
       g3Ball(.015 * u, skinShade, sd * .098 * u, .1 * u, -.002 * u, head, .32, .72, .5)
         .castShadow = false;
-      if (fem) g3Ball(.017 * u, g3Mat("#e2a98c", .72), sd * .058 * u, .06 * u, .062 * u,
-        head, .95, .65, .32).castShadow = false; // rubor suave
-      if (det) { // hélice da orelha, luz na maçã e sombra sob o maxilar
+      if (fem) g3Ball(.014 * u, g3Mat("#e2a98c", .72), sd * .056 * u, .058 * u, .056 * u,
+        head, .95, .62, .18).castShadow = false; // rubor suave
+      if (det) { // hélice da orelha esculpida (sem mancha de luz na bochecha)
         var helix = [];
         for (var hx4 = 0; hx4 <= 8; hx4++) {
           var ht2 = hx4 / 8, ha2 = -.7 + ht2 * 2.5;
@@ -36664,41 +36822,49 @@ three/build/three.module.js:
         }
         g3Tube(helix, .0038 * u, .003 * u, skinShade, head, { rad: 5, tub: 16 })
           .castShadow = false;
-        g3Ball(.016 * u, g3Mat(o.skin || "#e8b088", .34), sd * .054 * u, .08 * u,
-          .068 * u, head, 1.05, .5, .3).castShadow = false;
-        g3Tube([[sd * .062 * u, .018 * u, .038 * u], [sd * .05 * u, -.008 * u, .052 * u],
-                [sd * .028 * u, -.026 * u, .058 * u]], .005 * u, .0035 * u, skinShade,
-               head, { rad: 5, tub: 10 }).castShadow = false;
+        g3Tube([[sd * .088 * u, .112 * u, .002 * u], [sd * .092 * u, .094 * u, -.006 * u],
+                [sd * .088 * u, .076 * u, -.002 * u]], .003 * u, .0024 * u, skinShade,
+               head, { rad: 5, tub: 10 }).castShadow = false; // anti-helice
       }
     });
-    // nariz esculpido: dorso, ponta, asas e narinas
-    g3Tube([[0, .108 * u, .088 * u], [0, .09 * u, .095 * u], [0, .072 * u, .1 * u],
-            [0, .06 * u, .098 * u]], .0075 * u, .0095 * u, skin, head,
-           { rad: 9, tub: 12, flatX: .95 });
-    [-1, 1].forEach(function (sd) {
-      g3Ball(.0085 * u, skin, sd * .012 * u, .054 * u, .092 * u, head, 1, .8, .85);
-      g3Ball(.0038 * u, g3Mat("#6e4636", .8), sd * .0075 * u, .047 * u, .096 * u, head,
-        1, .7, .6).castShadow = false;
+    /* nariz esculpido das referencias (1.0.37): curto, dorso suave
+       descendo da raiz, ponta redonda e asas largas -- nada de tubo
+       comprido pendurado no rosto */
+    g3Tube([[0, .104 * u, .084 * u], [0, .088 * u, .09 * u], [0, .072 * u, .095 * u],
+            [0, .062 * u, .093 * u]], .0085 * u, .011 * u, skin, head,
+           { rad: 9, tub: 12, flatX: 1.05,
+             radius: function (t) { return (.0085 + t * .0035) * u *
+               (0.72 + Math.sin(t * Math.PI) * .38); } });
+    [-1, 1].forEach(function (sd) { // asas do nariz + narina na sombra
+      g3Ball(.0098 * u, skin, sd * .0135 * u, .056 * u, .088 * u, head, 1.05, .82, .9);
+      g3Ball(.004 * u, g3Mat("#6e4636", .8), sd * .008 * u, .049 * u, .092 * u, head,
+        1, .66, .55).castShadow = false;
     });
-    g3Ball(.0095 * u, skin, 0, .058 * u, .099 * u, head, 1.05, .85, .8); // ponta pequena
-    // lábios em arcos
-    var lipMat = g3Mat(o.face === "maquiagem" ? "#c23a52" : fem ? "#b05a52" : "#96604e", .5);
-    [[.024, .0058, .003], [.013, .007, -.002]].forEach(function (lp, li4) {
+    g3Ball(.0098 * u, skin, 0, .061 * u, .093 * u, head, 1.1, .86, .82); // ponta redonda
+    g3Ball(.0068 * u, skin, 0, .051 * u, .087 * u, head, 1.45, .66, .75); // base/columela
+    // lábios esculpidos: arco do cupido, inferior cheio, cantos suaves
+    var lipMat = g3Mat(o.face === "maquiagem" ? "#c23a52" : fem ? "#b05a52" : "#87503f", .5);
+    [[.026, .0052, .002], [.0155, .0078, .001]].forEach(function (lp, li4) {
       var pts = [];
-      for (var pi2 = 0; pi2 <= 8; pi2++) {
-        var pt = pi2 / 8 - .5;
-        pts.push([pt * .04 * u,
-                  (lp[0] + (li4 ? -Math.abs(pt) * .008
-                     : Math.sin((pt + .5) * Math.PI * 2) * .0032 -
-                       g3G(pt, .14) * .0035)) * u,
-                  (.082 - Math.abs(pt) * .014 + lp[2]) * u]);
+      for (var pi2 = 0; pi2 <= 10; pi2++) {
+        var pt = pi2 / 10 - .5;
+        pts.push([pt * .05 * u,
+                  (lp[0] + (li4 ? -Math.abs(pt) * .009 + Math.cos(pt * Math.PI) * .0018
+                     : Math.sin((pt + .5) * Math.PI * 2) * .0034 -
+                       g3G(pt, .13) * .004)) * u,
+                  (.089 - Math.abs(pt) * .016 + lp[2] +
+                   Math.cos(pt * Math.PI) * .004) * u]);
       }
       g3Tube(pts, lp[1] * u, lp[1] * u, lipMat, head,
-             { rad: 7, tub: 16, flatY: .72, taperEnds: true }).castShadow = false;
+             { rad: 7, tub: 20, flatY: .74,
+               radius: function (t) { return lp[1] * u *
+                 (0.32 + Math.sin(t * Math.PI) * .85); } }).castShadow = false;
     });
-    g3Tube([[-.019 * u, .019 * u, .082 * u], [0, .0175 * u, .087 * u],
-            [.019 * u, .019 * u, .082 * u]], .0024 * u, .0024 * u,
-           g3Mat("#6e4238", .8), head, { rad: 5, tub: 10 }).castShadow = false;
+    g3Tube([[-.021 * u, .0205 * u, .088 * u], [0, .019 * u, .094 * u],
+            [.021 * u, .0205 * u, .088 * u]], .0022 * u, .0022 * u,
+           g3Mat("#6e4238", .8), head, { rad: 5, tub: 12,
+             radius: function (t) { return .0022 * u *
+               (0.4 + Math.sin(t * Math.PI) * .75); } }).castShadow = false;
     if (det) { // filtro labial + vinco sob o lábio inferior
       g3Tube([[0, .044 * u, .09 * u], [0, .034 * u, .088 * u]], .0026 * u, .0026 * u,
              skinShade, head, { rad: 5 }).castShadow = false;
@@ -36802,30 +36968,52 @@ three/build/three.module.js:
       if (style === "raspado") {
         hairCap(fem ? .096 : .1, .1, .01);
       } else {
-        hairCap(fem ? .112 : .118, fem ? .11 : .128, fem ? .05 : .06);
+        hairCap(fem ? .112 : .118, fem ? .11 : .128, fem ? .034 : .042);
         if (style !== "moicano") {
-          for (var fr = 0; fr < (lite ? 5 : fem ? 11 : 9); fr++) { // franja espetada em mechas grossas
-            var frN = lite ? 5 : fem ? 11 : 9, frT = fr / (frN - 1) - .5;
-            var fx2 = frT * (fem ? .15 : .16) * u;
-            var fl2 = (fem ? .036 : .03) + ((fr * 37) % 4) * .011;
-            g3Tube([[fx2 * .7, .275 * u, .05 * u], [fx2, .252 * u, .095 * u],
-                    [fx2 + frT * .034 * u, (.252 - fl2) * u, .112 * u]],
-                   (fem ? .021 : .024) * u, .004 * u, fr % 2 ? hairDark : hairMat, head,
-                   { rad: 7, tub: 12, flatY: .68 });
-          }
-          [-1, 1].forEach(function (sd) { // mechas laterais e costeletas
-            for (var sl = 0; sl < (lite ? 2 : 5); sl++) {
-              var sy = .225 - sl * .026, sz = .05 - sl * .032;
-              var slen = fem ? .15 : .062;
-              g3Tube([[sd * .072 * u, (sy + .05) * u, sz * u],
-                      [sd * .1 * u, sy * u, sz * u],
-                      [sd * .102 * u, (sy - slen) * u, (sz + .01) * u]],
-                     .021 * u, .0045 * u, sl % 2 ? hairDark : hairMat, head,
-                     { rad: 7, tub: 12, flatY: .7 });
+          /* FRANJA 1.0.37 (referencias): duas camadas de mechas grossas
+             SOBREPOSTAS, comprimentos bem irregulares com pontas --
+             nenhuma borda reta, nenhum vao mostrando a testa entre
+             estalactites. A camada de tras e mais curta e escura; a da
+             frente varre um pouco para o lado, como nas fotos. */
+          var frLayers = lite ? [0] : [0, 1];
+          frLayers.forEach(function (layer) {
+            var frN = lite ? 7 : fem ? 13 : 11;
+            for (var fr = 0; fr < frN; fr++) {
+              var frT = fr / (frN - 1) - .5;
+              var sway = (fem ? .012 : .02) * (layer ? 1 : .4);
+              var fx2 = (frT * (fem ? .158 : .166) + (layer ? .006 : -.004)) * u;
+              var hash = ((fr * 53 + layer * 29) % 7) / 6;      // 0..1 irregular
+              var hash2 = ((fr * 31 + layer * 17) % 5) / 4;
+              var rootY = .262 - Math.abs(frT) * .038 - layer * .006;
+              var fl2 = (fem ? .052 : .046) + hash * .05 - Math.abs(frT) * .03 -
+                        layer * .018;
+              var tipX = fx2 + (frT * .05 + sway * (hash2 - .3)) * u;
+              g3Tube([[fx2 * .62, (rootY + .035) * u, .042 * u],
+                      [fx2, rootY * u, (.088 - layer * .014) * u],
+                      [(fx2 + tipX) / 2 + sway * .4 * u, (rootY - fl2 * .55) * u,
+                       (.104 - layer * .012) * u],
+                      [tipX, (rootY - fl2) * u, (.108 - layer * .012) * u]],
+                     (fem ? .0235 : .026) * u * (layer ? .82 : 1), .0035 * u,
+                     (fr + layer) % 2 ? hairDark : hairMat, head,
+                     { rad: 7, tub: 14, flatY: .66 });
             }
-            if (!fem) g3Tube([[sd * .088 * u, .13 * u, .038 * u],
-                              [sd * .09 * u, .065 * u, .04 * u]],
-                             .011 * u, .007 * u, hairMat, head, { rad: 6, flatY: .6 });
+          });
+          [-1, 1].forEach(function (sd) { // mechas laterais e costeletas
+            for (var sl = 0; sl < (lite ? 3 : 6); sl++) {
+              var sy = .232 - sl * .024, sz = .056 - sl * .03;
+              var slen = (fem ? .17 : .075) + ((sl * 41) % 3) * .022;
+              var wave = (sl % 2 ? 1 : -1) * .008;
+              g3Tube([[sd * .07 * u, (sy + .052) * u, sz * u],
+                      [sd * .102 * u, sy * u, sz * u],
+                      [sd * (.104 + wave) * u, (sy - slen * .55) * u, (sz + .012) * u],
+                      [sd * (.098 - wave) * u, (sy - slen) * u, (sz + .02) * u]],
+                     .022 * u, .004 * u, sl % 2 ? hairDark : hairMat, head,
+                     { rad: 7, tub: 14, flatY: .7 });
+            }
+            if (!fem) g3Tube([[sd * .088 * u, .135 * u, .04 * u],
+                              [sd * .091 * u, .09 * u, .043 * u],
+                              [sd * .089 * u, .052 * u, .041 * u]],
+                             .0115 * u, .005 * u, hairMat, head, { rad: 6, flatY: .6 });
           });
           if (fem && style === "curto") [-1, 1].forEach(function (sd) { // bob
             g3Sculpt(P([[ -.09,.03,.052,sd * .082,.004],[-.02,.036,.06,sd * .088,.002],
@@ -36834,26 +37022,29 @@ three/build/three.module.js:
                 disp: function (th) { return Math.sin(th * 9) * .003 * u; } });
           });
         }
-        if (style !== "moicano") { // mechas espetadas esculpidas, pontas afuniladas
-          var spikeN = lite ? 7 : 15;
+        if (style !== "moicano") { /* topo 1.0.37: mechas GROSSAS
+          varridas para tras e para os lados, baixas e sobrepostas
+          como nas referencias -- nada de coroa de espetos/moicano */
+          var spikeN = lite ? 7 : 13;
           for (var sp = 0; sp < spikeN; sp++) {
-            var sa = (sp / (spikeN - 1) - .5) * 2.5, sBack = (sp % 4) * .026;
-            var sx0 = Math.sin(sa) * .07, sz0 = .03 - sBack - Math.abs(sa) * .022;
-            var spH = .395 + ((sp * 29) % 4) * .02 - Math.abs(sa) * .03;
-            g3Tube([[sx0 * .6 * u, .27 * u, sz0 * u],
-                    [sx0 * 1.35 * u, (spH - .04) * u, (sz0 - .045) * u],
-                    [sx0 * 1.8 * u, spH * u, (sz0 - .11) * u]],
-                   .03 * u, .0035 * u, sp % 2 ? hairDark : hairMat, head,
-                   { rad: 7, tub: 12, flatY: .7 });
+            var sa = (sp / (spikeN - 1) - .5) * 2.6, sBack = (sp % 4) * .024;
+            var sx0 = Math.sin(sa) * .066, sz0 = .036 - sBack - Math.abs(sa) * .02;
+            var spH = .352 + ((sp * 29) % 4) * .013 - Math.abs(sa) * .026;
+            g3Tube([[sx0 * .55 * u, .262 * u, (sz0 + .02) * u],
+                    [sx0 * 1.3 * u, (spH - .028) * u, (sz0 - .038) * u],
+                    [sx0 * 1.72 * u, (spH - .052) * u, (sz0 - .118) * u]],
+                   .036 * u, .005 * u, sp % 2 ? hairDark : hairMat, head,
+                   { rad: 8, tub: 14, flatY: .72 });
           }
-          // segunda camada de mechas cruzando por cima (volume das fotos)
+          // segunda camada cruzando por cima, pontas caindo na nuca
           for (var sp2 = 0; sp2 < (lite ? 0 : 8); sp2++) {
-            var sb = (sp2 / 7 - .5) * 2.0;
-            g3Tube([[Math.sin(sb) * .04 * u, .28 * u, .06 * u],
-                    [Math.sin(sb) * .09 * u, .355 * u, -.01 * u],
-                    [Math.sin(sb) * .118 * u, .325 * u, -.1 * u]],
-                   .023 * u, .004 * u, sp2 % 2 ? hairMat : hairDark, head,
-                   { rad: 7, tub: 14, flatY: .66 });
+            var sb = (sp2 / 7 - .5) * 2.1;
+            var lift = .012 + ((sp2 * 37) % 3) * .009;
+            g3Tube([[Math.sin(sb) * .036 * u, .272 * u, .062 * u],
+                    [Math.sin(sb) * .088 * u, (.338 + lift) * u, -.008 * u],
+                    [Math.sin(sb) * .116 * u, (.3 + lift) * u, -.104 * u]],
+                   .027 * u, .0045 * u, sp2 % 2 ? hairMat : hairDark, head,
+                   { rad: 7, tub: 14, flatY: .68 });
           }
         }
         if (det && style !== "moicano") for (var hs = 0; hs < 7; hs++) {
@@ -36878,42 +37069,58 @@ three/build/three.module.js:
         if (det && style === "curto") { // nuca afunilada + redemoinho atrás
           for (var nb = 0; nb < 7; nb++) {
             var nx = (-.054 + nb * .018) * u;
-            g3Tube([[nx * .9, .19 * u, -.082 * u], [nx, .11 * u, -.09 * u],
-                    [nx * .82, (fem ? -.015 : .025) * u, -.072 * u]],
-                   .0105 * u, .0045 * u, nb % 2 ? hairDark : hairMat, head,
+            g3Tube([[nx * .9, .19 * u, -.082 * u], [nx, .12 * u, -.089 * u],
+                    [nx * .84, (fem ? .012 : .052) * u, -.074 * u]],
+                   .0095 * u, .004 * u, nb % 2 ? hairDark : hairMat, head,
                    { rad: 6, tub: 14, flatY: .66 });
           }
           g3Tube([[.018 * u, .252 * u, -.045 * u], [-.012 * u, .258 * u, -.062 * u],
                   [-.03 * u, .232 * u, -.078 * u]], .008 * u, .004 * u, hairDark, head,
                  { rad: 6, tub: 12, flatY: .6 });
         }
-        if (style === "longo") { // massa longa nas costas + mechas da frente
+        if (style === "longo") { /* cabelo longo 1.0.37: feixe de
+          mechas grossas em S com movimento e pontas em alturas
+          diferentes sobre um miolo estreito -- nunca placa lisa */
           hairSway = new THREE.Group();
           hairSway.position.set(0, .18 * u, -.07 * u); head.add(hairSway);
-          g3Sculpt(P([[ -.7,.062,.034,0,-.03],[-.56,.088,.042,0,-.028],
-                      [-.38,.096,.048,0,-.022],[-.18,.094,.052,0,-.012],[-.04,.082,.05,0,.002]]),
-            hairMat, hairSway, { detail: det, capB: -.035 * u,
+          g3Sculpt(P([[ -.62,.046,.028,0,-.028],[-.48,.068,.036,0,-.026],
+                      [-.3,.078,.042,0,-.02],[-.14,.08,.046,0,-.01],[-.02,.07,.044,0,.002]]),
+            hairDark, hairSway, { detail: det, capB: -.03 * u,
               disp: function (th, y) {
-                return Math.sin(th * 12 + y * 7) * .005 * u +
-                       Math.sin(th * 5 - y * 4) * .004 * u;
+                return Math.sin(th * 14 + y * 9) * .006 * u +
+                       Math.sin(th * 6 - y * 5) * .004 * u;
               } });
-          [-1, 1].forEach(function (sd) {
-            for (var lf = 0; lf < (lite ? 1 : 3); lf++)
-              g3Tube([[sd * (.068 + lf * .012) * u, .19 * u, (.03 - lf * .03) * u],
-                      [sd * (.094 + lf * .006) * u, .02 * u, (.035 - lf * .032) * u],
-                      [sd * (.09 + lf * .005) * u, (-.24 - lf * .05) * u, (.028 - lf * .03) * u],
-                      [sd * (.084 + lf * .005) * u, (-.4 - lf * .05) * u, (.018 - lf * .028) * u]],
-                     .017 * u, .006 * u, lf % 2 ? hairDark : hairMat, head,
-                     { rad: 7, tub: 20, flatY: .7 });
-          });
-          if (det) for (var lw = 0; lw < 7; lw++) { // ondas separadas nas costas
-            var lx2 = (-.066 + lw * .022) * u, sway2 = (lw % 2 ? 1 : -1) * .014 * u;
-            g3Tube([[lx2 * .82, -.01 * u, -.012 * u], [lx2 + sway2, -.26 * u, -.052 * u],
-                    [lx2 - sway2, -.48 * u, -.06 * u],
-                    [lx2 + sway2 * .6, (-.65 - (lw % 3) * .035) * u, -.042 * u]],
-                   .0135 * u, .0045 * u, lw % 2 ? hairDark : hairMat, hairSway,
-                   { rad: 7, tub: 22, flatY: .68 });
+          var strandN = lite ? 7 : 13;
+          for (var lw = 0; lw < strandN; lw++) {
+            var lt2 = lw / (strandN - 1) - .5;
+            var lx2 = lt2 * .168 * u;
+            var sway2 = ((lw % 3) - 1) * .02 * u + lt2 * .03 * u;
+            var len2 = .58 + ((lw * 47) % 5) * .045 - Math.abs(lt2) * .1;
+            var depth = -.018 - Math.abs(lt2) * .03 - (lw % 2) * .012;
+            g3Tube([[lx2 * .78, .02 * u, (depth + .03) * u],
+                    [lx2 + sway2, -.18 * u, (depth - .012) * u],
+                    [lx2 - sway2 * .8, -.38 * u, (depth - .02) * u],
+                    [lx2 + sway2 * .55, (-len2 + .09) * u, (depth - .008) * u],
+                    [lx2 + sway2 * .3, -len2 * u, (depth + .006) * u]],
+                   (lite ? .027 : .025) * u, .0045 * u,
+                   lw % 2 ? hairDark : hairMat, hairSway,
+                   { rad: 7, tub: 24, flatY: .7 });
           }
+          [-1, 1].forEach(function (sd) { // mechas da frente sobre os ombros
+            for (var lf = 0; lf < (lite ? 2 : 4); lf++) {
+              var fw = (lf % 2 ? 1 : -1) * .01;
+              g3Tube([[sd * (.066 + lf * .011) * u, .195 * u, (.032 - lf * .026) * u],
+                      [sd * (.096 + lf * .005) * u, .03 * u, (.038 - lf * .028) * u],
+                      [sd * (.088 + fw + lf * .004) * u, (-.2 - lf * .04) * u,
+                       (.032 - lf * .026) * u],
+                      [sd * (.092 - fw + lf * .004) * u, (-.36 - lf * .045) * u,
+                       (.024 - lf * .024) * u],
+                      [sd * (.086 + lf * .004) * u, (-.44 - lf * .05) * u,
+                       (.018 - lf * .022) * u]],
+                     .019 * u, .0045 * u, lf % 2 ? hairDark : hairMat, head,
+                     { rad: 7, tub: 22, flatY: .7 });
+            }
+          });
         } else if (style === "rabo") {
           hairSway = new THREE.Group();
           hairSway.position.set(0, .23 * u, -.075 * u); head.add(hairSway);
@@ -36952,9 +37159,9 @@ three/build/three.module.js:
       if (o.hood && style !== "moicano")
         for (var hf = 0; hf < 5; hf++) {
           var hfx = (-.04 + hf * .02) * u;
-          g3Tube([[hfx * .8, .225 * u, .05 * u], [hfx, .2 * u, .082 * u],
-                  [hfx + (hf - 2) * .004 * u, (.172 - (hf % 2) * .012) * u, .09 * u]],
-                 .013 * u, .005 * u, hf % 2 ? hairDark : hairMat, head,
+          g3Tube([[hfx * .8, .228 * u, .048 * u], [hfx, .208 * u, .078 * u],
+                  [hfx + (hf - 2) * .004 * u, (.188 - (hf % 2) * .01) * u, .085 * u]],
+                 .0105 * u, .004 * u, hf % 2 ? hairDark : hairMat, head,
                  { rad: 7, tub: 12, flatY: .7 });
         }
       if (style === "longo" || style === "rabo") [-1, 1].forEach(function (sd) {
@@ -37393,7 +37600,7 @@ three/build/three.module.js:
     o.height = gender === "feminino" ? 1.72 : 1.8;
     o.detail = !light; o.clsId = clsId;
     o.contactShadow = true; // sombra de contato do herói (assenta no chão)
-    o.armBulk = gender === "feminino" ? .98 : 1.14; // braco com volume de roupa/armadura
+    o.armBulk = gender === "feminino" ? .94 : 1.05; // braco com volume de roupa/armadura
     o.weaponScale = 1.0;
     o.pauldron = o.pauldron || null;
     var heroCloth = { guerreiro: "#6e4630", mago: "#3a3460", arqueiro: "#4d5c38",
@@ -41897,6 +42104,11 @@ three/build/three.module.js:
             hero("guerreiro", g, 0, -Math.PI / 2);
             hero("guerreiro", g, 1.25, Math.PI);
             cam.position.set(0, 1.32, 4.9); cam.lookAt(0, .98, 0);
+          } else if (kind === "rosto") {
+            // close de rosto/cabelo: guerreiro e guerreira lado a lado
+            hero("guerreiro", "masculino", -.44, .12);
+            hero("guerreiro", "feminino", .44, -.12);
+            cam.position.set(0, 1.62, 1.62); cam.lookAt(0, 1.55, 0);
           } else if (kind === "classes") {
             ["guerreiro","mago","arqueiro","ladino","necromante","invocador","sucateiro"]
               .forEach(function (c, i) { hero(c, i % 2 ? "feminino" : "masculino", (i - 3) * 1.05, 0); });

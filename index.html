@@ -1,11 +1,11 @@
 <!doctype html>
-<!--VALE_VERSION:1.0.48 GAME_VERSION = "1.0.48" "version":"1.0.48" version: 1.0.48-->
+<!--VALE_VERSION:1.0.49 GAME_VERSION = "1.0.49" "version":"1.0.49" version: 1.0.49-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="vale-version" content="1.0.48" />
-<meta name="version" content="1.0.48" />
-<script>window.__valeVersion="1.0.48";window.GAME_VERSION="1.0.48";</script>
+<meta name="vale-version" content="1.0.49" />
+<meta name="version" content="1.0.49" />
+<script>window.__valeVersion="1.0.49";window.GAME_VERSION="1.0.49";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#10160f" />
@@ -126,7 +126,7 @@
   /* Barra do evento: pill pequena na borda direita, acima dos botões de
      habilidade — nunca no centro da tela nem sobre o personagem. */
   #eventBar { position: fixed; right: calc(8px + env(safe-area-inset-right,0px));
-    bottom: calc(272px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    bottom: calc(314px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     z-index: 6; max-width: min(340px, 72vw); padding: 6px 12px; border-radius: 14px;
     pointer-events: none; background: rgba(38,24,64,.88); border: 2px solid #a887e8;
     color: #f0e8ff; font: 800 14px/1.2 'Alegreya Sans', sans-serif; text-align: left;
@@ -221,7 +221,8 @@
   #btnSaveHud { background: linear-gradient(180deg, #5d7d4c, #3d5a30); }
   #btnBag { height: 47px; padding: 3px 2px; flex-direction: column; gap: 1px;
     background: linear-gradient(180deg, #7a5c34, #54401f); }
-  #btnBag small { font-size: 7px; color: #ffe9b0; }
+  #btnBag small { font-size: 6.5px; letter-spacing: .1px; color: #ffe9b0; white-space: nowrap; }
+  #btnTutorialHud small { font-size: 6px; letter-spacing: .1px; white-space: nowrap; }
   #btnHomeHud { background: linear-gradient(180deg, #6d7d8f, #46586a); }
   body.in-menu .movable { display: none !important; }
   body.in-menu.layout-editing .movable { display: flex !important; }
@@ -329,19 +330,21 @@
   .subCard h4 { font-family: "Cinzel", Georgia, serif; margin: 0 0 2px; font-size: 16px; color: #ffe9b0; }
   .subCard p { margin: 0; font-size: 15px; line-height: 1.18; color: #cfc4a8; }
   /* Botões das habilidades ativas de marco (nível 10, 20, 30…) */
-  #milestoneBtns { position: absolute; right: 12px; bottom: calc(202px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    display: flex; flex-direction: row-reverse; gap: 8px; pointer-events: none; z-index: 6; }
-  .msBtn { position: relative; overflow: hidden; pointer-events: auto; width: 62px; height: 62px;
+  /* 1.0.49: botões de habilidade MAIORES (78px) — fáceis de apertar
+     no celular, na borda direita, sem cobrir o centro nem os vizinhos */
+  #milestoneBtns { position: absolute; right: 12px; bottom: calc(228px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display: flex; flex-direction: row-reverse; gap: 10px; pointer-events: none; z-index: 6; }
+  .msBtn { position: relative; overflow: hidden; pointer-events: auto; width: 78px; height: 78px;
     border-radius: 50%; border: 2px solid rgba(10,11,10,.95); cursor: pointer; color: #fff8e7;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
-    font-family: "Cinzel", Georgia, serif; font-weight: 800; padding: 0; touch-action: none; font-size: 24px;
+    font-family: "Cinzel", Georgia, serif; font-weight: 800; padding: 0; touch-action: none; font-size: 31px;
     background: radial-gradient(circle at 35% 28%, #c9b0f0, #6d4da8 58%, #46306e);
     box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 8px 18px rgba(0,0,0,.35), inset 0 0 0 2px rgba(230,212,255,.55), inset 0 2px 0 rgba(255,255,255,.35);
     text-shadow: 1px 1px 0 rgba(0,0,0,.55); }
-  .msBtn small { font-size: 6px; letter-spacing: .2px; max-width: 58px; background: rgba(0,0,0,.34); border-radius: 999px; padding: 1px 5px; }
+  .msBtn small { font-size: 7.5px; letter-spacing: .2px; max-width: 72px; background: rgba(0,0,0,.34); border-radius: 999px; padding: 1px 5px; }
   .msBtn .cool { position: absolute; left: 0; right: 0; bottom: 0; height: 0%; background: rgba(8,8,14,.6); pointer-events: none; }
   .msBtn:active, .msBtn.pressed { transform: translateY(3px); }
-  body.layout-editing #milestoneBtns:empty { width: 62px; height: 62px; border-radius: 50%;
+  body.layout-editing #milestoneBtns:empty { width: 78px; height: 78px; border-radius: 50%;
     background: radial-gradient(circle at 35% 28%, #c9b0f0, #6d4da8 58%, #46306e); }
   body.layout-editing #milestoneBtns:empty::after { content: "✨"; display: grid; place-items: center;
     width: 100%; height: 100%; font-size: 26px; }
@@ -497,7 +500,7 @@
     background: radial-gradient(circle at 35% 30%, #fff3cf, #d9b26a 55%, #a97c34);
     border: 3px solid #0d0a06; box-shadow: 0 4px 0 rgba(0,0,0,.4);
   }
-  #actionBtns { transform: scale(var(--ctl-scale, 1)); transform-origin: bottom right; opacity: var(--ctl-opacity, 1); position: absolute; right: 12px; bottom: calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); width: 188px; height: 188px; pointer-events: none; }
+  #actionBtns { transform: scale(var(--ctl-scale, 1)); transform-origin: bottom right; opacity: var(--ctl-opacity, 1); position: absolute; right: 12px; bottom: calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); width: 204px; height: 204px; pointer-events: none; }
   .actBtn {
     position: absolute; overflow: hidden; pointer-events: auto;
     border-radius: 50%; border: 2px solid rgba(10,11,10,.95); cursor: pointer; color: #fff8e7;
@@ -520,8 +523,9 @@
   #btnDodge small, #btnPotion small { font-size:7px; }
   #btnPotion { right:12px; top:0; width: 60px; height: 60px; background: radial-gradient(circle at 35% 28%, #c09aa2, #8e4a58 60%, #5f303c); }
   #btnPotion svg { width: 23px; height: 23px; }
-  #btnSkill { right:72px; top:50px; width: 68px; height: 68px; background: radial-gradient(circle at 35% 28%, #9fd8cc, #3d7a6e 58%, #27473f); font-size: 25px; }
-  #btnSkill small { font-size: 7px; }
+  /* 1.0.49: habilidade da classe maior (80px), sem encostar nos vizinhos */
+  #btnSkill { right:60px; top:44px; width: 80px; height: 80px; background: radial-gradient(circle at 35% 28%, #9fd8cc, #3d7a6e 58%, #27473f); font-size: 30px; }
+  #btnSkill small { font-size: 8px; }
   #btnSkill .cool { z-index: 2; }
   #btnInteract.ready { animation: pulse 0.9s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 0 0 0 rgba(255,215,94,.75); } 50% { box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 0 0 12px rgba(255,215,94,0); } }
@@ -889,6 +893,84 @@
   #itemQuest:empty { display: none; }
   #btnUseItem:disabled, #btnFusionPick:disabled { filter: grayscale(.7) brightness(.72); cursor: not-allowed; }
 
+
+  /* ---------- Tutorial guiado (1.0.49): destaque um botão por vez ----------
+     Quatro véus escuros em volta do alvo (o botão fica aceso no meio),
+     anel dourado pulsante + seta, e cartão curto com VOLTAR/PRÓXIMO/
+     PULAR. Fica acima de tudo (mochila é 95) e o centro da tela só é
+     ocupado pelo cartão nas boas-vindas e no fim. */
+  #tutorialLayer { position: fixed; inset: 0; z-index: 96; pointer-events: none; }
+  #tutorialLayer[hidden] { display: none !important; }
+  .tutShade { position: absolute; background: rgba(6,8,5,.62); pointer-events: auto; }
+  #tutRing { position: absolute; pointer-events: none; border: 3px solid #ffd75e;
+    border-radius: 16px; box-shadow: 0 0 0 2px rgba(20,14,2,.85), 0 0 22px rgba(255,215,94,.85),
+      inset 0 0 14px rgba(255,215,94,.35);
+    animation: tutPulse .8s ease-in-out infinite alternate; }
+  @keyframes tutPulse { from { box-shadow: 0 0 0 2px rgba(20,14,2,.85), 0 0 12px rgba(255,215,94,.55), inset 0 0 8px rgba(255,215,94,.25); }
+    to { box-shadow: 0 0 0 2px rgba(20,14,2,.85), 0 0 28px rgba(255,215,94,1), inset 0 0 18px rgba(255,215,94,.5); } }
+  #tutArrow { position: absolute; font-size: 30px; line-height: 1; color: #ffd75e;
+    text-shadow: 0 2px 3px #000, 0 0 12px rgba(255,215,94,.9); pointer-events: none;
+    animation: tutBob .55s ease-in-out infinite alternate; }
+  @keyframes tutBob { from { transform: translate(0, 0); } to { transform: translate(var(--bx, 0px), var(--by, 6px)); } }
+  #tutCard { position: absolute; pointer-events: auto; width: min(348px, calc(100vw - 20px));
+    background-color: #2b2925;
+    background-image: linear-gradient(180deg, rgba(255,214,150,.12), rgba(0,0,0,.32)),
+      linear-gradient(180deg, #48443a, #2b2925 55%, #211f1b);
+    border: 3px solid #241708; border-radius: 14px;
+    box-shadow: inset 0 0 0 2px #8f7648, 0 14px 40px rgba(0,0,0,.7);
+    padding: 12px 14px 12px; color: #ece5d3; }
+  #tutStep { font-size: 13px; font-weight: 800; letter-spacing: 1.2px; color: #d9bc72;
+    font-family: "Cinzel", Georgia, serif; }
+  #tutTitle { margin: 3px 0 5px; font-family: "Cinzel", Georgia, serif; font-weight: 800;
+    font-size: 19px; line-height: 1.15; color: #ffe9b0; }
+  #tutText { margin: 0; font-size: 17px; line-height: 1.28; color: #f0e8d2; }
+  #tutText b { color: #ffd75e; }
+  #tutBtns { display: flex; gap: 7px; margin-top: 12px; }
+  #tutBtns button { min-height: 50px; cursor: pointer; border-radius: 11px; padding: 8px 6px;
+    font-family: "Cinzel", Georgia, serif; font-weight: 800; font-size: 12px; letter-spacing: .3px;
+    border: 2px solid #0a0b0a; touch-action: manipulation; }
+  #btnTutSkip { flex: 1.05; color: #e8dcc0; background: linear-gradient(180deg,#5d594e,#403d35);
+    box-shadow: 0 4px 0 rgba(0,0,0,.5); }
+  #btnTutBack { flex: .95; color: #211806; background: linear-gradient(180deg,#e3c87e,#b98a3c);
+    box-shadow: 0 4px 0 rgba(0,0,0,.5); }
+  #btnTutBack:disabled { filter: grayscale(.8) brightness(.7); cursor: default; }
+  #btnTutNext { flex: 1.25; color: #fff8e7; background: linear-gradient(180deg,#6d8f58,#47663a 55%,#334d2a);
+    box-shadow: 0 4px 0 rgba(0,0,0,.5), inset 0 0 0 1px rgba(217,188,114,.5);
+    text-shadow: 1px 2px 0 rgba(0,0,0,.4); }
+  #tutBtns button:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.5); }
+  .msBtn.tutGhost { border-style: dashed; opacity: .92; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) {
+    #tutRing, #tutArrow { animation: none; } }
+  @media (orientation: landscape) and (max-height: 520px) {
+    #tutCard { width: min(330px, calc(100vw - 20px)); padding: 9px 12px 10px; }
+    #tutTitle { font-size: 17px; }
+    #tutText { font-size: 15.5px; line-height: 1.22; }
+    #tutBtns { margin-top: 8px; }
+    #tutBtns button { min-height: 44px; }
+  }
+
+  /* ---------- Teclas configuráveis (PC/navegador, 1.0.49) ---------- */
+  .iconBtn { position: relative; }
+  .keyBadge { display: none; position: absolute; top: 2px; left: 2px; z-index: 4;
+    min-width: 17px; padding: 1px 4px; border-radius: 5px; text-align: center;
+    background: rgba(10,10,8,.82); color: #ffe9b0; border: 1px solid rgba(255,233,176,.65);
+    font: 800 9.5px "Alegreya Sans", sans-serif; line-height: 1.25; pointer-events: none; }
+  body.kb .keyBadge { display: block; }
+  .actBtn .keyBadge, .msBtn .keyBadge { left: 50%; transform: translateX(-50%); top: 3px; }
+  #btnSideToggle .keyBadge { top: 3px; left: 3px; font-size: 8.5px; min-width: 14px; }
+  #keybindList { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 4px; }
+  @media (max-width: 560px) { #keybindList { grid-template-columns: 1fr; } }
+  .keyRow { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 4px 2px; border-bottom: 1px solid rgba(217,188,114,.14); }
+  .keyRow span { font-size: 16.5px; font-weight: 700; color: #e8dcc0; line-height: 1.1; }
+  .keyBtn { flex: 0 0 auto; min-width: 104px; min-height: 44px; cursor: pointer; border-radius: 9px;
+    padding: 6px 10px; font-family: inherit; font-size: 15px; font-weight: 900; color: #ffe9b0;
+    background: rgba(0,0,0,.45); border: 2px solid #8f7648; box-shadow: 0 3px 0 rgba(0,0,0,.45);
+    touch-action: manipulation; }
+  .keyBtn:active { transform: translateY(2px); }
+  .keyBtn.capturing { color: #211806; background: linear-gradient(180deg,#ffd75e,#e0a52e);
+    border-color: #0a0b0a; outline: 3px solid rgba(255,215,94,.55); }
+
   /* ---------- Dialogue ---------- */
   #dialogue {
     position: absolute; left: 50%; transform: translateX(-50%); z-index: 8;
@@ -1189,7 +1271,11 @@
     #btnInteract { width: 60px; height: 60px; top:16px; }
     #btnDodge { width: 56px; height: 56px; left:8px; }
     #btnPotion { width: 54px; height: 54px; right:8px; }
-    #actionBtns { right: 8px; width:166px; height:166px; }
+    #actionBtns { right: 8px; width:182px; height:182px; }
+    #btnSkill { width: 76px; height: 76px; right: 56px; top: 42px; font-size: 28px; }
+    #milestoneBtns { bottom: calc(204px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .msBtn { width: 72px; height: 72px; font-size: 29px; }
+    #eventBar { bottom: calc(284px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     #dlgText { font-size: 22px; }
   }
 
@@ -1238,8 +1324,8 @@
        (antes ficava a 46% da altura, sobre o texto dela) e acima do
        minimapa/joystick. */
     #storageMini { top: clamp(292px, 54%, calc(100dvh - 318px)); }
-    #milestoneBtns { right: 10px; bottom: calc(186px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
-    #dialogue { bottom: calc(178px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    #milestoneBtns { right: 10px; bottom: calc(204px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #dialogue { bottom: calc(206px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
                 max-height: 42dvh; overflow-y: auto; touch-action: pan-y; }
     #toast { top: calc(272px + env(safe-area-inset-top,0px)); max-width: 92vw; }
     .lookLayout { grid-template-columns: 1fr; }
@@ -1265,15 +1351,15 @@
     #btnBag { height: 41px; }
     #joyZone { width: 126px; height: 126px; left: calc(8px + env(safe-area-inset-left,0px)); }
     #joyBase { width: 102px; height: 102px; }
-    #actionBtns { right: calc(8px + env(safe-area-inset-right,0px)); width: 164px; height: 164px; }
+    #actionBtns { right: calc(8px + env(safe-area-inset-right,0px)); width: 178px; height: 178px; }
     #btnAttack { width: 80px; height: 80px; }
     #btnInteract { width: 60px; height: 60px; top: 14px; }
     #btnDodge { width: 56px; height: 56px; }
     #btnPotion { width: 54px; height: 54px; }
-    #btnSkill { width: 62px; height: 62px; right: 66px; top: 44px; }
+    #btnSkill { width: 72px; height: 72px; right: 56px; top: 40px; font-size: 27px; }
     #milestoneBtns { right: calc(10px + env(safe-area-inset-right,0px));
-                     bottom: calc(182px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
-    .msBtn { width: 54px; height: 54px; font-size: 21px; }
+                     bottom: calc(200px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .msBtn { width: 64px; height: 64px; font-size: 25px; }
     #dialogue { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
                 overflow-y: auto; touch-action: pan-y; padding: 10px 14px 9px; }
     #dlgText { font-size: 20px; min-height: 0; }
@@ -1488,13 +1574,13 @@
         <span id="questText">Fale com um Ancião na praça</span>
         <span id="questProg"></span>
       </div>
-      <button type="button" class="iconBtn questTeleportBtn" id="btnQuestTeleportPanel" aria-label="Teleportar para perto do objetivo da missão atual" title="Teleportar para a missão"><span aria-hidden="true">🌀</span><small>MISSÃO</small></button>
+      <button type="button" class="iconBtn questTeleportBtn" id="btnQuestTeleportPanel" data-keybadge="missao" aria-label="Teleportar para perto do objetivo da missão atual" title="Teleportar para a missão"><span class="keyBadge" data-keyfor="missao" aria-hidden="true"></span><span aria-hidden="true">🌀</span><small>MISSÃO</small></button>
     </div>
     <div id="eventBar" hidden></div>
 
-    <button type="button" class="iconBtn questTeleportBtn" id="btnQuestTeleport" aria-label="Teleportar para perto do objetivo da missão atual" title="Teleportar para a missão"><span aria-hidden="true">🌀</span><small>MISSÃO</small></button>
+    <button type="button" class="iconBtn questTeleportBtn" id="btnQuestTeleport" data-keybadge="missao" aria-label="Teleportar para perto do objetivo da missão atual" title="Teleportar para a missão"><span class="keyBadge" data-keyfor="missao" aria-hidden="true"></span><span aria-hidden="true">🌀</span><small>MISSÃO</small></button>
     <div id="sideBar">
-      <button type="button" id="btnSideToggle" aria-expanded="false" aria-controls="sidePanel" aria-label="Abrir a barra de câmera e opções"><span class="sideArrow" id="sideArrow" aria-hidden="true">◀</span><span class="sideWord">OPÇÕES</span><span id="sideBadge" hidden></span></button>
+      <button type="button" id="btnSideToggle" aria-expanded="false" aria-controls="sidePanel" aria-label="Abrir a barra de câmera e opções"><span class="keyBadge" data-keyfor="opcoes" aria-hidden="true"></span><span class="sideArrow" id="sideArrow" aria-hidden="true">◀</span><span class="sideWord">OPÇÕES</span><span id="sideBadge" hidden></span></button>
       <div id="sidePanel">
       <div class="hudBtns">
       <button class="iconBtn" id="btnPause" aria-label="Pausar e abrir menu"><span aria-hidden="true">❚❚</span><small>PAUSA</small></button>
@@ -1503,13 +1589,14 @@
       <button class="iconBtn" id="btnSaveHud" aria-label="Salvar o progresso agora"><span aria-hidden="true">💾</span><small>SALVAR</small></button>
       <button class="iconBtn" id="btnHomeHud" aria-label="Salvar e voltar ao menu inicial"><span aria-hidden="true">🏠</span><small>MENU</small></button>
       <button class="iconBtn" id="btnMmoHud" aria-label="Chat do mundo, grupo, guilda e ranking"><span aria-hidden="true">💬</span><small>MUNDO</small><span id="chatBadge" hidden></span></button>
-      <button class="iconBtn" id="btnBag" aria-label="Abrir a mochila e os equipamentos">
+      <button class="iconBtn" id="btnBag" aria-label="Abrir a mochila e os equipamentos"><span class="keyBadge" data-keyfor="mochila" aria-hidden="true"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d8a24e" d="M8 3h8v3h3v15H5V6h3V3zm2 2v1h4V5h-4z"/><path fill="#7a4a22" d="M7 10h10v7H7v-7zm2 2v3h6v-3H9z"/><path fill="#ffd75e" d="M11 12h2v3h-2z"/></svg>
         <small>MOCHILA</small>
       </button>
       <button type="button" class="iconBtn" id="btnCamReset" aria-label="Recentrar a câmera atrás do personagem" title="Recentrar a câmera (arraste a tela para girar)"><span aria-hidden="true">📷</span></button>
       <button type="button" class="iconBtn" id="btnZoomOut" aria-label="Afastar a câmera (ver mais do mapa)" title="Afastar a câmera"><span aria-hidden="true">−</span><small>ZOOM</small></button>
       <button type="button" class="iconBtn" id="btnZoomIn" aria-label="Aproximar a câmera (ver o personagem maior)" title="Aproximar a câmera"><span aria-hidden="true">+</span><small>ZOOM</small></button>
+      <button type="button" class="iconBtn" id="btnTutorialHud" aria-label="Rever o tutorial: onde fica cada botão" title="Tutorial: onde fica cada botão"><span aria-hidden="true">🎓</span><small>TUTORIAL</small></button>
       </div>
       </div>
     </div>
@@ -1526,27 +1613,27 @@
       <div id="joyBase"><div id="joyKnob"></div></div>
     </div>
     <div id="actionBtns">
-      <button class="actBtn" id="btnPotion" aria-label="Usar poção de vida rápida">
+      <button class="actBtn" id="btnPotion" aria-label="Usar poção de vida rápida"><span class="keyBadge" data-keyfor="pocao" aria-hidden="true"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v3l2 3v11a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3V8l2-3V2zm-1 9v8h6v-8H9zm2 2h2v2h2v2h-2v2h-2v-2H9v-2h2v-2z"/></svg>
         <small>POÇÃO</small>
         <span class="qtyBadge" id="potionQty">0</span>
         <span class="cool" id="potionCool"></span>
       </button>
-      <button class="actBtn" id="btnDodge" aria-label="Esquiva rápida">
+      <button class="actBtn" id="btnDodge" aria-label="Esquiva rápida"><span class="keyBadge" data-keyfor="esquiva" aria-hidden="true"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9a3 3 0 1 0-3-3H7a5 5 0 1 1 5 5H3V7zm0 5h13a3 3 0 1 1-3 3h-2a5 5 0 1 0 5-5H3v2zm0 5h7v2H3v-2z"/></svg>
         <small>ESQUIVA</small>
         <span class="cool" id="dodgeCool"></span>
       </button>
-      <button class="actBtn" id="btnInteract" aria-label="Interagir ou falar">
+      <button class="actBtn" id="btnInteract" aria-label="Interagir ou falar"><span class="keyBadge" data-keyfor="falar" aria-hidden="true"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 5v2h10V8H7zm0 4v2h7v-2H7z"/></svg>
         <small>FALAR</small>
       </button>
-      <button class="actBtn" id="btnSkill" aria-label="Habilidade especial da classe">
+      <button class="actBtn" id="btnSkill" aria-label="Habilidade especial da classe"><span class="keyBadge" data-keyfor="habilidade" aria-hidden="true"></span>
         <span id="skillIcon" aria-hidden="true">✦</span>
         <small id="skillLabel">HABILID.</small>
         <span class="cool" id="skillCool"></span>
       </button>
-      <button class="actBtn" id="btnAttack" aria-label="Atacar com a espada">
+      <button class="actBtn" id="btnAttack" aria-label="Atacar com a espada"><span class="keyBadge" data-keyfor="atacar" aria-hidden="true"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 3.3a1 1 0 0 0-1.4 0L9 13.6V11H6.4L3.6 13.8a2.12 2.12 0 1 0 3 3L9.4 14v-2.6h2.6L22.3 1.1a1 1 0 0 0-1.6 2.2zM5.1 15.4a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4z" transform="rotate(8 12 12)"/></svg>
         <small>ATACAR</small>
       </button>
@@ -1560,6 +1647,26 @@
     <div id="dlgText"></div>
     <button id="dlgNext">Continuar ▸</button>
     <div style="clear:both"></div>
+  </div>
+
+  <!-- Tutorial guiado: destaca um botão por vez (personagem novo / rever) -->
+  <div id="tutorialLayer" hidden role="dialog" aria-modal="true" aria-label="Tutorial: onde fica cada botão e cada função">
+    <div class="tutShade" id="tutShadeT"></div>
+    <div class="tutShade" id="tutShadeB"></div>
+    <div class="tutShade" id="tutShadeL"></div>
+    <div class="tutShade" id="tutShadeR"></div>
+    <div id="tutRing" aria-hidden="true"></div>
+    <div id="tutArrow" aria-hidden="true">▼</div>
+    <div id="tutCard">
+      <div id="tutStep">TUTORIAL · 1 DE 1</div>
+      <h2 id="tutTitle"></h2>
+      <p id="tutText"></p>
+      <div id="tutBtns">
+        <button type="button" id="btnTutSkip">PULAR</button>
+        <button type="button" id="btnTutBack">◀ VOLTAR</button>
+        <button type="button" id="btnTutNext">PRÓXIMO ▶</button>
+      </div>
+    </div>
   </div>
 
   <!-- Login / contas locais -->
@@ -1633,6 +1740,8 @@
       <p class="lastSaveLine" id="menuLastSave"></p>
       <p class="lastSaveLine" id="menuVersionLine"></p>
       <div id="howTo" hidden>
+        <div><b>🎓 Tutorial guiado:</b> quem cria o primeiro personagem vê o passo a passo na tela, destacando onde fica cada botão. Para rever quando quiser: dentro do jogo, abra <b>◀ OPÇÕES</b> (borda direita) e toque em <b>🎓 TUTORIAL</b> — ou na <b>PAUSA</b>.</div>
+        <div><b>⌨ Teclas no PC:</b> WASD/setas andam, <b>Espaço</b> ataca, <b>Shift</b> esquiva, <b>Q</b> poção, <b>R</b> habilidade da classe, <b>3/4/5</b> habilidades equipadas, <b>E</b> falar, <b>F</b> fundir (Sucateiro), <b>B</b> mochila, <b>G</b> missão, <b>O</b> opções. Para trocar qualquer uma: <b>⚙ Configurações → ⌨ Teclas</b>, clique e aperte a tecla nova.</div>
         <div><b>📲 Ícone no celular:</b> toque em <b>Adicionar à tela inicial</b> no menu. No <b>Chrome (Android)</b>: menu <b>⋮ → Adicionar à tela inicial</b> ou <b>Instalar app</b> — o jogo abre pelo ícone, em tela cheia, e o link continua funcionando igual.</div>
         <div><b>Andar:</b> joystick na tela ou WASD / setas</div>
         <div><b>🗺 Mapa, zoom e câmera girável:</b> <b>toque no minimapa</b> (canto inferior esquerdo) para abrir o <b>mapa grande</b> — sua posição, cidades descobertas, objetivo da missão e evento. <b>Girar a câmera:</b> <b>arraste a tela</b> com o dedo (celular) ou com o mouse segurado (navegador) para orbitar ao redor do personagem e mudar o ponto de vista — arrastar para cima/baixa ou levanta a câmera (de perto do chão até vista de cima). Dá para girar com um dedo enquanto anda com o joystick no outro. O <b>andar acompanha a câmera</b>: joystick/WASD sempre vão para onde você está olhando na tela. <b>📷</b> (câmera) na barra lateral <b>◀ OPÇÕES</b> da borda direita (ou toque/clique duplo na tela, ou tecla Home) recentra atrás do personagem; no teclado, <b>[ ]</b> giram e <b>PageUp/PageDown</b> inclinam. <b>Zoom da câmera:</b> pinçe a tela com dois dedos, use a roda do mouse, os botões <b>− ZOOM +</b> da barra lateral <b>◀ OPÇÕES</b> ou o controle em ⚙ Configurações; ângulo e zoom ficam salvos. Árvore, arbusto ou estrutura que entrar <b>na frente da câmera</b> fica <b>translúcido</b> na hora — você vê o personagem (e os mobs) através dele, sem linha nem contorno desenhado por cima. Os <b>rios ligam os lagos</b> e a trilha só ganha <b>ponte onde cruza a água</b>.</div>
@@ -1868,6 +1977,7 @@
       <button class="menuBtn secondary" id="btnGenderPause">♂/♀ Visual do personagem<small id="pauseGenderInfo">Masculino ou feminino</small></button>
       <button class="menuBtn saveBtn" id="btnSaveNow">💾 SALVAR<small id="pauseLastSave"></small></button>
       <button class="menuBtn secondary" id="btnCharactersPause">👥 Trocar de personagem</button>
+      <button class="menuBtn secondary" id="btnTutorialPause">🎓 Tutorial<small>Onde fica cada botão e cada função, passo a passo</small></button>
       <button class="menuBtn secondary" id="btnSettingsPause">⚙ Configurações</button>
       <button class="menuBtn secondary" id="btnPatchNotesPause">📋 Notas da versão<small>correções e novidades de cada atualização</small></button>
       <button class="menuBtn secondary" id="btnToMenu">🏠 Menu inicial<small>Salva o progresso e volta ao menu</small></button>
@@ -2070,6 +2180,12 @@
       <div class="setRow">
         <label>Mostrar números de dano</label>
         <button class="toggleBtn" id="setDmgNumbers">LIGADO</button>
+      </div>
+      <div class="setRow">
+        <label>⌨ Teclas (PC / navegador)</label>
+        <button class="toggleBtn" id="btnKeysReset">↺ PADRÃO</button>
+        <span class="hint">Clique numa tecla e <b>aperte a tecla nova</b> (Esc cancela; se a tecla já for de outra ação, elas trocam de lugar). As <b>setas sempre andam</b> e <b>Esc</b> pausa. Fica salvo neste aparelho e junto do personagem — e a tecla aparece no botão quando você joga com teclado.</span>
+        <div id="keybindList"></div>
       </div>
       <div class="setRow">
         <label>Backup do save</label>
@@ -7634,6 +7750,8 @@ three/build/three.module.js:
                    camYaw: 0, camPitch: null, // câmera girável: ângulo ao redor + inclinação (null = padrão)
                    layoutByOrient: null, // layout salvo separado: em pé x deitado
                    sideBarOpen: false, // barra lateral de câmera/opções aberta?
+                   tutorialDone: false, // tutorial guiado já visto/pulado (não força quem já joga)
+                   keybinds: null, // teclas trocadas pelo jogador (null = padrão)
                    gfx3: true }; // Gráfico 3.0 (prévia): desligar = visual anterior p/ comparar
   try {
     var savedSettings = JSON.parse(storageGet(SETTINGS_KEY) || "null");
@@ -13729,9 +13847,137 @@ three/build/three.module.js:
 
   /* ================= Entrada: teclado + joystick ================= */
   var keys = {}, joy = { active: false, id: null, dx: 0, dy: 0 };
+
+  /* ================= Teclas configuráveis (PC/navegador, 1.0.49) =================
+     Cada botão tem uma tecla que o jogador troca em ⚙ CONFIG → ⌨ Teclas:
+     clica na tecla, aperta a nova (Esc cancela; tecla repetida troca de
+     lugar com a outra ação). Fica salvo nas configurações do aparelho E
+     junto do personagem (save/backup levam junto). Setas sempre andam,
+     Esc/P pausa, M som, C atributos, V habilidades, T conquistas e
+     Home/[/] câmera continuam fixos. Com teclado, a tecla aparece num
+     selinho no botão. */
+  var KEY_ACTIONS = [
+    { id: "cima",       label: "⬆ Andar para cima",          def: "w" },
+    { id: "baixo",      label: "⬇ Andar para baixo",         def: "s" },
+    { id: "esquerda",   label: "⬅ Andar para esquerda",      def: "a" },
+    { id: "direita",    label: "➡ Andar para direita",       def: "d" },
+    { id: "atacar",     label: "⚔ Atacar",                   def: " " },
+    { id: "esquiva",    label: "💨 Esquiva",                  def: "shift" },
+    { id: "pocao",      label: "🧪 Poção de vida",            def: "q" },
+    { id: "habilidade", label: "✦ Habilidade da classe",      def: "r" },
+    { id: "hab1",       label: "✨ Habilidade equipada 1",    def: "3" },
+    { id: "hab2",       label: "✨ Habilidade equipada 2",    def: "4" },
+    { id: "hab3",       label: "✨ Habilidade equipada 3",    def: "5" },
+    { id: "falar",      label: "💬 Falar / interagir",        def: "e" },
+    { id: "fundir",     label: "🔧 Fundir (Sucateiro)",       def: "f" },
+    { id: "mochila",    label: "🎒 Mochila",                  def: "b" },
+    { id: "missao",     label: "🌀 Missão (teleporte)",       def: "g" },
+    { id: "opcoes",     label: "◀ Opções (abrir/fechar)",     def: "o" }
+  ];
+  var keyCapture = null; // id da ação esperando a tecla nova
+  function sanitizeKeybinds(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var out = {}, used = {};
+    KEY_ACTIONS.forEach(function (a) {
+      var k = typeof raw[a.id] === "string" ? raw[a.id].toLowerCase() : "";
+      if (!k || k.length > 12 || k === "escape" || k.indexOf("arrow") === 0 || used[k]) k = a.def;
+      if (used[k]) return; // padrão também ocupado: fica sem tecla até trocar
+      used[k] = a.id; out[a.id] = k;
+    });
+    return out;
+  }
+  function keybinds() {
+    var clean = sanitizeKeybinds(settings.keybinds), out = {};
+    KEY_ACTIONS.forEach(function (a) { out[a.id] = (clean && clean[a.id]) || a.def; });
+    return out;
+  }
+  function keyLabel(k) {
+    if (!k) return "—";
+    var names = { " ": "ESPAÇO", shift: "SHIFT", control: "CTRL", alt: "ALT", tab: "TAB",
+                  enter: "ENTER", arrowup: "↑", arrowdown: "↓", arrowleft: "←", arrowright: "→" };
+    return names[k] || k.toUpperCase();
+  }
+  function keyActionFor(k) {
+    var binds = keybinds();
+    for (var i = 0; i < KEY_ACTIONS.length; i++)
+      if (binds[KEY_ACTIONS[i].id] === k) return KEY_ACTIONS[i].id;
+    return null;
+  }
+  function updateKeyBadges() {
+    var binds = keybinds();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-keyfor]"), function (el) {
+      el.textContent = keyLabel(binds[el.getAttribute("data-keyfor")]);
+    });
+  }
+  function persistKeybinds() {
+    saveSettings();
+    if (characterStarted) saveGame(false); // vai junto do personagem/backup
+    updateKeyBadges();
+    renderKeybinds();
+  }
+  function renderKeybinds() {
+    var box = $("keybindList"); if (!box) return;
+    var binds = keybinds();
+    box.innerHTML = "";
+    KEY_ACTIONS.forEach(function (a) {
+      var row = document.createElement("div"); row.className = "keyRow";
+      var lab = document.createElement("span"); lab.textContent = a.label;
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "keyBtn" + (keyCapture === a.id ? " capturing" : "");
+      btn.textContent = keyCapture === a.id ? "aperte uma tecla…" : keyLabel(binds[a.id]);
+      btn.setAttribute("aria-label", "Trocar a tecla de " + a.label + " (agora: " + keyLabel(binds[a.id]) + ")");
+      btn.addEventListener("click", function () {
+        keyCapture = keyCapture === a.id ? null : a.id;
+        renderKeybinds();
+      });
+      row.appendChild(lab); row.appendChild(btn);
+      box.appendChild(row);
+    });
+  }
+  function captureKey(k) {
+    var id = keyCapture; keyCapture = null;
+    if (!id || k === "escape") { renderKeybinds(); return; }
+    if (k.indexOf("arrow") === 0 || k === "dead" || k === "meta") {
+      showToast("⌨ As setas sempre andam — escolha outra tecla.", "quick");
+      renderKeybinds(); return;
+    }
+    var binds = keybinds(), old = binds[id];
+    KEY_ACTIONS.forEach(function (a) { // tecla repetida: troca de lugar
+      if (a.id !== id && binds[a.id] === k) binds[a.id] = old;
+    });
+    binds[id] = k;
+    settings.keybinds = binds;
+    persistKeybinds();
+    var def = KEY_ACTIONS.filter(function (a) { return a.id === id; })[0];
+    showToast("⌨ " + (def ? def.label : id) + " agora é a tecla " + keyLabel(k) + ".", "good");
+    sfx.quest();
+  }
+  function doKeyAction(id) {
+    if (id === "atacar") attack();
+    else if (id === "esquiva") startDodge();
+    else if (id === "pocao") usePotionQuick();
+    else if (id === "habilidade") useSkill();
+    else if (id === "hab1" || id === "hab2" || id === "hab3") {
+      var pick = skillSlots()[Number(id.slice(3)) - 1];
+      if (pick) useMilestoneSkill(pick);
+    }
+    else if (id === "falar") interact();
+    else if (id === "fundir") {
+      if (player.cls === "sucateiro") useSkill();
+      else showToast("🔧 Fundir itens é a habilidade do Sucateiro.", "quick");
+    }
+    else if (id === "mochila") openBag();
+    else if (id === "missao") questTeleport();
+    else if (id === "opcoes") setSideBar(!$("sideBar").classList.contains("open"), true);
+  }
+  if (window.matchMedia && window.matchMedia("(pointer: fine)").matches)
+    document.body.classList.add("kb"); // PC: selo da tecla já aparece
+  updateKeyBadges();
   window.addEventListener("keydown", function (e) {
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     var k = e.key.toLowerCase();
+    document.body.classList.add("kb"); // teclado em uso: selos de tecla aparecem
+    if (keyCapture) { e.preventDefault(); if (!e.repeat) captureKey(k); return; }
     if (["arrowup","arrowdown","arrowleft","arrowright"," ","home","pageup","pagedown"].indexOf(k) >= 0) e.preventDefault();
     if (state === "playing" && (k === "[" || k === "]" || k === "pageup" || k === "pagedown")) {
       var camStep = e.repeat ? 0.14 : 0.45, camTilt = e.repeat ? 0.05 : 0.16;
@@ -13743,23 +13989,14 @@ three/build/three.module.js:
     if (e.repeat) return;
     keys[k] = true;
     if (state === "playing") {
-      if (k === " " || k === "j") attack();
-      if (k === "shift" || k === "l") startDodge();
-      if (k === "q" || k === "1" || k === "f") usePotionQuick();
-      if (k === "r" || k === "2") useSkill();
-      if (k === "e" || k === "k") interact();
-      if (k === "escape" || k === "p") pauseGame();
-      if (k === "m") toggleSound();
-      if (k === "b" || k === "i") openBag();
-      if (k === "c") openAttrs("playing");
-      if (k === "v") openSkills("playing");
-      if (k === "t") openAchievements("playing");
-      if (k === "g") questTeleport();
-      if (k === "home") camRecenter(true);
-      if (["3", "4", "5"].indexOf(k) >= 0) { // teclas 3/4/5 = botões 1/2/3 equipados
-        var pickId = skillSlots()[Number(k) - 3];
-        if (pickId) useMilestoneSkill(pickId);
-      }
+      var act = keyActionFor(k); // tecla configurável de cada botão
+      if (act && ["cima", "baixo", "esquerda", "direita"].indexOf(act) < 0) doKeyAction(act);
+      else if (k === "escape" || k === "p") pauseGame();
+      else if (k === "m") toggleSound();
+      else if (k === "c") openAttrs("playing");
+      else if (k === "v") openSkills("playing");
+      else if (k === "t") openAchievements("playing");
+      else if (k === "home") camRecenter(true);
     } else if (state === "skills" && (k === "escape" || k === "v")) {
       closeSkills();
     } else if (state === "achievements" && (k === "escape" || k === "t")) {
@@ -13767,13 +14004,18 @@ three/build/three.module.js:
     } else if (state === "attrs" && (k === "escape" || k === "c")) {
       closeAttrs();
     } else if (state === "dialogue") {
-      if (k === "e" || k === " " || k === "enter") nextDialogue();
+      var dlgAct = keyActionFor(k);
+      if (dlgAct === "falar" || dlgAct === "atacar" || k === "enter") nextDialogue();
       else if (k === "escape") { dlgIndex = dlgLines.length - 1; nextDialogue(); } // 1.0.47: nao ficar preso em dialogo longo
+    } else if (state === "tutorial") {
+      if (k === "enter" || k === " " || k === "arrowright") tutNext();
+      else if (k === "arrowleft") tutBack();
+      else if (k === "escape") tutSkip();
     } else if (state === "paused" && (k === "escape" || k === "p")) {
       resumeGame();
     } else if (state === "inventory" && k === "c") {
       openAttrs("bag");
-    } else if (state === "inventory" && (k === "escape" || k === "b" || k === "i")) {
+    } else if (state === "inventory" && (k === "escape" || k === "i" || keyActionFor(k) === "mochila")) {
       if (bagSel) { bagSel = null; renderBag(); } else closeBag();
     } else if (state === "shop" && k === "escape") {
       closeShop();
@@ -13844,10 +14086,11 @@ three/build/three.module.js:
 
   function inputVector() {
     var x = joy.dx, y = joy.dy;
-    if (keys["a"] || keys["arrowleft"]) x -= 1;
-    if (keys["d"] || keys["arrowright"]) x += 1;
-    if (keys["w"] || keys["arrowup"]) y -= 1;
-    if (keys["s"] || keys["arrowdown"]) y += 1;
+    var kb = keybinds(); // andar configurável; setas sempre funcionam
+    if (keys[kb.esquerda] || keys["arrowleft"]) x -= 1;
+    if (keys[kb.direita] || keys["arrowright"]) x += 1;
+    if (keys[kb.cima] || keys["arrowup"]) y -= 1;
+    if (keys[kb.baixo] || keys["arrowdown"]) y += 1;
     var len = Math.sqrt(x * x + y * y);
     if (len > 1) { x /= len; y /= len; }
     // Relativo à câmera girável: "para cima" na tela é sempre para onde
@@ -17590,7 +17833,9 @@ three/build/three.module.js:
       btn.className = "msBtn";
       btn.dataset.skillId = id;
       btn.dataset.skillSlot = slot;
-      btn.innerHTML = '<span class="slotBadge" aria-hidden="true">' + (slot + 1) + '</span>' +
+      btn.innerHTML = '<span class="keyBadge" data-keyfor="hab' + (slot + 1) + '" aria-hidden="true">' +
+        keyLabel(keybinds()["hab" + (slot + 1)]) + '</span>' +
+        '<span class="slotBadge" aria-hidden="true">' + (slot + 1) + '</span>' +
         '<span aria-hidden="true">' + def.icon + '</span><small>' + (def.short || def.name) +
         '</small><span class="cool"></span><span class="cdNum" aria-hidden="true"></span>';
       btn.setAttribute("aria-label", "Botão " + (slot + 1) + ": usar habilidade " + def.name + " (recarga " + def.cd + " segundos" +
@@ -18151,6 +18396,7 @@ three/build/three.module.js:
       v: 9, name: charName || classOf().name, seed: worldSeed, quest: quest, questCount: questCount,
       attrs: ensureAttrs(), attrPoints: attrFree(), gender: player.gender || null,
       milestoneSkills: ownedSkills(), skillChoices: pendingChoices(), skillSlots: skillSlots().slice(),
+      keybinds: settings.keybinds || null, // teclas do PC vão junto do personagem/backup
       stats: ensureStats(), achievements: player.achievements || {}, skin: player.skin || null,
       appearance: sanitizeAppearance(player.appearance, player.gender),
       mastery: player.mastery || null, masteryPath: masteryPath().slice(), cycles: masteryLayers(),
@@ -18586,6 +18832,10 @@ three/build/three.module.js:
   function startGame(fromSave, clsId, opts) {
     opts = opts || {};
     loadProfiles();
+    // 1.0.49: tutorial automático só para o PRIMEIRO personagem da conta
+    // (quem já tem personagem nunca é forçado; rever é pelo 🎓 TUTORIAL).
+    var filledBefore = profiles && profiles.slots
+      ? profiles.slots.filter(Boolean).length : 0;
     if (opts.slot != null) activeSlot = clamp(Math.round(opts.slot) || 0, 0, MAX_CHARS - 1);
     profiles.active = activeSlot; persistProfiles();
     player = freshPlayer(clsId, opts.gender);
@@ -18633,6 +18883,10 @@ three/build/three.module.js:
         // 1.0.48: botoes equipados salvos; save antigo migra p/ as 3 primeiras ativas
         player.skillSlots = Array.isArray(s.skillSlots) ? s.skillSlots.slice(0, 3) : undefined;
         skillSlots();
+        if (s.keybinds) { // teclas salvas com este personagem
+          settings.keybinds = sanitizeKeybinds(s.keybinds);
+          saveSettings(); updateKeyBadges();
+        }
         player.gender = s.gender === "feminino" || s.gender === "masculino" ? s.gender : null;
         player.appearance = sanitizeAppearance(s.appearance, player.gender);
         player.stats = (s.stats && typeof s.stats === "object") ? s.stats : null;
@@ -18882,6 +19136,11 @@ three/build/three.module.js:
     }
     showToast(fromSave ? "Bem-vindo de volta, " + charName + "!"
                        : classOf().icon + " " + charName + " chegou à vila! Fale com o Bram.");
+    if (!fromSave && filledBefore === 0 && !settings.tutorialDone) {
+      setTimeout(function () {
+        if (state === "playing" && characterStarted) startTutorial();
+      }, 650);
+    }
   }
 
   /* Entrar no jogo nunca pode deixar tela preta: se algo do save
@@ -21197,13 +21456,25 @@ three/build/three.module.js:
      assets/version.json: é ele que o vigia de atualização (fim da
      página) confere para o link e o APK pegarem a correção sozinhos,
      sem sincronizar na mão e sem reinstalar. Nunca reuse um número. */
-  var GAME_VERSION = "1.0.48";
+  var GAME_VERSION = "1.0.49";
   /* Pontes para o vigia de atualização (script no fim da página):
      versão em execução, estado atual e salvar antes de recarregar. */
   window.__valeVersion = GAME_VERSION;
   window.__valeState = function () { return state; };
   window.__valeSaveNow = function () { try { saveGame(true, true); } catch (e) {} };
   var PATCH_NOTES = [
+    { version: "1.0.49", date: "31/12/2026",
+      title: "🎓 Tutorial guiado para quem começa: onde fica cada botão e cada função",
+      fixes: [
+        "🎓 TUTORIAL PASSO A PASSO NA PRIMEIRA ENTRADA: quem cria o primeiro personagem é recebido por um guia na tela que destaca UM botão por vez — o resto escurece, o botão acende com anel dourado e seta, e um cartão curto explica em português simples. São 24 passos: boas-vindas, vida/XP/moedas, ⭐ ATRIBUTOS (com o painel aberto: onde pôr os pontos no +1/+5 e o que cada atributo faz, resumido), ✨ HABILIDADES (você escolhe quais 3 ficam nos botões), 🏆 CONQUISTAS, caixinha da missão, 🌀 MISSÃO (teleporte), minimapa, joystick de andar, ATACAR, ESQUIVA, POÇÃO, a habilidade da sua classe (no Sucateiro, o 🔧 FUNDIR, com a quantidade +1/+5/+10/TODOS), suas 3 habilidades, FALAR, a aba ◀ OPÇÕES aberta por dentro (📷 câmera e zoom, 🎒 MOCHILA, 💰 VENDER e VENDER VÁRIOS, 🗂 ORGANIZAR MOCHILA, ⚙ CONFIG e os outros botões) e o fechamento apontando o Ancião Bram.",
+        "▶ AVANÇAR, VOLTAR E PULAR — SEM PRENDER NINGUÉM: PRÓXIMO e VOLTAR andam pelo guia, PULAR sai na hora. Durante o tutorial o mundo fica parado (ninguém apanha lendo) e o destaque segue o botão de verdade, em pé ou deitado, mesmo com layout de botões personalizado.",
+        "✨ BOTÕES DE HABILIDADE MAIORES: os 3 botões das habilidades equipadas cresceram de 62 para 78px (72px no celular em pé) e o botão da habilidade da classe de 68 para 80px, com ícone e nome maiores — fáceis de apertar no celular, na borda direita, sem cobrir o centro da tela nem encostar nos botões vizinhos. A barra de evento subiu junto para não ficar por cima deles.",
+        "⌨ TECLAS CONFIGURÁVEIS NO PC/NAVEGADOR: em ⚙ CONFIG → ⌨ Teclas, cada botão tem sua tecla — andar (WASD), atacar (Espaço), esquiva (Shift), poção (Q), habilidade da classe (R), habilidades equipadas 1/2/3 (teclas 3/4/5), falar (E), fundir do Sucateiro (F), mochila (B), missão/teleporte (G) e opções (O). Clique na tecla, aperte a nova e pronto: fica salvo neste aparelho e junto do personagem (o backup leva junto). Tecla repetida troca de lugar com a outra ação, as setas sempre andam, Esc pausa — e com teclado a tecla aparece num selinho no próprio botão.",
+        "👥 QUEM JÁ JOGA NÃO É FORÇADO: o tutorial abre sozinho só na criação do primeiro personagem da conta. Personagem novo de quem já tem outro, e quem já tem save, entra direto no jogo como sempre. Para rever quando quiser: dentro do jogo, abra ◀ OPÇÕES e toque em 🎓 TUTORIAL — ou pela PAUSA. O menu ? Como jogar também aponta o caminho.",
+        "💾 NADA SE PERDE: conta, personagens, save, atributos, equipamentos, habilidades, cidades descobertas e configurações continuam exatamente como estavam — a única coisa nova guardada é se o tutorial já foi visto, para não repetir sozinho.",
+        "🏷️ Confira no selo da tela de abertura: \u201cBeta · versão 1.0.49 · 31/12/2026\u201d. Se o seu APK ainda mostra versão menor, toque em ⬆ Atualizar: ele puxa esta versão sozinho, sem baixar APK de novo."
+      ],
+      news: [] },
     { version: "1.0.48", date: "31/12/2026",
       title: "🎮 Você escolhe os 3 botões de habilidade + fusão com quantidade por toque",
       fixes: [
@@ -21861,6 +22132,7 @@ three/build/three.module.js:
           ? "visual completo: resolução máxima, texturas, luz, sombras e partículas caprichadas."
           : "meio-termo entre desempenho e qualidade. Toque em ⚡ ou ✨ para ir direto a um dos extremos.");
     syncAdvDensityUI();
+    renderKeybinds();
     [["setVibration", settings.vibration], ["setMinimap", settings.minimap], ["setDmgNumbers", settings.dmgNumbers], ["setGfx3", settings.gfx3]]
       .forEach(function (pair) {
         var el = $(pair[0]);
@@ -21898,6 +22170,12 @@ three/build/three.module.js:
     else state = "playing";
   }
   $("btnSettingsMenu").addEventListener("click", openSettings);
+  $("btnKeysReset").addEventListener("click", function () {
+    settings.keybinds = null; keyCapture = null;
+    persistKeybinds();
+    showToast("⌨ Teclas de volta ao padrão.", "good");
+    sfx.quest();
+  });
   $("btnSettingsPause").addEventListener("click", openSettings);
   $("btnSettingsHud").addEventListener("click", function () { if (state === "playing") openSettings(); });
   $("btnCloseSettings").addEventListener("click", closeSettings);
@@ -22017,6 +22295,263 @@ three/build/three.module.js:
     $(id).addEventListener("click", function () { setSideBar(false, true); });
   });
   setSideBar(!!settings.sideBarOpen, false);
+  /* ================= Tutorial guiado (1.0.49) =================
+     Passo a passo para quem começa: destaca UM botão por vez (véu
+     escuro em volta, anel dourado + seta) com texto curto em português
+     simples. Abre sozinho só na criação do primeiro personagem; quem
+     já joga nunca é forçado e pode rever em ◀ OPÇÕES → 🎓 TUTORIAL
+     (ou na PAUSA). Durante o tutorial o mundo fica parado
+     (state "tutorial": ninguém apanha lendo) e PRÓXIMO/VOLTAR/PULAR
+     estão sempre na tela. Funciona em pé e deitado: o destaque segue
+     o botão de verdade (getBoundingClientRect), inclusive com layout
+     personalizado e com a barra lateral deslizando. */
+  var tut = null; // { steps, i, sideWasOpen, sig }
+  function tutorialSteps() {
+    var cls = classOf(), isScrapper = player.cls === "sucateiro";
+    var skillStep = isScrapper
+      ? { target: "btnSkill", title: "🔧 FUNDIR — habilidade do Sucateiro",
+          text: "Este botão abre a <b>fusão de itens</b>: marque <b>2 ou mais itens</b> na mochila e funde num item melhor. Até 3 itens é grátis. O seletor <b>+1/+5/+10/TODOS</b> põe vários iguais de uma vez, sem clicar um por um." }
+      : { target: "btnSkill", title: cls.icon + " " + (SKILL_LABEL[player.cls] || "HABILIDADE") + " — habilidade da classe",
+          text: "É a habilidade especial do <b>" + cls.name + "</b>: <b>" + cls.skillName + "</b>. Toque para usar; o botão mostra a recarga. (O Sucateiro, no lugar dela, tem o <b>🔧 FUNDIR</b>.)" };
+    return [
+      { target: null, title: "🎓 Bem-vindo ao Vale dos Slimes, " + (charName || "herói") + "!",
+        text: "Vou te mostrar <b>onde fica cada botão</b> e o que cada um faz. Toque em <b>PRÓXIMO</b> para andar, <b>VOLTAR</b> para rever e <b>PULAR</b> se já souber jogar." },
+      { target: "status", title: "❤️ Vida, XP e moedas",
+        text: "Aqui em cima fica seu <b>nível</b>, a barra de <b>Vida</b> (vermelha), a de <b>XP</b> (verde — enche até subir de nível) e suas <b>moedas</b>." },
+      { target: "btnAttrsHud", title: "⭐ ATRIBUTOS",
+        text: "Toque aqui para <b>distribuir os pontos</b> que você ganha ao subir de nível. O número vermelho mostra quantos pontos estão livres esperando." },
+      { target: null, sel: "#attrList .attrBtns", panel: "attrs", title: "⭐ Onde pôr os pontos de atributo",
+        text: "A cada nível você ganha <b>+3 pontos</b>. Toque em <b>+1</b> ou <b>+5</b>, do lado do atributo, para pôr os pontos nele. Errou? O botão <b>REDISTRIBUIR</b>, embaixo, devolve tudo por moedas." },
+      { target: "attrList", panel: "attrs", title: "⭐ O que cada atributo faz",
+        text: "<b>Força</b> = mais dano · <b>Defesa</b> = aguenta mais porrada · <b>Vitalidade</b> = mais vida · <b>Sorte</b> = crítico, moedas, drops melhores e fusão mais forte · <b>Agilidade</b> = anda e bate mais rápido e desvia mais · <b>Inteligência</b> = mais mana e invocações fortes." },
+      { target: "btnSkillsHud", title: "✨ HABILIDADES — você escolhe 3",
+        text: "Nos níveis <b>10, 20, 30…</b> você aprende habilidade nova. Aqui você escolhe <b>quais 3 ficam nos botões</b> da tela — mesmo ganhando novas, quem manda é você." },
+      { target: "btnAchHud", title: "🏆 CONQUISTAS",
+        text: "Suas conquistas, as <b>skins</b> da classe, a <b>aparência</b> do personagem e a <b>★ Mestria</b> (subclasse no nível 100) ficam aqui." },
+      { target: "quest", title: "📜 Caixinha da missão",
+        text: "Sua missão atual fica aqui: o que fazer e quanto já fez. Com o celular em pé, <b>toque na caixinha</b> para ver o texto inteiro e toque de novo para recolher." },
+      { target: "btnQuestTeleport", title: "🌀 MISSÃO — teleporte",
+        text: "Este botão te <b>teleporta para perto do objetivo</b> da missão (tem um igual dentro da caixinha). A primeira viagem de cada missão é <b>grátis</b>." },
+      { target: "minimap", title: "🗺 Minimapa",
+        text: "O mapinha redondo mostra onde você está, as cidades, a missão e os eventos. <b>Toque nele</b> para abrir o <b>mapa grande</b>. A seta dourada aponta o objetivo." },
+      { target: "joyBase", title: "🕹 Joystick — andar",
+        text: "<b>Arraste</b> esta bolinha para andar para qualquer lado. Para <b>girar a câmera</b>, arraste o dedo na tela do jogo. No <b>PC</b>: <b>WASD/setas</b> andam — e dá para <b>trocar a tecla de cada botão</b> em ⚙ CONFIG." },
+      { target: "btnAttack", title: "⚔ ATACAR",
+        text: "O botão grande bate no monstro mais perto — seu personagem <b>mira sozinho</b>. Segure para bater sem parar." },
+      { target: "btnDodge", title: "💨 ESQUIVA",
+        text: "Um avanço rápido para <b>fugir do golpe</b> do monstro. Use bem na hora em que ele for bater!" },
+      { target: "btnPotion", title: "🧪 POÇÃO",
+        text: "Bebe uma <b>poção de vida</b> na hora, sem abrir a mochila. O número no botão mostra quantas você tem." },
+      skillStep,
+      { target: "milestoneBtns", ghost: true, title: "✨ Suas 3 habilidades",
+        text: "Aqui ficam os <b>3 botões de habilidade</b> que você equipar (a primeira chega no <b>nível 10</b>). Para trocar quais ficam aqui: <b>✨ HABILIDADES</b>, lá em cima." },
+      { target: "btnInteract", title: "💬 FALAR",
+        text: "Perto de uma pessoa da vila, toque para <b>conversar</b>: pegar missão com o Ancião, comprar, vender e convidar para o grupo." },
+      { target: "btnSideToggle", title: "◀ OPÇÕES",
+        text: "Esta aba na borda direita abre as <b>opções</b>: câmera, mochila, configurações e mais. Toque nela para abrir e fechar — o meio da tela fica livre." },
+      { target: "btnCamReset", side: true, title: "📷 Câmera",
+        text: "Este botão <b>recentra a câmera</b> atrás de você. Os botões <b>− ZOOM +</b> afastam e aproximam a vista." },
+      { target: "btnBag", side: true, title: "🎒 MOCHILA",
+        text: "Seus <b>itens e equipamentos</b> ficam aqui: toque num item para equipar, usar ou vender. Arma e armadura equipadas aparecem no personagem." },
+      { target: "btnSellMode", panel: "bag", title: "💰 VENDER e VENDER VÁRIOS",
+        text: "Para vender <b>um item</b>: toque nele na grade e depois em <b>VENDER</b>. Para vender <b>vários de uma vez</b>: toque neste botão, marque os itens e confirme — o total em moedas aparece antes de vender." },
+      { target: "btnBagSort", panel: "bag", title: "🗂 ORGANIZAR MOCHILA",
+        text: "Arruma a grade da mochila: toque para alternar entre <b>Tipo → Raridade → Valor → Nome</b>. O jeito que você deixar fica salvo." },
+      { target: "btnSettingsHud", side: true, title: "⚙ CONFIG e os outros botões",
+        text: "Aqui dentro também tem <b>PAUSA</b>, <b>SOM</b>, <b>💾 SALVAR</b>, <b>💬 MUNDO</b> (chat, grupo e ranking), <b>🏠 MENU</b> e o <b>🎓 TUTORIAL</b> para rever tudo isto. Em <b>⚙ CONFIG</b> você muda gráfico, som, tamanho dos botões e, no PC, as <b>⌨ teclas de cada botão</b>." },
+      { target: null, title: "🎉 Pronto — você já sabe onde fica tudo!",
+        text: "Agora fale com o <b>Ancião Bram</b> aqui na praça (chegue pertinho e toque em <b>FALAR</b>) para pegar sua primeira missão. Para rever este tutorial quando quiser: <b>◀ OPÇÕES → 🎓 TUTORIAL</b>. Bom jogo!" }
+    ];
+  }
+  function tutGhosts(on) {
+    var box = $("milestoneBtns"); if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll(".tutGhost"), function (g) { g.remove(); });
+    if (!on || box.children.length) return; // já tem botões de verdade: nada de fantasma
+    for (var n = 1; n <= 3; n++) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "msBtn tutGhost"; b.tabIndex = -1;
+      b.setAttribute("aria-hidden", "true");
+      b.innerHTML = "✨<small>HABILID. " + n + "</small><span class=\"slotBadge\">" + n + "</span>";
+      box.appendChild(b);
+    }
+  }
+  function tutApplyChrome(step) {
+    var panel = step ? step.panel : null;
+    if (panel === "attrs") {
+      renderAttrs(); $("attrOverlay").classList.add("open");
+      var ac = $("attrCard"); if (ac) ac.scrollTop = 0;
+    } else $("attrOverlay").classList.remove("open");
+    if (panel === "bag") {
+      sellMode = false; fusionMode = false; bagSel = null;
+      renderBag(); $("bagOverlay").classList.add("open");
+      var bc = $("bagCard"); if (bc) bc.scrollTop = 0;
+    } else $("bagOverlay").classList.remove("open");
+    setSideBar(!!(step && step.side), false);
+    tutGhosts(!!(step && step.ghost));
+  }
+  function tutTargetRect(step) {
+    if (!step || (!step.target && !step.sel)) return null;
+    var r = null, vw = window.innerWidth, vh = window.innerHeight;
+    if (step.target === "minimap") {
+      if (minimapHit) {
+        r = { left: minimapHit.cx - minimapHit.r, top: minimapHit.cy - minimapHit.r,
+              width: minimapHit.r * 2, height: minimapHit.r * 2 };
+      } else { // minimapa desligado nas config: aponta onde ele fica
+        var rr = vw < 560 ? clamp(vw * 0.082, 28, 36)
+                          : clamp(Math.min(vw, vh) * 0.105, 34, 52);
+        r = { left: 10, top: vh - rr * 2 - (vh < 560 ? 156 : 190), width: rr * 2, height: rr * 2 };
+      }
+    } else {
+      var el = step.sel ? document.querySelector(step.sel) : $(step.target);
+      if (!el) return null;
+      var b = el.getBoundingClientRect();
+      if (!b.width || !b.height) return null;
+      r = { left: b.left, top: b.top, width: b.width, height: b.height };
+    }
+    var pad = 6;
+    r.left = Math.max(2, r.left - pad); r.top = Math.max(2, r.top - pad);
+    r.width = Math.min(vw - 4, r.width + pad * 2);
+    r.height = Math.min(vh - 4, r.height + pad * 2);
+    if (r.left + r.width > vw - 2) r.width = vw - 2 - r.left;
+    if (r.top + r.height > vh - 2) r.height = vh - 2 - r.top;
+    return r;
+  }
+  function tutShade(id, left, top, width, height) {
+    var el = $(id); if (!el) return;
+    el.style.left = left + "px"; el.style.top = top + "px";
+    el.style.width = Math.max(0, width) + "px";
+    el.style.height = Math.max(0, height) + "px";
+  }
+  function tutPosition() {
+    if (!tut) return;
+    var step = tut.steps[tut.i];
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var card = $("tutCard"), ring = $("tutRing"), arrow = $("tutArrow");
+    var r = tutTargetRect(step);
+    var cw = card.offsetWidth, ch = card.offsetHeight;
+    var sig = [tut.i, vw, vh, cw, ch,
+      r ? [r.left, r.top, r.width, r.height].map(Math.round).join(",") : "-"].join("|");
+    if (sig === tut.sig) return;
+    tut.sig = sig;
+    if (!r) { // boas-vindas / fim: véu inteiro, cartão no meio
+      tutShade("tutShadeT", 0, 0, vw, vh);
+      tutShade("tutShadeB", 0, vh, vw, 0);
+      tutShade("tutShadeL", 0, 0, 0, vh);
+      tutShade("tutShadeR", vw, 0, 0, vh);
+      ring.style.display = "none"; arrow.style.display = "none";
+      card.style.left = Math.round((vw - cw) / 2) + "px";
+      card.style.top = Math.round(Math.max(10, (vh - ch) / 2)) + "px";
+      return;
+    }
+    tutShade("tutShadeT", 0, 0, vw, r.top);
+    tutShade("tutShadeB", 0, r.top + r.height, vw, vh - r.top - r.height);
+    tutShade("tutShadeL", 0, r.top, r.left, r.height);
+    tutShade("tutShadeR", r.left + r.width, r.top, vw - r.left - r.width, r.height);
+    ring.style.display = "block";
+    ring.style.left = r.left + "px"; ring.style.top = r.top + "px";
+    ring.style.width = r.width + "px"; ring.style.height = r.height + "px";
+    // Cartão: prefere o lado com espaço (embaixo/acima, depois lados),
+    // sem tampar o botão destacado e sem sair da tela.
+    var gap = 16, m = 8, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var cand = [
+      { x: cx - cw / 2, y: r.top + r.height + gap, dir: "below" },
+      { x: cx - cw / 2, y: r.top - gap - ch, dir: "above" },
+      { x: r.left + r.width + gap, y: cy - ch / 2, dir: "right" },
+      { x: r.left - gap - cw, y: cy - ch / 2, dir: "left" }
+    ];
+    if (cy > vh / 2) { var tmp = cand[0]; cand[0] = cand[1]; cand[1] = tmp; }
+    if (cx > vw / 2) { var tmp2 = cand[2]; cand[2] = cand[3]; cand[3] = tmp2; }
+    var pick = null;
+    for (var i = 0; i < cand.length; i++) {
+      var c = cand[i];
+      if (c.x >= m && c.y >= m && c.x + cw <= vw - m && c.y + ch <= vh - m) { pick = c; break; }
+    }
+    if (!pick) { // alvo grande (painel): cartão no lado com mais espaço, preso à tela
+      pick = cand[0];
+      pick.x = clamp(pick.x, m, Math.max(m, vw - cw - m));
+      pick.y = clamp(pick.y, m, Math.max(m, vh - ch - m));
+    } else {
+      pick.x = clamp(pick.x, m, Math.max(m, vw - cw - m));
+      pick.y = clamp(pick.y, m, Math.max(m, vh - ch - m));
+    }
+    card.style.left = Math.round(pick.x) + "px";
+    card.style.top = Math.round(pick.y) + "px";
+    // Seta entre o cartão e o botão, apontando para o botão
+    arrow.style.display = "block";
+    var ax, ay, ch2;
+    if (pick.dir === "below") { ch2 = "▲"; ax = cx - 13; ay = r.top + r.height + 1; arrow.style.setProperty("--bx", "0px"); arrow.style.setProperty("--by", "-5px"); }
+    else if (pick.dir === "above") { ch2 = "▼"; ax = cx - 13; ay = r.top - 34; arrow.style.setProperty("--bx", "0px"); arrow.style.setProperty("--by", "5px"); }
+    else if (pick.dir === "right") { ch2 = "◀"; ax = r.left + r.width + 1; ay = cy - 16; arrow.style.setProperty("--bx", "-5px"); arrow.style.setProperty("--by", "0px"); }
+    else { ch2 = "▶"; ax = r.left - 30; ay = cy - 16; arrow.style.setProperty("--bx", "5px"); arrow.style.setProperty("--by", "0px"); }
+    arrow.textContent = ch2;
+    arrow.style.left = Math.round(clamp(ax, 2, vw - 32)) + "px";
+    arrow.style.top = Math.round(clamp(ay, 2, vh - 36)) + "px";
+  }
+  function tutLoop() {
+    if (!tut) return;
+    tutPosition(); // segue o botão (barra deslizando, girar o celular…)
+    requestAnimationFrame(tutLoop);
+  }
+  function tutShow(i) {
+    if (!tut) return;
+    tut.i = clamp(i, 0, tut.steps.length - 1);
+    var step = tut.steps[tut.i], last = tut.i === tut.steps.length - 1;
+    tutApplyChrome(step);
+    $("tutStep").textContent = "🎓 TUTORIAL · PASSO " + (tut.i + 1) + " DE " + tut.steps.length;
+    $("tutTitle").textContent = step.title;
+    $("tutText").innerHTML = step.text;
+    $("btnTutBack").disabled = tut.i === 0;
+    $("btnTutNext").textContent = last ? "COMEÇAR A JOGAR ▶" : "PRÓXIMO ▶";
+    $("btnTutSkip").style.visibility = last ? "hidden" : "visible";
+    tut.sig = "";
+    tutPosition();
+  }
+  function startTutorial() {
+    if (!characterStarted || tut) return;
+    if (state !== "playing" && state !== "paused") return;
+    joyEnd();
+    tut = { steps: tutorialSteps(), i: 0, sig: "",
+            sideWasOpen: $("sideBar").classList.contains("open") };
+    state = "tutorial";
+    $("tutorialLayer").hidden = false;
+    tutShow(0);
+    tutLoop();
+    sfx.quest();
+  }
+  function endTutorial(skipped) {
+    if (!tut) return;
+    var sideWas = tut.sideWasOpen;
+    tut = null;
+    tutApplyChrome(null);
+    $("tutorialLayer").hidden = true;
+    setSideBar(sideWas, false);
+    settings.sideBarOpen = sideWas;
+    settings.tutorialDone = true; saveSettings();
+    state = "playing";
+    updateHud();
+    showToast(skipped
+      ? "🎓 Tutorial pulado. Para rever: ◀ OPÇÕES → 🎓 TUTORIAL."
+      : "🎓 Bom jogo, " + (charName || "herói") + "! Fale com o Ancião Bram na praça.", "good");
+  }
+  function tutNext() {
+    if (!tut) return;
+    if (tut.i >= tut.steps.length - 1) { endTutorial(false); return; }
+    sfx.talk(); tutShow(tut.i + 1);
+  }
+  function tutBack() { if (tut && tut.i > 0) { sfx.talk(); tutShow(tut.i - 1); } }
+  function tutSkip() { if (tut) endTutorial(true); }
+  $("btnTutNext").addEventListener("click", tutNext);
+  $("btnTutBack").addEventListener("click", tutBack);
+  $("btnTutSkip").addEventListener("click", tutSkip);
+  $("btnTutorialHud").addEventListener("click", function () {
+    if (state === "playing") startTutorial();
+  });
+  $("btnTutorialPause").addEventListener("click", function () {
+    if (state !== "paused") return;
+    resumeGame();
+    startTutorial();
+  });
+
   $("btnCamResetSettings").addEventListener("click", function () {
     camRecenter(true); sfx.talk();
   });
@@ -22064,10 +22599,10 @@ three/build/three.module.js:
     { id: "joyZone", label: "Joystick", w: 148, h: 148 },
     { id: "btnAttack", label: "Botão ATACAR", w: 90, h: 90 },
     { id: "btnInteract", label: "Botão FALAR", w: 68, h: 68 },
-    { id: "btnSkill", label: "Botão de HABILIDADE", w: 68, h: 68 },
+    { id: "btnSkill", label: "Botão de HABILIDADE", w: 80, h: 80 },
     { id: "btnPotion", label: "Botão POÇÃO", w: 60, h: 60 },
     { id: "btnDodge", label: "Botão ESQUIVA", w: 62, h: 62 },
-    { id: "milestoneBtns", label: "Botões das 3 HABILIDADES equipadas", w: 62, h: 62 }
+    { id: "milestoneBtns", label: "Botões das 3 HABILIDADES equipadas", w: 78, h: 78 }
   ];
   var movableOriginal = {}; // id -> {parent, next} para restaurar o padrão
   var layoutPending = null, layoutSelected = null, layoutApplyAll = false, layoutHudWasHidden = false;

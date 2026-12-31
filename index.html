@@ -1,11 +1,11 @@
 <!doctype html>
-<!--VALE_VERSION:1.0.47 GAME_VERSION = "1.0.47" "version":"1.0.47" version: 1.0.47-->
+<!--VALE_VERSION:1.0.48 GAME_VERSION = "1.0.48" "version":"1.0.48" version: 1.0.48-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="vale-version" content="1.0.47" />
-<meta name="version" content="1.0.47" />
-<script>window.__valeVersion="1.0.47";window.GAME_VERSION="1.0.47";</script>
+<meta name="vale-version" content="1.0.48" />
+<meta name="version" content="1.0.48" />
+<script>window.__valeVersion="1.0.48";window.GAME_VERSION="1.0.48";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#10160f" />
@@ -338,7 +338,7 @@
     background: radial-gradient(circle at 35% 28%, #c9b0f0, #6d4da8 58%, #46306e);
     box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 8px 18px rgba(0,0,0,.35), inset 0 0 0 2px rgba(230,212,255,.55), inset 0 2px 0 rgba(255,255,255,.35);
     text-shadow: 1px 1px 0 rgba(0,0,0,.55); }
-  .msBtn small { font-size: 7px; letter-spacing: .4px; background: rgba(0,0,0,.34); border-radius: 999px; padding: 1px 5px; }
+  .msBtn small { font-size: 6px; letter-spacing: .2px; max-width: 58px; background: rgba(0,0,0,.34); border-radius: 999px; padding: 1px 5px; }
   .msBtn .cool { position: absolute; left: 0; right: 0; bottom: 0; height: 0%; background: rgba(8,8,14,.6); pointer-events: none; }
   .msBtn:active, .msBtn.pressed { transform: translateY(3px); }
   body.layout-editing #milestoneBtns:empty { width: 62px; height: 62px; border-radius: 50%;
@@ -355,14 +355,44 @@
   .skillCard .skIcon { flex: 0 0 52px; width: 52px; height: 52px; display: grid; place-items: center; font-size: 30px;
     background: rgba(0,0,0,.42); border: 2px solid #a884e8; border-radius: 12px; }
   .skillCard .skName { font-family: "Cinzel", Georgia, serif; font-weight: 800; font-size: 16px; color: #e6d4ff; line-height: 1.15; }
-  .skillCard .skTag { display: inline-block; margin: 3px 4px 3px 0; padding: 1px 8px; border-radius: 999px;
+  .skTag { display: inline-block; margin: 3px 4px 3px 0; padding: 1px 8px; border-radius: 999px;
     font-size: 11.5px; font-weight: 800; background: #46306e; color: #e6d4ff; border: 1px solid #a884e8; }
-  .skillCard .skTag.passiva { background: #2e4a34; color: #cde8bc; border-color: #7ab86a; }
+  .skTag.passiva { background: #2e4a34; color: #cde8bc; border-color: #7ab86a; }
   .skillCard .skDesc { font-size: 15.5px; line-height: 1.22; color: #d8cfb6; }
-  .skillOwnedRow { display: flex; gap: 10px; align-items: center; padding: 9px 11px; margin-bottom: 7px;
+  .skillOwnedRow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 9px 11px; margin-bottom: 7px;
     background: rgba(0,0,0,.32); border: 2px solid #4c4638; border-radius: 12px; text-align: left; }
   .skillOwnedRow .skIcon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; font-size: 24px;
     background: rgba(0,0,0,.42); border: 2px solid #57503f; border-radius: 10px; }
+  /* 1.0.48: o player escolhe QUAIS 3 ativas ficam nos botoes da tela */
+  .skillSlots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 4px; }
+  .skillSlotBtn { min-height: 76px; padding: 8px 6px; cursor: pointer; border-radius: 13px; color: #efe6cf;
+    background: linear-gradient(180deg, rgba(52,40,78,.96), rgba(32,24,52,.96));
+    border: 2px solid #6d5aa8; font-family: inherit; text-align: center; line-height: 1.15; }
+  .skillSlotBtn .slotNum { display: block; font-size: 11px; font-weight: 900; letter-spacing: .8px; color: #c9b8f0; }
+  .skillSlotBtn .slotIcon { display: block; font-size: 27px; line-height: 1.25; }
+  .skillSlotBtn .slotName { display: block; font-size: 13.5px; font-weight: 800; color: #e6d4ff; }
+  .skillSlotBtn.empty { border-style: dashed; opacity: .75; }
+  .skillSlotBtn.sel { border-color: #ffd75e; box-shadow: 0 0 0 2px rgba(255,215,94,.45), 0 4px 0 rgba(0,0,0,.45); }
+  .skillOwnedRow .skBody { flex: 1 1 190px; min-width: 0; }
+  .skillEquipBtn { flex: 0 0 auto; margin-left: auto; min-height: 46px; padding: 7px 12px; cursor: pointer; border-radius: 10px;
+    font-family: inherit; font-size: 14px; font-weight: 900; color: #211806;
+    background: linear-gradient(180deg,#ffd75e,#e0a52e); border: 2px solid #0a0b0a;
+    box-shadow: 0 3px 0 rgba(0,0,0,.45); touch-action: manipulation; }
+  .skillEquipBtn.equipped { color: #eaffea; background: linear-gradient(180deg,#5d9a4c,#3d6e30); }
+  .skillPassiveTag { flex: 0 0 auto; margin-left: auto; padding: 6px 9px; border-radius: 999px; font-size: 12px; font-weight: 900;
+    background: #2e4a34; color: #cde8bc; border: 1px solid #7ab86a; text-align: center; }
+  .msBtn .slotBadge { position: absolute; top: 1px; left: 4px; z-index: 3; min-width: 17px; height: 17px;
+    padding: 0 3px; border-radius: 9px; display: grid; place-items: center; background: #ffd75e;
+    color: #3a2403; border: 2px solid #0d0a06; font-size: 10px; font-weight: 900; text-shadow: none; }
+  .msBtn .cdNum { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center;
+    font-size: 21px; font-weight: 900; color: #fff; text-shadow: 1px 1px 2px #000; pointer-events: none; }
+  /* 1.0.48: quantidade por toque na fusao (+1/+5/+10/TODOS iguais) */
+  .fusionQtyRow { display: flex; align-items: center; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+  .fusionQtyRow > span { font-size: 14px; font-weight: 800; color: #ffe9b0; }
+  .fusionQtyBtn { min-height: 38px; padding: 5px 11px; cursor: pointer; border-radius: 999px;
+    font-family: inherit; font-size: 14.5px; font-weight: 900; color: #ffe9b0;
+    background: rgba(0,0,0,.42); border: 2px solid #d8a24e; touch-action: manipulation; }
+  .fusionQtyBtn.on { background: linear-gradient(180deg,#ffd75e,#e08a1e); color: #2a1c05; border-color: #0a0b0a; }
   /* Aviso de save bloqueado: faixa pequena na lateral, fora do HUD, da
      missão e dos controles; dispensável e minimiza sozinha para o ícone
      #storageMini. Fica abaixo dos menus (z 10+) para nunca cobri-los. */
@@ -634,6 +664,7 @@
     background: rgba(0,0,0,.42); border: 2px solid #d8a24e; touch-action: manipulation; }
   .fusionChip svg, .fusionChip img { width: 22px; height: 22px; flex: 0 0 auto; }
   .chipName { max-width: 78px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chipQty { font-weight: 900; color: #ffd75e; }
   .fusionChip b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
     background: #b83a18; color: #fff; font-size: 12px; flex: 0 0 auto; }
   /* Detalhes só no Saiba mais, com rolagem própria e teto de altura. */
@@ -1610,7 +1641,7 @@
         <div><b>Poção rápida:</b> botão rosa ou tecla Q — cura sem abrir a mochila</div>
         <div><b>Falar:</b> botão azul-verde ou tecla E</div>
         <div><b>Mochila:</b> botão MOCHILA ou tecla B / I — botão <b>🗂 ORGANIZAR MOCHILA</b> alterna a ordem da grade: <b>Tipo → Raridade → Valor (mais caro) → Nome (A–Z)</b>, e o modo fica salvo. Só duas abas: <b>🎒 TODOS</b> (armas, armaduras, drops e consumíveis juntos, organizados na mesma grade) e <b>★ MISSÃO</b> (só os itens da missão de coleta atual, com o progresso, tipo 3/5 — protegidos contra venda, fusão e uso enquanto a missão precisar deles). Toque num item para abrir os detalhes e as opções EQUIPAR, USAR ou VENDER — se tiver vários, escolha a <b>quantidade para vender</b> (−/+, deslize, digite ou toque em x10, METADE, TUDO) e venda tudo de uma vez pelo total mostrado. Para vender <b>vários itens diferentes tudo junto</b>, toque em <b>💰 VENDER VÁRIOS</b>, marque os itens na grade (pode misturar armas, drops e consumíveis; item empilhado marca tudo o que está liberado) e aperte <b>VENDER TUDO JUNTO</b> pelo total somado. ← VOLTAR retorna à grade. Botão vermelho ✕ SAIR fecha a mochila. Equipamentos vêm em <b>raridades sem teto</b> — <b>Comum, Incomum, Raro, Épico, Lendário ♛, Mítico ✧, Secreto ☾, Divino ☀, Celestial ✺, Primordial ❂, Cósmico ☄ e Eterno ∞</b> — e depois do Eterno a escala continua <b>Eterno II, III, IV…</b>: sempre existe uma raridade maior para caçar. Cada uma tem cor/brilho próprios e atributos maiores quanto maior a raridade, além de encantamento ✦. Quanto maior <b>seu nível</b>, mais alto o nível dos mobs (mostrado como <b>Nv</b> sobre eles) e melhores os drops: Épico/Lendário ficam frequentes, Mítico/Secreto/Divino passam a ter chance real e, em nível bem alto, Celestial para cima também pode cair</div>
-        <div><b>✨ Habilidades de marco:</b> ao chegar aos níveis <b>10, 20, 30…</b> (a cada 10), abre a tela de escolha com <b>3 habilidades da sua classe</b> — só opções do tema da sua classe, ativas (com botão próprio na tela) ou passivas. Você escolhe <b>1</b>, ela fica <b>permanente e salva</b> no personagem. Fechou sem escolher? Fica <b>pendente com selo</b> no botão ✨ HABILIDADES, sem perder. Os botões das ativas dá para mover no editor de layout (⚙ Configurações).</div>
+        <div><b>✨ Habilidades de marco:</b> ao chegar aos níveis <b>10, 20, 30…</b> (a cada 10), abre a tela de escolha com <b>3 habilidades da sua classe</b> — só opções do tema da sua classe, ativas (com botão próprio na tela) ou passivas. Você escolhe <b>1</b>, ela fica <b>permanente e salva</b> no personagem. Fechou sem escolher? Fica <b>pendente com selo</b> no botão ✨ HABILIDADES, sem perder. <b>Na tela ficam só 3 botões de habilidade, os que VOCÊ equipar</b>: em ✨ HABILIDADES toque no botão 1, 2 ou 3 e depois em <b>EQUIPAR</b> na ativa que você quer nele — mesmo ganhando habilidades novas, nada troca sem você mandar (nova só entra sozinha se tiver botão livre). Passiva fica <b>sempre ativa</b>, sem gastar botão. Teclas 3/4/5 usam os botões 1/2/3, e dá para mover os botões no editor de layout (⚙ Configurações).</div>
         <div><b>⭐ Atributos:</b> toda vez que você <b>sobe de nível, ganha 3 pontos de atributo</b> para distribuir como quiser entre <b>Força</b> (dano físico), <b>Defesa</b> (menos dano recebido), <b>Vitalidade</b> (vida máxima e regeneração), <b>Sorte</b> (crítico, drops, raridade, moedas e XP), <b>Agilidade</b> (velocidade, ataque mais rápido e esquiva) e <b>Inteligência</b> (mana, dano mágico e invocações/horda mais fortes). Toque em <b>⭐ ATRIBUTOS</b> no painel da vida (o selo mostra os pontos livres), na mochila ou na pausa — tecla <b>C</b> também abre. Personagem que já tinha nível recebe os pontos retroativos (nível 5 = 12 pontos). Dá para redistribuir tudo pagando moedas, com confirmação.</div>
         <div><b>🌙 Farm AFK:</b> ao sair do jogo, seu personagem continua farmando sozinho por até <b>8 horas</b> (rendendo menos que jogando). Ao voltar e entrar com ele, aparece a tela <b>“Enquanto você estava fora…”</b> com XP, moedas e drops para <b>COLETAR</b> — uma vez só, sem duplicar.</div>
         <div><b>Monstros justos:</b> cada mob só percebe você de perto (dentro do raio dele); se você se afastar bem, ele perde o interesse. Eles nascem longe de você e fora das cidades, e demoram mais para reaparecer — dá para explorar com calma.</div>
@@ -1692,6 +1723,13 @@
               <span id="fusionCount">0 itens</span>
               <span id="fusionHint">Toque nos itens da grade</span>
               <button type="button" id="btnFusionMore" aria-expanded="false">ℹ️ Saiba mais</button>
+            </div>
+            <div class="fusionQtyRow" id="fusionQtyRow" role="group" aria-label="Quantidade de itens iguais por toque">
+              <span>Quantidade:</span>
+              <button type="button" class="fusionQtyBtn" data-fqty="1">+1</button>
+              <button type="button" class="fusionQtyBtn" data-fqty="5">+5</button>
+              <button type="button" class="fusionQtyBtn" data-fqty="10">+10</button>
+              <button type="button" class="fusionQtyBtn" data-fqty="0">TODOS</button>
             </div>
             <div id="fusionChips"></div>
             <div id="fusionPanelPreview" hidden></div>
@@ -1791,6 +1829,9 @@
       <h2 id="skillTitle">✨ HABILIDADES</h2>
       <p class="sub" id="skillSub">A cada 10 níveis (10, 20, 30…) você escolhe 1 habilidade nova entre 3 opções.</p>
       <div id="skillChoiceList"></div>
+      <div id="skillSlotsTitle" class="attrStatsTitle">🎮 BOTÕES NA TELA — VOCÊ ESCOLHE 3</div>
+      <div id="skillSlots" class="skillSlots" role="group" aria-label="Três botões de habilidade na tela"></div>
+      <p class="sub" id="skillSlotsHint">Toque num botão (1, 2 ou 3) e depois em EQUIPAR na habilidade que você quer nele. Ganhou habilidade nova? Ela só entra se tiver botão livre — quem manda é você. Passiva fica sempre ativa, sem gastar botão.</p>
       <div id="skillOwnedTitle" class="attrStatsTitle" hidden>SUAS HABILIDADES</div>
       <div id="skillOwnedList"></div>
       <button class="menuBtn" id="btnCloseSkills" style="margin-top:10px">✓ Fechar e voltar</button>
@@ -8846,7 +8887,7 @@ three/build/three.module.js:
     sucateiro: { name: "Sucateiro", icon: "🔧", weapon: "wrench",
       desc: "Artesão do improviso. Transforma sucata e restos de monstros em equipamento de verdade — fusão exclusiva desta classe!",
       stats: "Equilibrado e resistente · Fusão de itens exclusiva", skillName: "Fundir Itens",
-      skillDesc: "Abre a fusão direto na grade da mochila: toque nos itens para marcar 2 ou mais (sem limite) e aperte FUNDIR. Até 3 itens sai grátis; do 4º em diante paga o valor de cada item que passa dos 3, somando tudo (5 itens = valor do 4º + valor do 5º). A base é a MAIOR raridade que entrou (3+ dela sobem +1 · 9+ sobem +2 · 12+ itens somam +1). O resultado é sempre de um tipo que entrou: só armas sai arma, só armaduras sai armadura; 1 equipamento + 2 ou mais drops de mob sai a MESMA peça herdando os efeitos dos drops. 🍀 Sorte: cada ponto do placar total = +0,45% de chance de subir +1 raridade além da base, sem teto — a prévia mostra a chance real antes de fundir.",
+      skillDesc: "Abre a fusão direto na grade da mochila: toque nos itens para marcar 2 ou mais (sem limite; o seletor Quantidade por toque +1/+5/+10/TODOS põe vários iguais de uma vez) e aperte FUNDIR. Até 3 itens sai grátis; do 4º em diante paga o valor de cada item que passa dos 3, somando tudo (5 itens = valor do 4º + valor do 5º). A base é a MAIOR raridade que entrou (3+ dela sobem +1 · 9+ sobem +2 · 12+ itens somam +1). O resultado é sempre de um tipo que entrou: só armas sai arma, só armaduras sai armadura; 1 equipamento + 2 ou mais drops de mob sai a MESMA peça herdando os efeitos dos drops. 🍀 Sorte: cada ponto do placar total = +0,45% de chance de subir +1 raridade além da base, sem teto — a prévia mostra a chance real antes de fundir.",
       hp: 46, atk: 9, speed: 186, def: 1, crit: 0.12, ranged: false,
       cloth: "#6b5a3d", clothDark: "#4c3f2a", hair: "#33241a", accent: "#d8a24e" }
   };
@@ -11695,6 +11736,61 @@ three/build/three.module.js:
     return player.milestoneSkills.filter(function (id) { return MILESTONE_SKILLS[id]; });
   }
   function hasSkill(id) { return ownedSkills().indexOf(id) >= 0; }
+  /* 1.0.48 BOTÕES DE HABILIDADE: só 3 ativas ficam na tela, as que o
+     PLAYER equipar — mesmo ganhando novas nos marcos 10/20/30… e na
+     mestria. A escolha fica salva no personagem (skillSlots). Save
+     antigo (sem skillSlots) entra com as 3 primeiras ativas que já
+     tinha nos botões; daí em diante quem troca é o player, no painel
+     ✨ HABILIDADES. Passiva nunca gasta botão: fica sempre ativa. */
+  var SKILL_SLOT_COUNT = 3;
+  function activeOwnedSkills() {
+    return ownedSkills().filter(function (id) { return MILESTONE_SKILLS[id].type === "ativa"; });
+  }
+  function skillSlots() {
+    if (!Array.isArray(player.skillSlots)) { // save antigo: migra p/ as 3 primeiras
+      player.skillSlots = activeOwnedSkills().slice(0, SKILL_SLOT_COUNT);
+      while (player.skillSlots.length < SKILL_SLOT_COUNT) player.skillSlots.push(null);
+      return player.skillSlots;
+    }
+    var seen = {}, out = [null, null, null];
+    for (var i = 0; i < SKILL_SLOT_COUNT; i++) {
+      var id = player.skillSlots[i];
+      if (id && hasSkill(id) && MILESTONE_SKILLS[id].type === "ativa" && !seen[id]) {
+        out[i] = id; seen[id] = true;
+      }
+    }
+    player.skillSlots = out;
+    return out;
+  }
+  function equippedSkillIds() { return skillSlots().filter(Boolean); }
+  function skillSlotOf(id) { return skillSlots().indexOf(id); }
+  function equipSkillToSlot(id, slot) {
+    if (!hasSkill(id) || MILESTONE_SKILLS[id].type !== "ativa") return false;
+    var slots = skillSlots(), cur = slots.indexOf(id);
+    slot = clamp(Math.round(slot) || 0, 0, SKILL_SLOT_COUNT - 1);
+    if (cur === slot) return true;
+    slots[slot] = id;
+    if (cur >= 0) slots[cur] = null; // moveu de botão: o antigo fica livre
+    player.skillSlots = slots;
+    return true;
+  }
+  function unequipSkill(id) {
+    var slots = skillSlots(), cur = slots.indexOf(id);
+    if (cur < 0) return false;
+    slots[cur] = null; player.skillSlots = slots;
+    return true;
+  }
+  /* Habilidade nova aprendida: entra sozinha SÓ se tiver botão livre.
+     Botões cheios = nada é trocado sem o player mandar. */
+  function autoEquipNewSkill(id) {
+    if (!id || !MILESTONE_SKILLS[id] || MILESTONE_SKILLS[id].type !== "ativa") return -1;
+    var cur = skillSlotOf(id);
+    if (cur >= 0) return cur;
+    var free = skillSlots().indexOf(null);
+    if (free < 0) return -1;
+    equipSkillToSlot(id, free);
+    return free;
+  }
   function pendingChoices() {
     if (!Array.isArray(player.skillChoices)) player.skillChoices = [];
     return player.skillChoices;
@@ -11741,7 +11837,7 @@ three/build/three.module.js:
       gender: gender === "feminino" ? "feminino" : gender === "masculino" ? "masculino" : null,
       appearance: defaultAppearance(gender), // 👤 pele/cabelo/olhos/rosto/roupa
       mana: cls.mana || 0, summons: [], pendingAfk: null,
-      milestoneSkills: [], skillChoices: [], // habilidades dos níveis 10/20/30… + escolhas pendentes // mana + espíritos (até 2 diferentes) + recompensa AFK esperando coleta
+      milestoneSkills: [], skillChoices: [], skillSlots: [null, null, null], // habilidades 10/20/30… + pendentes + 3 botões equipados // mana + espíritos (até 2 diferentes) + recompensa AFK esperando coleta
       dir: "down", moving: false, walkT: 0, vx: 0, vy: 0,
       atkCd: 0, swingT: 0, swingDur: 0.2, hurtT: 0, invulnT: 0,
       dodgeT: 0, dodgeCd: 0, potionCd: 0, skillCd: 0, skillCdMax: 1, buffT: 0, buffAtk: 0, poisonT: 0, poisonDps: 0,
@@ -13660,9 +13756,8 @@ three/build/three.module.js:
       if (k === "t") openAchievements("playing");
       if (k === "g") questTeleport();
       if (k === "home") camRecenter(true);
-      if (["3", "4", "5", "6"].indexOf(k) >= 0) {
-        var actives = ownedSkills().filter(function (id) { return MILESTONE_SKILLS[id].type === "ativa"; });
-        var pickId = actives[Number(k) - 3];
+      if (["3", "4", "5"].indexOf(k) >= 0) { // teclas 3/4/5 = botões 1/2/3 equipados
+        var pickId = skillSlots()[Number(k) - 3];
         if (pickId) useMilestoneSkill(pickId);
       }
     } else if (state === "skills" && (k === "escape" || k === "v")) {
@@ -16802,8 +16897,12 @@ three/build/three.module.js:
           player.milestoneSkills.push(id);
           player.masterySkillsChosen = (player.masterySkillsChosen || 0) + 1;
           pendingMasteryChoices().shift();
+          var mSlot = autoEquipNewSkill(id);
           showToast("★ Habilidade de mestria: " + MILESTONE_SKILLS[id].icon + " " +
-            MILESTONE_SKILLS[id].name + "!", "divine");
+            MILESTONE_SKILLS[id].name + "!" +
+            (MILESTONE_SKILLS[id].type !== "ativa" ? " Passiva sempre ativa."
+             : mSlot >= 0 ? " Entrou no BOTÃO " + (mSlot + 1) + " da tela."
+             : " Botões cheios: equipe em ✨ HABILIDADES quando quiser."), "divine");
           sfx.level(); renderMilestoneButtons(); updateHud(); saveGame(false);
           renderAchievements();
         });
@@ -17340,11 +17439,12 @@ three/build/three.module.js:
     var clsName = def.cls === "geral" ? "GERAL" : (CLASSES[def.cls] ? CLASSES[def.cls].name.toUpperCase() : def.cls.toUpperCase());
     var tag = '<span class="skTag">' + clsName + '</span>' +
       '<span class="skTag' + (def.type === "passiva" ? " passiva" : "") + '">' +
-      (def.type === "passiva" ? "PASSIVA" : "ATIVA · botão próprio") + '</span>';
+      (def.type === "passiva" ? "PASSIVA · sempre ativa" : "ATIVA · equipável no botão") + '</span>';
     if (def.type === "ativa") tag += '<span class="skTag">recarga ' + def.cd + 's' +
       (def.mana ? " · 💧" + def.mana + " de mana" : "") + '</span>';
     return tag;
   }
+  var selectedSkillSlot = 0; // botão escolhido p/ receber a próxima equipada
   function renderSkills() {
     ensureMilestoneChoices();
     var pending = pendingChoices();
@@ -17358,7 +17458,8 @@ three/build/three.module.js:
         (pending.length > 1 ? " (Você tem " + pending.length + " escolhas guardadas.)" : "") +
         " Se fechar sem escolher, fica pendente no botão ✨ HABILIDADES, sem perder."
       : charName + " · " + classOf().name + " Nível " + player.level +
-        " — próxima habilidade nova no nível " + nextMilestone + " (a cada 10 níveis, você escolhe 1 de 3).";
+        " — próxima habilidade nova no nível " + nextMilestone + " (a cada 10 níveis, você escolhe 1 de 3)." +
+        " Na tela ficam só os 3 botões que VOCÊ equipar abaixo.";
     var list = $("skillChoiceList"); list.innerHTML = "";
     if (pending.length) {
       pending[0].options.forEach(function (id) {
@@ -17374,15 +17475,68 @@ three/build/three.module.js:
         list.appendChild(btn);
       });
     }
+    /* 1.0.48: os 3 botões da tela, escolhidos pelo player */
+    var slots = skillSlots();
+    if (selectedSkillSlot < 0 || selectedSkillSlot > 2) selectedSkillSlot = 0;
+    var slotsBox = $("skillSlots"); slotsBox.innerHTML = "";
+    slots.forEach(function (id, i) {
+      var def = id ? MILESTONE_SKILLS[id] : null;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "skillSlotBtn" + (def ? "" : " empty") +
+        (i === selectedSkillSlot ? " sel" : "");
+      btn.dataset.skillSlot = i;
+      btn.innerHTML = '<span class="slotNum">BOTÃO ' + (i + 1) + '</span>' +
+        '<span class="slotIcon">' + (def ? def.icon : "＋") + '</span>' +
+        '<span class="slotName">' + (def ? def.name : "vazio") + '</span>';
+      btn.setAttribute("aria-label", "Botão " + (i + 1) + " da tela: " +
+        (def ? def.name + ", recarga " + def.cd + " segundos" : "vazio") +
+        ". Toque para escolher este botão e depois toque em EQUIPAR numa habilidade.");
+      btn.setAttribute("aria-pressed", i === selectedSkillSlot ? "true" : "false");
+      btn.addEventListener("click", function () {
+        selectedSkillSlot = i; sfx.talk(); renderSkills();
+      });
+      slotsBox.appendChild(btn);
+    });
     $("skillOwnedTitle").hidden = !owned.length;
     var ol = $("skillOwnedList"); ol.innerHTML = "";
     owned.forEach(function (id) {
       var def = MILESTONE_SKILLS[id];
+      var slot = skillSlotOf(id);
       var row = document.createElement("div");
       row.className = "skillOwnedRow";
-      row.innerHTML = '<span class="skIcon">' + def.icon + '</span><span>' +
+      row.innerHTML = '<span class="skIcon">' + def.icon + '</span><span class="skBody">' +
         '<b style="color:#e6d4ff">' + def.name + '</b> ' + skillTagHTML(def) +
         '<span style="display:block;font-size:14.5px;color:#cfc4a8">' + def.desc + '</span></span>';
+      if (def.type === "ativa") {
+        var eq = document.createElement("button");
+        eq.type = "button";
+        eq.className = "skillEquipBtn" + (slot >= 0 ? " equipped" : "");
+        eq.dataset.equipSkill = id;
+        eq.textContent = slot >= 0 ? "✓ BOTÃO " + (slot + 1) + " · tirar"
+                                   : "EQUIPAR → " + (selectedSkillSlot + 1);
+        eq.setAttribute("aria-label", slot >= 0
+          ? def.name + " está no botão " + (slot + 1) + " da tela. Toque para tirar do botão."
+          : "Equipar " + def.name + " no botão " + (selectedSkillSlot + 1) + " da tela.");
+        eq.addEventListener("click", function () {
+          if (skillSlotOf(id) >= 0) {
+            unequipSkill(id);
+            showToast(def.icon + " " + def.name + " saiu dos botões (continua aprendida).", "quick");
+          } else {
+            equipSkillToSlot(id, selectedSkillSlot);
+            showToast(def.icon + " " + def.name + " no BOTÃO " + (selectedSkillSlot + 1) + " da tela!", "good");
+            var nextFree = skillSlots().indexOf(null); // já aponta p/ o próximo livre
+            if (nextFree >= 0) selectedSkillSlot = nextFree;
+          }
+          sfx.talk(); renderMilestoneButtons(); renderSkills(); saveGame(false);
+        });
+        row.appendChild(eq);
+      } else {
+        var tag = document.createElement("span");
+        tag.className = "skillPassiveTag";
+        tag.textContent = "SEMPRE ATIVA";
+        row.appendChild(tag);
+      }
       ol.appendChild(row);
     });
     $("btnCloseSkills").textContent = pending.length
@@ -17415,8 +17569,11 @@ three/build/three.module.js:
     if (id === "mana_fluxo" && hasMana()) player.mana = Math.min(effMaxMana(), player.mana + 35);
     refreshAllyStats();
     showBanner("✨ " + def.name.toUpperCase() + "!");
+    var autoSlot = autoEquipNewSkill(id);
     showToast(def.icon + " Habilidade aprendida: " + def.name +
-      (def.type === "ativa" ? " — botão novo na tela (dá para mover no editor de layout)." : " — passiva ativa para sempre."), "good");
+      (def.type !== "ativa" ? " — passiva ativa para sempre, sem gastar botão."
+       : autoSlot >= 0 ? " — entrou no BOTÃO " + (autoSlot + 1) + " da tela (troque quando quiser em ✨ HABILIDADES)."
+       : " — seus 3 botões estão ocupados: equipe ela em ✨ HABILIDADES quando quiser, nada foi trocado."), "good");
     sfx.level();
     renderMilestoneButtons();
     updateHud(); saveGame(false);
@@ -17426,14 +17583,17 @@ three/build/three.module.js:
   function renderMilestoneButtons() {
     var box = $("milestoneBtns");
     box.innerHTML = "";
-    ownedSkills().forEach(function (id) {
+    skillSlots().forEach(function (id, slot) {
+      if (!id) return; // botão vazio não aparece: centro e borda livres
       var def = MILESTONE_SKILLS[id];
-      if (def.type !== "ativa") return;
       var btn = document.createElement("button");
       btn.className = "msBtn";
       btn.dataset.skillId = id;
-      btn.innerHTML = '<span aria-hidden="true">' + def.icon + '</span><small>' + (def.short || def.name) + '</small><span class="cool"></span>';
-      btn.setAttribute("aria-label", "Usar habilidade " + def.name + " (recarga " + def.cd + " segundos" +
+      btn.dataset.skillSlot = slot;
+      btn.innerHTML = '<span class="slotBadge" aria-hidden="true">' + (slot + 1) + '</span>' +
+        '<span aria-hidden="true">' + def.icon + '</span><small>' + (def.short || def.name) +
+        '</small><span class="cool"></span><span class="cdNum" aria-hidden="true"></span>';
+      btn.setAttribute("aria-label", "Botão " + (slot + 1) + ": usar habilidade " + def.name + " (recarga " + def.cd + " segundos" +
         (def.mana ? ", custa " + def.mana + " de mana" : "") + ")");
       btn.addEventListener("pointerdown", function (e) {
         e.preventDefault();
@@ -17451,6 +17611,8 @@ three/build/three.module.js:
       var cd = skillCds[id] || 0;
       var cool = btn.querySelector(".cool");
       if (cool) cool.style.height = (cd > 0 && def ? clamp(cd / def.cd * 100, 0, 100) : 0) + "%";
+      var cdNum = btn.querySelector(".cdNum");
+      if (cdNum) cdNum.textContent = cd > 0 ? Math.ceil(cd) : "";
       btn.style.filter = cd > 0 ? "grayscale(.55) brightness(.75)" : "";
     });
   }
@@ -17988,7 +18150,7 @@ three/build/three.module.js:
     return {
       v: 9, name: charName || classOf().name, seed: worldSeed, quest: quest, questCount: questCount,
       attrs: ensureAttrs(), attrPoints: attrFree(), gender: player.gender || null,
-      milestoneSkills: ownedSkills(), skillChoices: pendingChoices(),
+      milestoneSkills: ownedSkills(), skillChoices: pendingChoices(), skillSlots: skillSlots().slice(),
       stats: ensureStats(), achievements: player.achievements || {}, skin: player.skin || null,
       appearance: sanitizeAppearance(player.appearance, player.gender),
       mastery: player.mastery || null, masteryPath: masteryPath().slice(), cycles: masteryLayers(),
@@ -18468,6 +18630,9 @@ three/build/three.module.js:
           return { level: c.level, options: fresh.length ? fresh : c.options };
         });
         ensureMilestoneChoices();
+        // 1.0.48: botoes equipados salvos; save antigo migra p/ as 3 primeiras ativas
+        player.skillSlots = Array.isArray(s.skillSlots) ? s.skillSlots.slice(0, 3) : undefined;
+        skillSlots();
         player.gender = s.gender === "feminino" || s.gender === "masculino" ? s.gender : null;
         player.appearance = sanitizeAppearance(s.appearance, player.gender);
         player.stats = (s.stats && typeof s.stats === "object") ? s.stats : null;
@@ -21032,13 +21197,25 @@ three/build/three.module.js:
      assets/version.json: é ele que o vigia de atualização (fim da
      página) confere para o link e o APK pegarem a correção sozinhos,
      sem sincronizar na mão e sem reinstalar. Nunca reuse um número. */
-  var GAME_VERSION = "1.0.47";
+  var GAME_VERSION = "1.0.48";
   /* Pontes para o vigia de atualização (script no fim da página):
      versão em execução, estado atual e salvar antes de recarregar. */
   window.__valeVersion = GAME_VERSION;
   window.__valeState = function () { return state; };
   window.__valeSaveNow = function () { try { saveGame(true, true); } catch (e) {} };
   var PATCH_NOTES = [
+    { version: "1.0.48", date: "31/12/2026",
+      title: "🎮 Você escolhe os 3 botões de habilidade + fusão com quantidade por toque",
+      fixes: [
+        "🎮 BOTÕES DE HABILIDADE ARRUMADOS — VOCÊ ESCOLHE 3: antes, cada habilidade ativa nova ganhava um botão próprio e a tela ia lotando. Agora ficam só 3 botões na tela, os que VOCÊ equipar: abra ✨ HABILIDADES, toque no BOTÃO 1, 2 ou 3 e depois em EQUIPAR na habilidade que você quer nele (o botão mostra número, ícone, nome e a recarga em segundos). Tocar em ✓ BOTÃO · tirar esvazia o botão. A escolha fica salva no personagem.",
+        "✨ GANHOU HABILIDADE NOVA? NADA TROCA SEM VOCÊ: nos marcos 10/20/30… e na ★ Mestria, a ativa nova só entra sozinha se tiver botão livre — com os 3 ocupados, ela fica aprendida esperando você equipar em ✨ HABILIDADES. Passiva continua sempre ativa e não gasta botão. Quem já jogava entra com as 3 primeiras ativas que já tinha nos botões e troca do seu jeito. Teclas 3/4/5 usam os botões 1/2/3.",
+        "🔧 FUSÃO COM QUANTIDADE — SEM FICAR CLICANDO: no painel da fusão tem o seletor Quantidade por toque: +1, +5, +10 ou TODOS. Escolha e toque num item: entram de uma vez vários iguais (drop empilhado e equipamento idêntico). Tocar de novo põe mais; com tudo marcado, o toque limpa aquele item. Os marcados viram um chip só com xN (✕ tira 1), e a grade mostra ✓N no item.",
+        "🍀 REGRAS DA FUSÃO INTACTAS: até 3 itens grátis, excedente cobra o valor de venda de cada um (o custo aparece no painel e no chip), base é a maior raridade que entrou, tipo que entrou é o tipo que sai, item de missão só entra o excedente, e a chance da Sorte continua visível antes de fundir, sem teto.",
+        "🧍 PERSONAGEM MAIS UMA MELHORADA RUMO AO MODELO: o cabelo ganhou ponta de mecha de verdade (corpo cheio afunilando até a ponta, como na referência), franja em camadas varrendo na diagonal com pontas em alturas bem variadas — acabou a faixa reta de capacete — e topo masculino com mais volume espetado. Rosto, proporção, armadura e pegada da arma não foram mexidos.",
+        "💾 NADA SE PERDE: conta, personagens, save, atributos, equipamentos, habilidades aprendidas, cidades descobertas e configurações continuam exatamente como estavam — os botões equipados passam a salvar junto do personagem.",
+        "🏷️ Confira no selo da tela de abertura: \u201cBeta · versão 1.0.48 · 31/12/2026\u201d. Se o seu APK ainda mostra versão menor, toque em ⬆ Atualizar: ele puxa esta versão sozinho, sem baixar APK de novo."
+      ],
+      news: [] },
     { version: "1.0.47", date: "31/12/2026",
       title: "🌄 Gráfico vivo, personagem mais bonito e jogo calibrado: XP que acompanha seu nível",
       fixes: [
@@ -21890,7 +22067,7 @@ three/build/three.module.js:
     { id: "btnSkill", label: "Botão de HABILIDADE", w: 68, h: 68 },
     { id: "btnPotion", label: "Botão POÇÃO", w: 60, h: 60 },
     { id: "btnDodge", label: "Botão ESQUIVA", w: 62, h: 62 },
-    { id: "milestoneBtns", label: "Botões das HABILIDADES novas (nível 10+)", w: 62, h: 62 }
+    { id: "milestoneBtns", label: "Botões das 3 HABILIDADES equipadas", w: 62, h: 62 }
   ];
   var movableOriginal = {}; // id -> {parent, next} para restaurar o padrão
   var layoutPending = null, layoutSelected = null, layoutApplyAll = false, layoutHudWasHidden = false;
@@ -22360,6 +22537,7 @@ three/build/three.module.js:
     });
   }
   var fusionSel = [], fusionArmed = false, fusionMode = false, lastFusionMsg = "", fusionMoreOpen = false; // fusão do sucateiro: tocar na grade p/ marcar
+  var fusionQtyMode = 1; // 1.0.48: quantidade por toque (1/5/10; 0 = TODOS os iguais liberados)
   var sellArmedKey = null;
   var sellSel = [], sellMode = false, sellArmed = false; // vender vários diferentes juntos: {uid} | {id, qty}
   function bagEntries() {
@@ -22518,20 +22696,53 @@ three/build/three.module.js:
     }
     return _fusionCountCache.map[entry.kind === "inst" ? "u:" + entry.inst.uid : "i:" + entry.id] || 0;
   }
+  function fusionGroupCountFor(entry) { // marcados do MESMO item (p/ o selo ✓N na grade)
+    if (entry.kind !== "inst") return fusionCountFor(entry);
+    var sel = {};
+    fusionSel.forEach(function (f) { if (f.uid) sel[f.uid] = true; });
+    return sellGroupInsts(entry).filter(function (i) { return sel[i.uid]; }).length;
+  }
+  function fusionQtyLabel() {
+    return fusionQtyMode === 0 ? "TODOS" : "+" + fusionQtyMode;
+  }
+  /* 1.0.48 QUANTIDADE NA FUSÃO: o seletor (+1/+5/+10/TODOS) diz quantos
+     itens IGUAIS cada toque põe — drop empilhado e equipamento idêntico
+     (mesmo item/raridade/melhoria/encantamento/efeitos). Tocar de novo
+     põe mais; quando já está tudo o que está liberado, tocar limpa
+     aquele item. Item de missão: só o excedente entra, como sempre.
+     +1 mantém o toque-a-toque de antes (equipamento marca/desmarca). */
   function toggleFusionEntry(entry) {
     fusionArmed = false; lastFusionMsg = "";
+    var step = fusionQtyMode === 0 ? Infinity : fusionQtyMode;
     if (entry.kind === "inst") {
-      var idx = -1;
-      fusionSel.forEach(function (f, i) { if (f.uid === entry.inst.uid) idx = i; });
-      if (idx >= 0) fusionSel.splice(idx, 1);
-      else fusionSel.push({ uid: entry.inst.uid }); // sem limite de itens
+      var group = sellGroupInsts(entry); // iguais ao tocado, ele primeiro
+      var selUids = {};
+      fusionSel.forEach(function (f) { if (f.uid) selUids[f.uid] = true; });
+      var marked = group.filter(function (i) { return selUids[i.uid]; });
+      if (fusionQtyMode === 1 && selUids[entry.inst.uid]) {
+        fusionSel = fusionSel.filter(function (f) { return f.uid !== entry.inst.uid; });
+      } else if (marked.length >= group.length) {
+        var gUids = {};
+        group.forEach(function (i) { gUids[i.uid] = true; });
+        fusionSel = fusionSel.filter(function (f) { return !gUids[f.uid]; }); // tudo marcado: limpa o item
+      } else {
+        var added = 0;
+        group.forEach(function (inst) {
+          if (added < step && !selUids[inst.uid]) {
+            fusionSel.push({ uid: inst.uid }); selUids[inst.uid] = true; added++;
+          }
+        });
+      }
     } else {
       var count = fusionCountFor(entry);
       var maxMark = questFreeQty(entry.id); // item de missão: só o excedente pode fundir
       if (count >= maxMark) {
         if (count > 0) fusionSel = fusionSel.filter(function (f) { return f.id !== entry.id; }); // tocar de novo desmarca
         else { showToast("★ Item de missão protegido — não pode fundir enquanto a missão precisar dele.", "quick"); return; }
-      } else fusionSel.push({ id: entry.id }); // sem limite: um por toque até acabar o liberado
+      } else {
+        var add = Math.min(step, maxMark - count);
+        for (var q = 0; q < add; q++) fusionSel.push({ id: entry.id });
+      }
     }
     sfx.talk(); renderBag();
   }
@@ -22752,7 +22963,8 @@ three/build/three.module.js:
       ? "💰 Marcados p/ vender: " + sellSelLines().reduce(function (acc, l) { return acc + l.qty; }, 0) +
         " · toque nos itens p/ marcar/desmarcar · arraste p/ rolar ↕"
       : fusionMode
-      ? "🔧 Marcados: " + fusionSel.length + " itens (sem limite · até 3 grátis) · toque nos itens da aba TODOS p/ marcar · arraste p/ rolar ↕"
+      ? "🔧 Marcados: " + fusionSel.length + " itens (sem limite · até 3 grátis) · quantidade por toque: " +
+        fusionQtyLabel() + " igual(is) · arraste p/ rolar ↕"
       : bagFilter === "missao"
         ? entries.length
           ? "★ " + totalQty + " item(ns) de missão · toque p/ ver as opções · protegido contra venda/fusão"
@@ -22778,13 +22990,15 @@ three/build/three.module.js:
             (isSel ? " selected" : "") + (fCount > 0 ? " fusionPick" : "") +
             (sQty > 0 ? " sellPick" : "") +
             (isQuestEntry(entry) ? " questItem" : "");
-          btn.innerHTML = (fCount > 0 ? '<span class="fusionCheck">✓' + (fCount > 1 ? fCount : "") + "</span>" : "") +
+          var fGroup = fusionMode ? fusionGroupCountFor(entry) : fCount;
+          btn.innerHTML = (fCount > 0 ? '<span class="fusionCheck">✓' + (fGroup > 1 ? fGroup : "") + "</span>" : "") +
             (sQty > 0 ? '<span class="sellCheck">💰' + (sQty > 1 ? "x" + sQty : "✓") + "</span>" : "") +
             entryCellHTML(entry);
           btn.setAttribute("aria-label", (entry.inst ? instName(entry.inst) : ITEMS[entry.id].name) +
             (isQuestEntry(entry) ? ", item de missão " + quest.progress + " de " + quest.goal + ", protegido" : "") +
             ", " + RARITIES[entry.rarity].name + ", quantidade " + entry.qty +
-            (fusionMode ? ". Toque para " + (fCount > 0 ? "desmarcar da" : "marcar para a") + " fusão"
+            (fusionMode ? ". Toque para pôr " + fusionQtyLabel() + " igual(is) na fusão (" +
+               fusionGroupCountFor(entry) + " marcado(s)); com tudo marcado, o toque limpa este item"
              : sellMode ? ". Toque para " + (sQty > 0 ? "desmarcar da" : "marcar para a") + " venda em lote" : ""));
           btn.addEventListener("click", function () {
             if (sellMode) { toggleSellEntry(entry); return; } // simples: tocar marca/desmarca p/ vender junto
@@ -22922,7 +23136,7 @@ three/build/three.module.js:
       fusionBtn.disabled = fusionBlocked && !inFusion;
       fusionBtn.textContent = fusionBlocked && !inFusion ? "★ PROTEGIDO P/ MISSÃO — não funde"
         : inFusion ? "✓ MARCADO P/ FUSÃO (" + fusionSel.length + " itens) — ver grade"
-        : "🔧 MARCAR P/ FUSÃO (" + fusionSel.length + " itens · sem limite)" + (special ? " ⚠ especial!" : "");
+        : "🔧 MARCAR P/ FUSÃO " + fusionQtyLabel() + " (" + fusionSel.length + " itens · sem limite)" + (special ? " ⚠ especial!" : "");
     } else fusionBtn.hidden = true;
     var sellPickBtn = $("btnSellPick");
     if (entry.kind !== "equip") {
@@ -23807,23 +24021,42 @@ three/build/three.module.js:
             plan.luckT.guaranteed)].name + luckFusionShort(plan.outcome) +
             (panelCost > 0 ? " · 💰" + panelCost : "")
         : "";
+      Array.prototype.forEach.call(document.querySelectorAll(".fusionQtyBtn"), function (qb) {
+        var on = Number(qb.dataset.fqty) === fusionQtyMode;
+        qb.classList.toggle("on", on);
+        qb.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      /* Chips agrupados: 10 iguais viram UM chip "x10" (✕ tira 1) —
+         a faixa continua baixa mesmo com quantidade grande. */
       var chips = $("fusionChips"); chips.innerHTML = "";
+      var chipGroups = [], chipByKey = {};
       entries.forEach(function (e, ci) {
+        var key = e.kind === "inst" ? instSellGroupKey(e.inst) : "stack:" + e.id;
+        if (!chipByKey[key]) {
+          chipByKey[key] = { e: e, qty: 0, extra: 0, lastIdx: ci };
+          chipGroups.push(chipByKey[key]);
+        }
+        chipByKey[key].qty++;
+        chipByKey[key].lastIdx = ci;
+        if (ci >= FUSION_FREE_ITEMS) chipByKey[key].extra += Math.max(0, Math.round(sellPrice(e)));
+      });
+      chipGroups.forEach(function (g) {
+        var e = g.e;
         var chip = document.createElement("button");
         chip.className = "fusionChip";
-        var extraCost = ci >= FUSION_FREE_ITEMS ? Math.max(0, Math.round(sellPrice(e))) : 0;
         chip.style.borderColor = RARITIES[e.rarity].color;
         chip.title = (e.inst ? instName(e.inst) : ITEMS[e.id].name) +
-          " [" + RARITIES[e.rarity].name + "]" +
-          (extraCost > 0 ? " · excedente 💰" + extraCost : " · grátis");
+          " [" + RARITIES[e.rarity].name + "]" + (g.qty > 1 ? " x" + g.qty : "") +
+          (g.extra > 0 ? " · excedentes 💰" + g.extra : " · grátis") + " · toque p/ tirar 1";
         chip.innerHTML = itemIconSVG(ITEMS[e.id].icon, e.inst || e) +
           '<span class="chipName">' + escHtml(e.inst ? instName(e.inst) : ITEMS[e.id].name) +
-          "</span><b>✕</b>";
-        chip.setAttribute("aria-label", "Remover " + (e.inst ? instName(e.inst) : ITEMS[e.id].name) +
-          ", " + RARITIES[e.rarity].name + ", da fusão" +
-          (extraCost > 0 ? " (excedente: custa 💰" + extraCost + ")" : " (grátis)"));
+          "</span>" + (g.qty > 1 ? '<span class="chipQty">x' + g.qty + "</span>" : "") +
+          (g.extra > 0 ? "<span>💰" + g.extra + "</span>" : "") + "<b>✕</b>";
+        chip.setAttribute("aria-label", "Remover 1 " + (e.inst ? instName(e.inst) : ITEMS[e.id].name) +
+          ", " + RARITIES[e.rarity].name + ", da fusão (" + g.qty + " marcado(s)" +
+          (g.extra > 0 ? ", excedentes custam 💰" + g.extra : ", grátis") + ")");
         chip.addEventListener("click", function () {
-          fusionSel.splice(ci, 1); fusionArmed = false; sfx.talk(); renderBag();
+          fusionSel.splice(g.lastIdx, 1); fusionArmed = false; sfx.talk(); renderBag();
         });
         chips.appendChild(chip);
       });
@@ -23835,7 +24068,7 @@ three/build/three.module.js:
       previewEl.textContent = lastFusionMsg && !entries.length
         ? "🔧 Nasceu: " + lastFusionMsg
         : plan ? "🔮 " + plan.preview + (hasSpecial ? "  ⚠ Item especial será consumido!" : "")
-        : "Marque 2 ou mais itens: até 3 sai grátis; do 4º em diante paga o valor de cada item que passa dos 3, somando tudo. A base é a MAIOR raridade que entrou (3+ dela sobem +1 · 9+ sobem +2 · 12+ itens no total somam +1) e o resultado é sempre de um tipo que entrou: só armas sai arma, só armaduras sai armadura. " + luckFusionText() + ". Aqui no Saiba mais aparece a conta completa, as chances por tipo e o custo item a item." ;
+        : "Marque 2 ou mais itens (quantidade por toque +1/+5/+10/TODOS põe vários iguais de uma vez): até 3 sai grátis; do 4º em diante paga o valor de cada item que passa dos 3, somando tudo. A base é a MAIOR raridade que entrou (3+ dela sobem +1 · 9+ sobem +2 · 12+ itens no total somam +1) e o resultado é sempre de um tipo que entrou: só armas sai arma, só armaduras sai armadura. " + luckFusionText() + ". Aqui no Saiba mais aparece a conta completa, as chances por tipo e o custo item a item." ;
       previewEl.hidden = !fusionMoreOpen;
       var go = $("btnFusionGo");
       go.disabled = !plan || !plan.canAfford;
@@ -23861,6 +24094,7 @@ three/build/three.module.js:
     }
     $("btnFusionClear").disabled = false;
     desc.innerHTML = "Na grade, toque nos itens para <b>marcar 2 ou mais (sem limite)</b> e aperte <b>FUNDIR</b>. " +
+      "O seletor <b>Quantidade por toque (+1/+5/+10/TODOS)</b> põe vários itens iguais de uma vez, sem ficar clicando. " +
       "<b>Até 3 itens sai grátis</b>; do <b>4º em diante paga o valor de cada item que passa dos 3</b>, somando tudo " +
       "(5 itens = valor do 4º + valor do 5º). " +
       "A <b>base é a maior raridade</b> que entrou (3+ dela sobem +1 · 9+ sobem +2 · 27+ sobem +3, sem teto; <b>12+ itens</b> no total somam +1). " +
@@ -23965,6 +24199,14 @@ three/build/three.module.js:
   }
   $("btnFusion").addEventListener("click", doFusion);
   $("btnFusionGo").addEventListener("click", doFusion);
+  Array.prototype.forEach.call(document.querySelectorAll(".fusionQtyBtn"), function (qb) {
+    qb.addEventListener("click", function () {
+      fusionQtyMode = Number(qb.dataset.fqty) || 0;
+      fusionArmed = false; sfx.talk(); renderBag();
+      showToast("🔧 Quantidade por toque: " + fusionQtyLabel() +
+        " item(ns) igual(is) de uma vez.", "quick");
+    });
+  });
   $("btnFusionMore").addEventListener("click", function () {
     fusionMoreOpen = !fusionMoreOpen; sfx.talk(); renderBag();
   });
@@ -23983,7 +24225,7 @@ three/build/three.module.js:
   $("btnFusionPick").addEventListener("click", function () {
     var entry = selectedEntry();
     if (!entry || entry.kind === "equip" || player.cls !== "sucateiro") return;
-    if (fusionCountFor(entry) === 0) toggleFusionEntry(entry);
+    if (fusionGroupCountFor(entry) === 0) toggleFusionEntry(entry);
     bagSel = null; fusionMode = true; sellMode = false; bagFilter = "todos"; // volta para a grade já marcando
     renderBag();
   });
@@ -37588,8 +37830,11 @@ three/build/three.module.js:
         /* MECHA 1.0.42: nasce larga, corpo cheio e afunila macio ate
            uma pontinha arredondada -- mecha de escultura da referencia,
            sem dente, sem lamina de papel. */
+        /* 1.0.48: ponta de mecha de verdade, como no modelo — corpo
+           cheio no meio e afunila ate quase um ponto (antes a ponta
+           ficava larga e a franja lia como faixa reta de capacete). */
         var prof = (.66 + .34 * Math.sin(Math.PI * Math.min(1, .1 + t * .9))) *
-          (t > .58 ? 1 - Math.pow((t - .58) / .42, 1.9) * .62 : 1);
+          (t > .5 ? 1 - Math.pow((t - .5) / .5, 1.65) * .88 : 1);
         var across = (uu - .5) * w * prof;
         var bulge = (1 - Math.pow(uu * 2 - 1, 2)) * .005 * prof;
         return [(c.x + side.x * across + O.x * bulge) * u,
@@ -37642,16 +37887,16 @@ three/build/three.module.js:
               var frT = fr / (frN - 1) - .5;
               var hash = ((fr * 53 + layer * 31) % 9) / 8;
               var fx2 = frT * (fem ? .15 : .156) + (layer - 1) * .007;
-              var sweep = (fem ? .02 : .034) * (.3 + layer * .35);
-              var tipY = (fem ? .146 : .14) + hash * .03 -
+              var sweep = (fem ? .022 : .042) * (.3 + layer * .35);
+              var tipY = (fem ? .144 : .136) + hash * .042 -
                 Math.abs(frT) * .004 + (2 - layer) * .014 -
-                frT * (fem ? .018 : .028);
+                frT * (fem ? .02 : .034);
               hairLock([fx2 * .62, .272 - Math.abs(frT) * .03 + (2 - layer) * .008,
                         .056 - (2 - layer) * .009],
                        [fx2 * .92 + sweep * .45, .232 - Math.abs(frT) * .012,
                         .102 - (2 - layer) * .008],
                        [fx2 + sweep, tipY, .106 - Math.abs(frT) * .018 - (2 - layer) * .007],
-                       (fem ? .046 : .047) - layer * .002,
+                       (fem ? .041 : .042) - layer * .002,
                        (fr + layer) % 2 ? hairDark : hairMat,
                        [frT * .5, .3, 1], head, .0095);
             }
@@ -37690,15 +37935,15 @@ three/build/three.module.js:
             var sT = sp / (topN - 1) - .5, sx0 = sT * .128;
             var lift = ((sp * 29) % 5) * .005;
             hairLock([sx0 * .56, .252, .058],
-                     [sx0 * 1.04, .316 + lift - Math.abs(sT) * .03, -.004],
-                     [sx0 * 1.44, .268 - Math.abs(sT) * .038, -.116],
+                     [sx0 * 1.04, (fem ? .318 : .336) + lift - Math.abs(sT) * .03, -.004],
+                     [sx0 * 1.44, (fem ? .27 : .282) - Math.abs(sT) * .038, -.116],
                      .04, sp % 2 ? hairDark : hairMat, [sT * .7, 1, -.1], head, .0062);
           }
           for (var sp2 = 0; sp2 < (lite ? 0 : 8); sp2++) {
             var sT2 = sp2 / 7 - .5, sx2 = sT2 * .104;
             hairLock([sx2 * .48, .26, .064],
-                     [sx2 * 1.0, .324 - Math.abs(sT2) * .026 + ((sp2 * 17) % 3) * .004, .004],
-                     [sx2 * 1.4, .278 - Math.abs(sT2) * .032, -.114],
+                     [sx2 * 1.0, (fem ? .326 : .344) - Math.abs(sT2) * .026 + ((sp2 * 17) % 3) * .005, .004],
+                     [sx2 * 1.4, (fem ? .28 : .292) - Math.abs(sT2) * .032, -.114],
                      .036, sp2 % 2 ? hairMat : hairDark, [sT2 * .7, 1, -.06], head, .0058);
           }
           for (var cb = 0; cb < (lite ? 5 : 9); cb++) {
@@ -42851,6 +43096,7 @@ three/build/three.module.js:
                chat: chatLog.slice(-8), playerPower: playerPower(),
                xp: player.xp, xpNeed: xpNeed(), xpNeedFor: xpNeedFor,
                milestoneSkills: ownedSkills(), skillChoices: pendingChoices(),
+               skillSlots: skillSlots().slice(), equippedSkills: equippedSkillIds(),
                traps: traps.length, turrets: turrets.length,
                heightLevel: heightLevelAt(Math.floor(player.x / TILE), Math.floor(player.y / TILE)),
                heightLevelAt: heightLevelAt, isWaterTile: isWaterTile, isRawWaterTile: isRawWaterTile,

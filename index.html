@@ -1,11 +1,11 @@
 <!doctype html>
-<!--VALE_VERSION:1.0.51 GAME_VERSION = "1.0.51" "version":"1.0.51" version: 1.0.51-->
+<!--VALE_VERSION:1.0.52 GAME_VERSION = "1.0.52" "version":"1.0.52" version: 1.0.52-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="vale-version" content="1.0.51" />
-<meta name="version" content="1.0.51" />
-<script>window.__valeVersion="1.0.51";window.GAME_VERSION="1.0.51";</script>
+<meta name="vale-version" content="1.0.52" />
+<meta name="version" content="1.0.52" />
+<script>window.__valeVersion="1.0.52";window.GAME_VERSION="1.0.52";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#10160f" />
@@ -342,21 +342,46 @@
   .subCard h4 { font-family: "Cinzel", Georgia, serif; margin: 0 0 2px; font-size: 16px; color: #ffe9b0; }
   .subCard p { margin: 0; font-size: 15px; line-height: 1.18; color: #cfc4a8; }
   /* Botões das habilidades ativas de marco (nível 10, 20, 30…) */
-  /* 1.0.49: botões de habilidade MAIORES (78px) — fáceis de apertar
-     no celular, na borda direita, sem cobrir o centro nem os vizinhos */
-  #milestoneBtns { position: absolute; right: 12px; bottom: calc(228px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    display: flex; flex-direction: row-reverse; gap: 10px; pointer-events: none; z-index: 6; }
-  .msBtn { position: relative; overflow: hidden; pointer-events: auto; width: 78px; height: 78px;
-    border-radius: 50%; border: 2px solid rgba(10,11,10,.95); cursor: pointer; color: #fff8e7;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
-    font-family: "Cinzel", Georgia, serif; font-weight: 800; padding: 0; touch-action: none; font-size: 31px;
-    background: radial-gradient(circle at 35% 28%, #c9b0f0, #6d4da8 58%, #46306e);
-    box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 8px 18px rgba(0,0,0,.35), inset 0 0 0 2px rgba(230,212,255,.55), inset 0 2px 0 rgba(255,255,255,.35);
-    text-shadow: 1px 1px 0 rgba(0,0,0,.55); }
-  .msBtn small { font-size: 7.5px; letter-spacing: .2px; max-width: 72px; background: rgba(0,0,0,.34); border-radius: 999px; padding: 1px 5px; }
-  .msBtn .cool { position: absolute; left: 0; right: 0; bottom: 0; height: 0%; background: rgba(8,8,14,.6); pointer-events: none; }
+  /* 1.0.52 REFORMULADOS: redondos de verdade, largos e grandes
+     (84px; 78px no celular em pé), aro dourado grosso, ícone
+     grande, nome legível numa faixa e recarga em varredura
+     circular com o número no meio. Nada de oval fino: cada botão
+     tem tamanho fixo (flex none + aspect-ratio) e o conjunto
+     nunca é espremido pelo layout salvo (ver placeMovable). */
+  #milestoneBtns { position: absolute; right: 12px; bottom: calc(232px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display: flex; flex-direction: row-reverse; gap: 10px; pointer-events: none; z-index: 6;
+    width: max-content; }
+  .msBtn { position: relative; overflow: hidden; pointer-events: auto;
+    flex: 0 0 auto; width: 84px; height: 84px; aspect-ratio: 1 / 1;
+    border-radius: 50%; border: 3px solid #0d0a06; cursor: pointer; color: #fff8e7;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    font-family: "Cinzel", Georgia, serif; font-weight: 800; padding: 0; touch-action: none; font-size: 34px;
+    background: radial-gradient(circle at 35% 26%, #dcc6ff, #7a55c4 52%, #3d2766 88%);
+    box-shadow: 0 5px 0 rgba(0,0,0,.5), 0 9px 20px rgba(0,0,0,.4),
+      inset 0 0 0 3px rgba(255,215,94,.85), inset 0 0 0 6px rgba(20,12,40,.55),
+      inset 0 3px 0 rgba(255,255,255,.4), inset 0 -14px 20px rgba(0,0,0,.35);
+    text-shadow: 1px 1px 0 rgba(0,0,0,.6); }
+  .msBtn .msIcon { position: relative; z-index: 1; line-height: 1.05;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.55)); }
+  .msBtn small { position: relative; z-index: 1; font-size: 9.5px; letter-spacing: .4px;
+    max-width: 76px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: rgba(10,6,24,.72); border: 1px solid rgba(255,215,94,.5);
+    border-radius: 999px; padding: 1.5px 7px; line-height: 1.25; }
+  /* recarga: varredura circular escura + número grande no meio */
+  .msBtn .cool { position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(rgba(6,6,16,.78) calc(var(--cd, 0) * 1turn), transparent 0);
+    pointer-events: none; z-index: 2; }
+  .msBtn.ready { animation: msReady 1.6s ease-in-out infinite; }
+  @keyframes msReady {
+    0%, 100% { box-shadow: 0 5px 0 rgba(0,0,0,.5), 0 9px 20px rgba(0,0,0,.4),
+      inset 0 0 0 3px rgba(255,215,94,.95), inset 0 0 0 6px rgba(20,12,40,.55),
+      inset 0 3px 0 rgba(255,255,255,.4), 0 0 0 0 rgba(255,215,94,.0); }
+    50% { box-shadow: 0 5px 0 rgba(0,0,0,.5), 0 9px 20px rgba(0,0,0,.4),
+      inset 0 0 0 3px rgba(255,236,160,1), inset 0 0 0 6px rgba(20,12,40,.55),
+      inset 0 3px 0 rgba(255,255,255,.4), 0 0 16px 3px rgba(255,215,94,.55); } }
+  @media (prefers-reduced-motion: reduce) { .msBtn.ready { animation: none; } }
   .msBtn:active, .msBtn.pressed { transform: translateY(3px); }
-  body.layout-editing #milestoneBtns:empty { width: 78px; height: 78px; border-radius: 50%;
+  body.layout-editing #milestoneBtns:empty { width: 84px; height: 84px; border-radius: 50%;
     background: radial-gradient(circle at 35% 28%, #c9b0f0, #6d4da8 58%, #46306e); }
   body.layout-editing #milestoneBtns:empty::after { content: "✨"; display: grid; place-items: center;
     width: 100%; height: 100%; font-size: 26px; }
@@ -396,11 +421,12 @@
   .skillEquipBtn.equipped { color: #eaffea; background: linear-gradient(180deg,#5d9a4c,#3d6e30); }
   .skillPassiveTag { flex: 0 0 auto; margin-left: auto; padding: 6px 9px; border-radius: 999px; font-size: 12px; font-weight: 900;
     background: #2e4a34; color: #cde8bc; border: 1px solid #7ab86a; text-align: center; }
-  .msBtn .slotBadge { position: absolute; top: 1px; left: 4px; z-index: 3; min-width: 17px; height: 17px;
-    padding: 0 3px; border-radius: 9px; display: grid; place-items: center; background: #ffd75e;
-    color: #3a2403; border: 2px solid #0d0a06; font-size: 10px; font-weight: 900; text-shadow: none; }
+  .msBtn .slotBadge { position: absolute; top: 2px; left: 5px; z-index: 3; min-width: 20px; height: 20px;
+    padding: 0 4px; border-radius: 10px; display: grid; place-items: center; background: #ffd75e;
+    color: #3a2403; border: 2px solid #0d0a06; font-size: 11.5px; font-weight: 900; text-shadow: none; }
   .msBtn .cdNum { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center;
-    font-size: 21px; font-weight: 900; color: #fff; text-shadow: 1px 1px 2px #000; pointer-events: none; }
+    font-size: 27px; font-weight: 900; color: #fff; text-shadow: 0 2px 3px #000, 0 0 10px rgba(0,0,0,.8);
+    pointer-events: none; }
   /* 1.0.48: quantidade por toque na fusao (+1/+5/+10/TODOS iguais) */
   .fusionQtyRow { display: flex; align-items: center; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
   .fusionQtyRow > span { font-size: 14px; font-weight: 800; color: #ffe9b0; }
@@ -535,9 +561,17 @@
   #btnDodge small, #btnPotion small { font-size:7px; }
   #btnPotion { right:12px; top:0; width: 60px; height: 60px; background: radial-gradient(circle at 35% 28%, #c09aa2, #8e4a58 60%, #5f303c); }
   #btnPotion svg { width: 23px; height: 23px; }
-  /* 1.0.49: habilidade da classe maior (80px), sem encostar nos vizinhos */
-  #btnSkill { right:60px; top:44px; width: 80px; height: 80px; background: radial-gradient(circle at 35% 28%, #9fd8cc, #3d7a6e 58%, #27473f); font-size: 30px; }
-  #btnSkill small { font-size: 8px; }
+  /* 1.0.52: habilidade da classe no mesmo padrão reformulado dos
+     botões equipados — redonda, larga (84px), aro dourado, nome legível */
+  #btnSkill { right:56px; top:40px; width: 84px; height: 84px; aspect-ratio: 1 / 1;
+    border: 3px solid #0d0a06; font-size: 33px;
+    background: radial-gradient(circle at 35% 26%, #b8ecdd, #3f8a76 52%, #1f4036 90%);
+    box-shadow: 0 5px 0 rgba(0,0,0,.5), 0 9px 20px rgba(0,0,0,.4),
+      inset 0 0 0 3px rgba(255,215,94,.85), inset 0 0 0 6px rgba(8,32,26,.55),
+      inset 0 3px 0 rgba(255,255,255,.4), inset 0 -14px 20px rgba(0,0,0,.35); }
+  #btnSkill small { font-size: 9px; letter-spacing: .4px; max-width: 78px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: rgba(6,26,20,.72); border: 1px solid rgba(255,215,94,.5); padding: 1.5px 7px; }
   #btnSkill .cool { z-index: 2; }
   #btnInteract.ready { animation: pulse 0.9s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 0 0 0 rgba(255,215,94,.75); } 50% { box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 0 0 12px rgba(255,215,94,0); } }
@@ -1284,10 +1318,11 @@
     #btnDodge { width: 56px; height: 56px; left:8px; }
     #btnPotion { width: 54px; height: 54px; right:8px; }
     #actionBtns { right: 8px; width:182px; height:182px; }
-    #btnSkill { width: 76px; height: 76px; right: 56px; top: 42px; font-size: 28px; }
-    #milestoneBtns { bottom: calc(204px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
-    .msBtn { width: 72px; height: 72px; font-size: 29px; }
-    #eventBar { bottom: calc(284px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #btnSkill { width: 80px; height: 80px; right: 54px; top: 40px; font-size: 31px; }
+    #milestoneBtns { bottom: calc(210px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); gap: 8px; }
+    .msBtn { width: 78px; height: 78px; font-size: 32px; }
+    .msBtn small { font-size: 9px; max-width: 70px; }
+    #eventBar { bottom: calc(296px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     #dlgText { font-size: 22px; }
   }
 
@@ -1336,7 +1371,7 @@
        (antes ficava a 46% da altura, sobre o texto dela) e acima do
        minimapa/joystick. */
     #storageMini { top: clamp(292px, 54%, calc(100dvh - 318px)); }
-    #milestoneBtns { right: 10px; bottom: calc(204px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #milestoneBtns { right: 10px; bottom: calc(210px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     #dialogue { bottom: calc(206px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
                 max-height: 42dvh; overflow-y: auto; touch-action: pan-y; }
     #toast { top: calc(272px + env(safe-area-inset-top,0px)); max-width: 92vw; }
@@ -1369,10 +1404,11 @@
     #btnInteract { width: 60px; height: 60px; top: 14px; }
     #btnDodge { width: 56px; height: 56px; }
     #btnPotion { width: 54px; height: 54px; }
-    #btnSkill { width: 72px; height: 72px; right: 56px; top: 40px; font-size: 27px; }
+    #btnSkill { width: 76px; height: 76px; right: 54px; top: 38px; font-size: 29px; }
     #milestoneBtns { right: calc(10px + env(safe-area-inset-right,0px));
-                     bottom: calc(200px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
-    .msBtn { width: 64px; height: 64px; font-size: 25px; }
+                     bottom: calc(204px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); gap: 8px; }
+    .msBtn { width: 72px; height: 72px; font-size: 28px; }
+    .msBtn small { font-size: 8.5px; max-width: 64px; }
     #dialogue { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
                 overflow-y: auto; touch-action: pan-y; padding: 10px 14px 9px; }
     #dlgText { font-size: 20px; min-height: 0; }
@@ -12058,7 +12094,20 @@ three/build/three.module.js:
     player.mana -= cost; updateHud();
     return true;
   }
-  function totalSpeed() { var sub = subclassOf(); return Math.round((player.speed + equipBonus().speed + attrSpeedBonus()) * classBal().speed * (hasSkill("velocidade") ? 1.14 : 1) * (hasSkill("pernas_cacador") ? 1.12 : 1) * (hasSkill("mestre_velocidade") ? 1.16 : 1) * (sub && sub.speedMult ? sub.speedMult : 1) * (player.furiaT > 0 ? 1.18 : 1)); }
+  /* VELOCIDADE 1.0.52: item de raridade alta empilhava velocidade
+     bruta (print do William: 1058, ~6x a base) e o personagem
+     ficava incontrolavel no joystick. A bruta continua existindo
+     (e aparece nos atributos), mas a EFETIVA segue curva com
+     retorno decrescente: ate 260 vale inteira; acima disso cada
+     ponto rende menos e ela encosta num teto suave (~360), sem
+     corte seco. Personagem rapido continua rapido (~2x a base),
+     so que da para controlar, mirar e parar onde quer. */
+  function rawSpeed() { var sub = subclassOf(); return Math.round((player.speed + equipBonus().speed + attrSpeedBonus()) * classBal().speed * (hasSkill("velocidade") ? 1.14 : 1) * (hasSkill("pernas_cacador") ? 1.12 : 1) * (hasSkill("mestre_velocidade") ? 1.16 : 1) * (sub && sub.speedMult ? sub.speedMult : 1) * (player.furiaT > 0 ? 1.18 : 1)); }
+  function effSpeedOf(raw) {
+    if (raw <= 260) return raw;
+    return Math.round(260 + 100 * (1 - Math.exp(-(raw - 260) / 380)));
+  }
+  function totalSpeed() { return effSpeedOf(rawSpeed()); }
   function addToBag(id, qty) {
     if (!ITEMS[id]) return;
     if (ITEMS[id].type === "equip") {
@@ -17593,8 +17642,13 @@ three/build/three.module.js:
         fmtNum(luckVariantBonus() * 100) + "%, fusão 🍀 " + fmtNum(luckFusionPct()) +
         "% de subir +1 raridade (cada ponto do placar +0,45%, sem teto).";
     if (key === "agilidade")
-      return "<b>Mais velocidade e ataque rápido</b> (velocidade " + Math.round(totalSpeed()) +
-        ") e " + fmtNum(attrDodgeChance() * 100) + "% de esquiva.";
+      return "<b>Mais velocidade e ataque rápido</b> (velocidade efetiva " +
+        totalSpeed() + (rawSpeed() > totalSpeed() + 4
+          ? ", bruta " + rawSpeed() + " — acima de 260 cada ponto rende menos, " +
+            "para o personagem continuar controlável"
+          : "") + "; ataque a cada " +
+        fmtNum(classBal().atkCd * attrAtkCdMult()) + "s) e " +
+        fmtNum(attrDodgeChance() * 100) + "% de esquiva.";
     return isMagicClass()
       ? "<b>+1 de dano mágico e +4 de mana máxima por ponto</b>" +
         (hasMana() ? " (mana " + effMaxMana() + ")" : "") +
@@ -17654,7 +17708,9 @@ three/build/three.module.js:
       ["ATAQUE", fmtNum(totalAtk())], ["DEFESA", fmtNum(totalDef())],
       ["VIDA MÁX.", effMaxHp()],
       ["MANA MÁX.", hasMana() ? effMaxMana() : "—"],
-      ["VELOCIDADE", Math.round(totalSpeed())],
+      ["VELOCIDADE", rawSpeed() > totalSpeed() + 4
+        ? totalSpeed() + " (bruta " + rawSpeed() + ")"
+        : String(totalSpeed())],
       ["CRÍTICO", Math.round(totalCrit() * 100) + "%"],
       ["ESQUIVA", fmtNum(attrDodgeChance() * 100) + "%"],
       ["REGEN. VIDA", fmtNum(attrHpRegen()) + "/s"],
@@ -17924,7 +17980,7 @@ three/build/three.module.js:
       btn.innerHTML = '<span class="keyBadge" data-keyfor="hab' + (slot + 1) + '" aria-hidden="true">' +
         keyLabel(keybinds()["hab" + (slot + 1)]) + '</span>' +
         '<span class="slotBadge" aria-hidden="true">' + (slot + 1) + '</span>' +
-        '<span aria-hidden="true">' + def.icon + '</span><small>' + (def.short || def.name) +
+        '<span class="msIcon" aria-hidden="true">' + def.icon + '</span><small>' + (def.short || def.name) +
         '</small><span class="cool"></span><span class="cdNum" aria-hidden="true"></span>';
       btn.setAttribute("aria-label", "Botão " + (slot + 1) + ": usar habilidade " + def.name + " (recarga " + def.cd + " segundos" +
         (def.mana ? ", custa " + def.mana + " de mana" : "") + ")");
@@ -17942,11 +17998,12 @@ three/build/three.module.js:
     Array.prototype.forEach.call(box.children, function (btn) {
       var id = btn.dataset.skillId, def = MILESTONE_SKILLS[id];
       var cd = skillCds[id] || 0;
-      var cool = btn.querySelector(".cool");
-      if (cool) cool.style.height = (cd > 0 && def ? clamp(cd / def.cd * 100, 0, 100) : 0) + "%";
+      var frac = cd > 0 && def ? clamp(cd / def.cd, 0, 1) : 0;
+      btn.style.setProperty("--cd", frac.toFixed(3)); // varredura circular da recarga
       var cdNum = btn.querySelector(".cdNum");
       if (cdNum) cdNum.textContent = cd > 0 ? Math.ceil(cd) : "";
-      btn.style.filter = cd > 0 ? "grayscale(.55) brightness(.75)" : "";
+      btn.classList.toggle("ready", cd <= 0); // pronto: aro dourado aceso
+      btn.style.filter = cd > 0 ? "grayscale(.45) brightness(.82)" : "";
     });
   }
   $("btnSkillsHud").addEventListener("click", function () { if (state === "playing") openSkills("playing"); });
@@ -21608,13 +21665,24 @@ three/build/three.module.js:
      assets/version.json: é ele que o vigia de atualização (fim da
      página) confere para o link e o APK pegarem a correção sozinhos,
      sem sincronizar na mão e sem reinstalar. Nunca reuse um número. */
-  var GAME_VERSION = "1.0.51";
+  var GAME_VERSION = "1.0.52";
   /* Pontes para o vigia de atualização (script no fim da página):
      versão em execução, estado atual e salvar antes de recarregar. */
   window.__valeVersion = GAME_VERSION;
   window.__valeState = function () { return state; };
   window.__valeSaveNow = function () { try { saveGame(true, true); } catch (e) {} };
   var PATCH_NOTES = [
+    { version: "1.0.52", date: "01/01/2027",
+      title: "🧍 Personagem pelas referências, botões de habilidade novos, efeitos nos equipamentos e velocidade controlável",
+      fixes: [
+        "🧍 PERSONAGEM MAIS PARECIDO COM AS SUAS REFERÊNCIAS: cabeça na proporção dos modelos (um fio maior, rosto oval legível de longe), olhos grandes amendoados com íris cheia e brilho vivo, calor suave nas maçãs, cabelo em mechas largas em espiga varrendo na diagonal com pontas em alturas diferentes e luz de mecha (acabou a franja em faixa reta e o bloco preto), corpo enxuto sem blocar — ♂ definido, ♀ bonita com silhueta feminina. A armadura escura que lia preta no seu print clareou de verdade: a cor da peça continua reconhecível, mas couraça, ombreiras e grevas ganham volume e leitura. Pegada da arma, escudo na frente e o que já estava aprovado não foram mexidos.",
+        "✨ BOTÕES DE HABILIDADE REFORMULADOS: os 3 botões equipados e o botão da classe agora são redondos de verdade, largos e grandes (84px; 78px no celular em pé), com aro dourado grosso, ícone grande, nome legível na faixa e recarga em varredura circular com o número grande no meio — pronto para usar, o aro acende dourado. E o defeito dos ovais finos do seu print foi corrigido na raiz: o layout salvo espremia o conjunto dos 3 botões na largura de um só; agora o conjunto nunca é espremido, mesmo com layout antigo salvo.",
+        "🔥 EFEITOS VISUAIS NAS ARMAS E ARMADURAS EQUIPADAS: cada peça mostra o elemento/encanto/raridade dela no personagem, animado — linguetas de chama no fogo, estilhacos no gelo, raios em zigue-zague, bolhas de veneno, almas violetas de sombra/arcano, diamantes de luz sagrada, gotas de água, redemoinho de vento e brasas de terra/sangue orbitando orbe, fio da lâmina, ombros, peito, costas, face do escudo, capacete e botas. Peça sem elemento mas de raridade alta brilha na cor da raridade. Brilho contido e peças pequenas: enfeita sem esconder o personagem.",
+        "🏃 VELOCIDADE CONTROLÁVEL NO NÍVEL ALTO: com itens fortes a velocidade bruta passava de 1000 (quase 6x a base) e o personagem ficava impossível de controlar. Agora a velocidade EFETIVA segue uma curva com retorno decrescente: até 260 vale inteira; acima disso cada ponto rende menos e ela encosta num teto suave perto de 360 — personagem rápido continua rápido (cerca de 2x a base), só que dá para mirar, virar e parar onde você quer. Nos ⭐ ATRIBUTOS a caixa VELOCIDADE mostra a efetiva e a bruta (ex.: “348 (bruta 1058)”), e a descrição da Agilidade mostra também o intervalo do ataque. Nenhum item foi nerfado no papel: ataque, defesa e os outros bônus continuam inteiros.",
+        "💾 NADA SE PERDE: conta, personagens, save, ★ Mestria, subclasse, atributos, equipamentos, mochila, habilidades equipadas nos botões, layout dos botões, cidades descobertas e configurações continuam exatamente como estavam.",
+        "🏷️ Confira no selo da tela de abertura: \u201cBeta · versão 1.0.52 · 01/01/2027\u201d. Se o seu APK ainda mostra versão menor, toque em ⬆ Atualizar: ele puxa esta versão sozinho, sem baixar APK de novo."
+      ],
+      news: [] },
     { version: "1.0.51", date: "01/01/2027",
       title: "★ HUD da Mestria arrumado, drops sem travada e SKIN DE MESTRIA",
       fixes: [
@@ -22776,10 +22844,10 @@ three/build/three.module.js:
     { id: "joyZone", label: "Joystick", w: 148, h: 148 },
     { id: "btnAttack", label: "Botão ATACAR", w: 90, h: 90 },
     { id: "btnInteract", label: "Botão FALAR", w: 68, h: 68 },
-    { id: "btnSkill", label: "Botão de HABILIDADE", w: 80, h: 80 },
+    { id: "btnSkill", label: "Botão de HABILIDADE", w: 84, h: 84 },
     { id: "btnPotion", label: "Botão POÇÃO", w: 60, h: 60 },
     { id: "btnDodge", label: "Botão ESQUIVA", w: 62, h: 62 },
-    { id: "milestoneBtns", label: "Botões das 3 HABILIDADES equipadas", w: 78, h: 78 }
+    { id: "milestoneBtns", label: "Botões das 3 HABILIDADES equipadas", w: 272, h: 84 }
   ];
   var movableOriginal = {}; // id -> {parent, next} para restaurar o padrão
   var layoutPending = null, layoutSelected = null, layoutApplyAll = false, layoutHudWasHidden = false;
@@ -22815,7 +22883,15 @@ three/build/three.module.js:
     el.style.position = "absolute";
     el.style.left = c.x + "px"; el.style.top = c.y + "px";
     el.style.right = "auto"; el.style.bottom = "auto"; el.style.margin = "0";
-    el.style.width = el.dataset.baseW + "px"; el.style.height = el.dataset.baseH + "px";
+    if (el.id === "milestoneBtns") {
+      /* 1.0.52: o conjunto das 3 habilidades NUNCA recebe largura
+         fixa — era isso que espremia os 3 botões redondos em ovais
+         finos quando havia layout salvo (a base guardada era a de
+         UM botão). Largura automática = 3 botões inteiros, sempre. */
+      el.style.width = "max-content"; el.style.height = "auto";
+    } else {
+      el.style.width = el.dataset.baseW + "px"; el.style.height = el.dataset.baseH + "px";
+    }
     el.style.transform = "translate(-50%,-50%) scale(" + scale + ")";
     el.style.opacity = opacity;
     el.style.zIndex = (el.id === "btnSaveHud" || el.id === "btnSettingsHud") ? "8" : "6";
@@ -35988,6 +36064,89 @@ three/build/three.module.js:
      da origem (userData.gripY marca o centro dela) e a face da peça
      olha para +Z. Quem anexa na mão gira esse eixo para a pegada
      certa de cada tipo (ver g3Humanoid). */
+
+  /* ===== EFEITOS VISUAIS DO EQUIPAMENTO 1.0.52 =====
+     Arma, armadura, escudo, capacete e botas equipados mostram o
+     elemento/encanto/raridade da peca NO personagem: fagulhas e
+     fragmentos do elemento orbitando os pontos vivos da peca
+     (orbe, fio, ombros, peito, face do escudo), animados no
+     passo da animacao do heroi. Forma por elemento — chama de
+     fogo, estilhaco de gelo, raio em zigue-zague, bolha de
+     veneno, alma violeta de sombra/arcano, diamante de luz,
+     gota de agua, redemoinho de vento, brasa de terra/sangue.
+     Brilho contido e pecas pequenas: o efeito enfeita sem
+     esconder o personagem nem virar bolha translucida. */
+  function g3EquipFx(vis, anchors, scale, maxMotes) {
+    if (!vis || !(vis.elem || vis.rank >= 3)) return null;
+    var elem = vis.elem || null;
+    var rank = vis.rank || 0;
+    var cMain = elem ? vis.elemC : vis.rarColor;
+    var cLite = elem ? vis.elemL : "#ffffff";
+    var grp = new THREE.Group();
+    var motes = [];
+    var n = Math.min(maxMotes || 10,
+      (elem ? 4 : 3) + Math.min(5, rank) + (rank >= 7 ? 2 : 0));
+    if (settings.quality === "baixa") n = Math.ceil(n * .6);
+    var matMain = g3Mat(cMain, .3, .15, { emissive: cMain, ei: .85 });
+    var matLite = g3Mat(cLite, .25, .1, { emissive: cLite, ei: .95 });
+    var seed0 = (vis.seed || .37) * 20;
+    for (var i = 0; i < n; i++) {
+      var a = anchors[i % anchors.length];
+      var ph = seed0 + i * 2.39996; // angulo aureo: espalha sem alinhar
+      var mesh;
+      var sz = (scale || 1) * (.010 + (i % 3) * .0032 + Math.min(.005, rank * .0008));
+      if (elem === "fogo" || elem === "terra" || elem === "sangue") {
+        mesh = g3Mesh(new THREE.ConeGeometry(sz * .8, sz * 2.6, 7),
+          i % 2 ? matLite : matMain, 0, 0, 0, grp); // lingueta de chama/brasa
+      } else if (elem === "gelo" || elem === "luz" || !elem) {
+        mesh = g3Mesh(new THREE.OctahedronGeometry(sz * 1.25, 0),
+          i % 2 ? matLite : matMain, 0, 0, 0, grp); // estilhaco/diamante
+        mesh.scale.y = 1.7;
+      } else if (elem === "raio") {
+        mesh = new THREE.Group(); grp.add(mesh); // raio em zigue-zague
+        g3Tube([[0, sz * 1.6, 0], [sz * .9, sz * .3, 0], [-sz * .2, sz * .1, 0],
+                [sz * .7, -sz * 1.5, 0]], sz * .22, sz * .1,
+          i % 2 ? matLite : matMain, mesh, { rad: 5, tub: 10 }).castShadow = false;
+      } else if (elem === "sombra" || elem === "arcano" || elem === "vento") {
+        mesh = g3Ball(sz * 1.15, i % 2 ? matLite : matMain, 0, 0, 0, grp,
+          .75, 1.5, .75); // alma/redemoinho alongado
+      } else { // veneno, natureza, agua: bolha/gota
+        mesh = g3Ball(sz, i % 2 ? matLite : matMain, 0, 0, 0, grp,
+          .9, elem === "agua" ? 1.35 : 1, .9);
+      }
+      mesh.castShadow = false; mesh.receiveShadow = false;
+      mesh.traverse(function (mm) { mm.castShadow = false; mm.receiveShadow = false; });
+      motes.push({ mesh: mesh, ax: a[0], ay: a[1], az: a[2],
+        r: (scale || 1) * (.042 + (i % 4) * .015),
+        speed: (elem === "vento" || elem === "raio" ? 2.6 : 1.5) +
+          (i % 3) * .35,
+        phase: ph, bob: (scale || 1) * (.022 + (i % 3) * .012),
+        spin: 1.6 + (i % 4) * .7, flick: elem === "fogo" || elem === "raio" });
+    }
+    grp.userData.motes = motes;
+    grp.userData.elem = elem;
+    g3AnimateFx(grp, seed0, 0); // posicao inicial (previa/estudio)
+    return grp;
+  }
+  function g3AnimateFx(grp, t, seed) {
+    if (!grp || !grp.userData.motes) return;
+    var motes = grp.userData.motes;
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i], a = t * m.speed + m.phase + (seed || 0);
+      m.mesh.position.set(
+        m.ax + Math.cos(a) * m.r,
+        m.ay + Math.sin(t * (1.3 + m.speed * .4) + m.phase * 1.7) * m.bob +
+          Math.sin(a * .5) * m.bob * .5,
+        m.az + Math.sin(a) * m.r * .82);
+      m.mesh.rotation.y = t * m.spin + m.phase;
+      m.mesh.rotation.z = Math.sin(t * 2.1 + m.phase) * .35;
+      if (m.flick) { // chama/raio tremula sem sumir
+        var f = .82 + Math.sin(t * 11 + m.phase * 3) * .18 +
+          Math.sin(t * 23 + m.phase) * .08;
+        m.mesh.scale.set(f, 1.25 * f, f);
+      }
+    }
+  }
   function g3Weapon(kind, accent, vis) {
     var grp = new THREE.Group();
     var shape = vis && vis.shape ? vis.shape
@@ -36601,13 +36760,11 @@ three/build/three.module.js:
       fxPts = [[.06, .55, .04]];
     }
     if (vis && (vis.elem || rank >= 3)) {
-      /* Efeito da peça na mão: fagulhas do elemento nos pontos certos
-         da arma (orbe, membros do arco, fio da lâmina) — sem aquela
-         bolha translúcida cobrindo o personagem. */
-      fxPts.forEach(function (p, i) {
-        g3Ball(.011 + (i % 2) * .003, gemMat, p[0], p[1], p[2], grp)
-          .castShadow = false;
-      });
+      /* 1.0.52: efeito do elemento/encanto/raridade orbitando os
+         pontos vivos da arma (orbe, membros do arco, fio da
+         lamina), animado — sem bolha cobrindo o personagem. */
+      var wFx = g3EquipFx(vis, fxPts.length ? fxPts : [[0, .42, 0]], 1, 12);
+      if (wFx) { grp.add(wFx); grp.userData.fx = wFx; }
       if (rank >= 4 && (kind === "sword" || kind === "dagger" || kind === "axe" ||
           kind === "hammer" || kind === "mace" || kind === "claw")) {
         var auraMat = new THREE.MeshStandardMaterial({ color: gemC || "#ffd75e",
@@ -36770,6 +36927,11 @@ three/build/three.module.js:
         g3Tube([[sp[0], sp[1], .07], [sp[0], sp[1], .16], [sp[0], sp[1], .21]],
                .032, .003, steel, grp, { rad: 8 });
       });
+    if (vis && (vis.elem || sRank >= 3)) { // 1.0.52 efeito do escudo na face
+      var sFx = g3EquipFx(vis, [[0, .07, .16], [-.2, .26, .12], [.2, .26, .12],
+        [0, -.3, .12]], 1.15, 9);
+      if (sFx) { grp.add(sFx); grp.userData.fx = sFx; }
+    }
     var strapMat = g3Mat("#543e24", .9, 0, { tex: "leather", bump: .04 });
     /* VERSO DE VERDADE 1.0.44: antebraco atravessado nas alcas
        (duas faixas de couro com fivela) e punho fechado no cabo
@@ -37068,24 +37230,28 @@ three/build/three.module.js:
     var fem = o.gender === "feminino";
     var bulk = o.bulk || 1;
     var det = !!o.detail; var lite = !det;
-    var skin = g3Mat(o.skin || "#e8b088", .46, 0, { tex: "skin", noMap: true }); // 1.0.45 pele macia esculpida, sem brilho de plastico
-    var skinShade = g3Mat(o.skinShade || shade(o.skin || "#e8b088", -26), .52, 0, { tex: "skin", noMap: true });
-    var cloth = g3Mat(o.cloth || "#7a4a3a", .86, 0, { tex: "cloth", bump: .02 });
-    var clothDark = g3Mat(o.clothDark || "#57332a", .92, 0, { tex: "cloth", bump: .02 });
+    var skin = g3Mat(shade(o.skin || "#e8b088", 8), .44, 0, { tex: "skin", noMap: true }); // 1.0.52 pele macia e viva das referencias
+    var skinShade = g3Mat(o.skinShade || shade(o.skin || "#e8b088", -16), .52, 0, { tex: "skin", noMap: true });
+    var cloth = g3Mat(shade(o.cloth || "#7a4a3a", 14), .86, 0, { tex: "cloth", bump: .02 });
+    var clothDark = g3Mat(shade(o.clothDark || "#57332a", 16), .92, 0, { tex: "cloth", bump: .02 });
     var accent = o.accent || "#c8a24e";
     var accentMat = g3Mat(accent, .36, .7, o.glow ? { emissive: o.glow, ei: .5, tex: "plate" }
                                                    : { tex: "plate", bump: .012 });
-    var hairMat = g3Mat(o.hair || "#4a3421", .5, 0, { tex: "hair", noMap: true }); // 1.0.45 cabelo fosco em mechas com volume, sem faixa de brilho
-    var hairDark = g3Mat(shade(o.hair || "#4a3421", -18), .64, 0, { tex: "hair", noMap: true });
+    /* 1.0.52: cabelo com luz de mecha (referencia: preto/castanho
+       com reflexo azulado-quente, nunca bloco preto sem forma) */
+    var hairMat = g3Mat(shade(o.hair || "#4a3421", 10), .42, 0, { tex: "hair", noMap: true });
+    var hairDark = g3Mat(shade(o.hair || "#4a3421", -6), .55, 0, { tex: "hair", noMap: true });
     /* METAL REAL 1.0.43: aco com peso -- reflexo controlado, desgaste
        sutil na textura, sem sujeira nem brilho de plastico. */
-    /* 1.0.51: placa escura lia PRETA no print (sem forma, so filete).
-       Base clareada e sombra da placa menos funda: o aco escuro
-       continua escuro, mas a couraca/ombreira/greva ganham volume. */
-    var steel = g3Mat(o.darkPlate ? shade(o.plateColor || "#454c56", 26) : "#7c8794",
-      o.darkPlate ? .38 : .34, o.darkPlate ? .66 : .74, { tex: "plate", bump: .0025 });
-    var steelDark = g3Mat(o.darkPlate ? shade(o.plateColor || "#3a3f47", -12) : "#4e5761",
-      .47, .64, { tex: "plate", bump: .006 });
+    /* 1.0.52: no print do William a armadura escura lia quase
+       PRETA, sem forma. Placa clareada de verdade (a cor da peca
+       continua reconhecivel — azul continua azul), sombra da placa
+       rasa e metal menos espelhado: couraca, ombreira e greva
+       ganham volume e leitura de longe, como armadura clara. */
+    var steel = g3Mat(o.darkPlate ? shade(o.plateColor || "#454c56", 52) : "#8b97a4",
+      o.darkPlate ? .44 : .38, o.darkPlate ? .58 : .68, { tex: "plate", bump: .0025 });
+    var steelDark = g3Mat(o.darkPlate ? shade(o.plateColor || "#3a3f47", 18) : "#5d6771",
+      .52, .55, { tex: "plate", bump: .006 });
     var edgeMat = g3Mat("#a7b2bd", .32, .8, { tex: "plate", bump: .004 });
     var trimMat = o.darkPlate ? edgeMat : accentMat;
     var leather = g3Mat(o.leatherColor || "#6b4a2e", .88, 0, { tex: "leather", bump: .03 });
@@ -37099,10 +37265,10 @@ three/build/three.module.js:
       var avM = o.armorVis.mat, avShape = o.armorVis.shape || "";
       var avMetal = /plate|chain|carapace|flame|yeti|gel/i.test(avShape);
       var avTex = avShape === "chainArmor" ? "mail" : avMetal ? "plate" : "leather";
-      steel = g3Mat(avMetal ? shade(avM[1], 22) : avM[1], avMetal ? .42 : .82,
-        avMetal ? .72 : 0, { tex: avTex, bump: .005 });
-      steelDark = g3Mat(avMetal ? shade(avM[2], 16) : avM[2], avMetal ? .5 : .88,
-        avMetal ? .66 : 0, { tex: avTex, bump: .008 });
+      steel = g3Mat(avMetal ? shade(avM[1], 42) : shade(avM[1], 12), avMetal ? .46 : .82,
+        avMetal ? .62 : 0, { tex: avTex, bump: .005 });
+      steelDark = g3Mat(avMetal ? shade(avM[2], 30) : avM[2], avMetal ? .54 : .88,
+        avMetal ? .55 : 0, { tex: avTex, bump: .008 });
       trimMat = g3Mat(o.armorVis.trim || accent, .42, .62, { tex: "plate", bump: .006 });
       mail = g3Mat(avM[2], .52, .62, { tex: "mail", bump: .028 });
       if (!avMetal) {
@@ -38365,7 +38531,7 @@ three/build/three.module.js:
     /* MEDICAO 1.0.40 (referencias): cabeca ~1/6,8 da altura, rosto
        oval largura/altura ~0,66, queixo pequeno afunilando da
        mandibula -- nao bloco largo embaixo nem rosto comprido. */
-    head.scale.set(fem ? 1.08 : 1.06, fem ? .9 : .92, fem ? 1.0 : 1.02); // 1.0.45 cabeca adulta ~1/7 da altura, rosto oval da referencia
+    head.scale.set(fem ? 1.13 : 1.11, fem ? .94 : .96, fem ? 1.04 : 1.06); // 1.0.52 cabeca ~1/6,5 como nas referencias, rosto oval legivel de longe
     neck.add(head);
     /* DETALHE 1.0.37: rosto esculpido das referencias -- mandibula
        afunilando de verdade ate um queixo pequeno e redondo (nada de
@@ -38423,19 +38589,19 @@ three/build/three.module.js:
       /* OLHOS 1.0.42 (referencia): iris alta e oval preenchendo a
          altura do olho e encostando na palpebra de cima, branco so
          nos cantinhos, brilho pequeno -- nada de bola de boneca. */
-      var ex = sd * .039 * u, ey = .104 * u, ez = .078 * u;
-      var ew = g3Ball((fem ? .0148 : .0154) * u, g3Mat("#f6efe6", .24), ex, ey, ez, head,
-        1.3, fem ? .68 : .64, .38);
+      var ex = sd * .040 * u, ey = .103 * u, ez = .079 * u;
+      var ew = g3Ball((fem ? .0168 : .0172) * u, g3Mat("#f8f2e8", .22), ex, ey, ez, head,
+        1.28, fem ? .74 : .7, .38);
       ew.castShadow = false; eyeMeshes.push(ew);
-      var ei = g3Ball((fem ? .0117 : .0121) * u, eyeMat, ex, ey + .0008 * u, ez + .0048 * u, head, .86, 1.24, .42);
+      var ei = g3Ball((fem ? .0136 : .0139) * u, eyeMat, ex, ey + .0008 * u, ez + .0052 * u, head, .86, 1.26, .42);
       ei.castShadow = false; eyeMeshes.push(ei);
       if (det) // luz quente na metade de baixo da iris
         g3Ball(.0078 * u, g3Mat(shade(o.eyeColor || "#3a2415", 64), .3),
           ex, ey - .0058 * u, ez + .008 * u, head, .82, .66, .38).castShadow = false;
-      g3Ball(.0059 * u, g3Mat("#120c08", .16), ex, ey + .0012 * u, ez + .0094 * u, head, .88, 1.18, .42)
+      g3Ball(.0068 * u, g3Mat("#120c08", .16), ex, ey + .0012 * u, ez + .0102 * u, head, .88, 1.18, .42)
         .castShadow = false;
-      g3Ball(.0017 * u, g3Mat("#ffffff", .08), ex - sd * .0032 * u, ey + .0062 * u,
-        ez + .0112 * u, head).castShadow = false;
+      g3Ball(.0024 * u, g3Mat("#ffffff", .08), ex - sd * .0036 * u, ey + .0072 * u,
+        ez + .0122 * u, head).castShadow = false; // brilho vivo do olho da referencia
       if (det)
         g3Ball(.0012 * u, g3Mat("#ffffff", .08), ex + sd * .004 * u, ey - .0056 * u,
           ez + .0104 * u, head).castShadow = false;
@@ -38691,21 +38857,25 @@ three/build/three.module.js:
              na diagonal, pontas em alturas bem variadas com triangulos
              de testa entre elas, como na referencia -- sem faixa reta. */
           frLayers.forEach(function (layer) {
-            var frN = lite ? 8 : fem ? 13 : 14;
+            /* 1.0.52: franja da referencia — mechas LARGAS em espiga,
+               varrendo na diagonal, pontas em alturas bem diferentes
+               com testa aparecendo entre elas (antes: fileira de
+               mechas finas com ponta na mesma altura = faixa reta). */
+            var frN = lite ? 7 : fem ? 11 : 10;
             for (var fr = 0; fr < frN; fr++) {
               var frT = fr / (frN - 1) - .5;
               var hash = ((fr * 53 + layer * 31) % 9) / 8;
               var fx2 = frT * (fem ? .15 : .156) + (layer - 1) * .007;
-              var sweep = (fem ? .022 : .042) * (.3 + layer * .35);
-              var tipY = (fem ? .144 : .136) + hash * .042 -
-                Math.abs(frT) * .004 + (2 - layer) * .014 -
-                frT * (fem ? .02 : .034);
+              var sweep = (fem ? .03 : .055) * (.3 + layer * .35);
+              var tipY = (fem ? .142 : .13) + hash * .055 -
+                Math.abs(frT) * .01 + (2 - layer) * .016 -
+                frT * (fem ? .028 : .046);
               hairLock([fx2 * .62, .272 - Math.abs(frT) * .03 + (2 - layer) * .008,
                         .056 - (2 - layer) * .009],
                        [fx2 * .92 + sweep * .45, .232 - Math.abs(frT) * .012,
                         .102 - (2 - layer) * .008],
                        [fx2 + sweep, tipY, .106 - Math.abs(frT) * .018 - (2 - layer) * .007],
-                       (fem ? .041 : .042) - layer * .002,
+                       (fem ? .05 : .054) - layer * .003,
                        (fr + layer) % 2 ? hairDark : hairMat,
                        [frT * .5, .3, 1], head, .0095);
             }
@@ -38742,7 +38912,7 @@ three/build/three.module.js:
           var topN = lite ? 7 : 11;
           for (var sp = 0; sp < topN; sp++) {
             var sT = sp / (topN - 1) - .5, sx0 = sT * .128;
-            var lift = ((sp * 29) % 5) * .005;
+            var lift = ((sp * 29) % 5) * .009; // 1.0.52 espigas do topo mais vivas
             hairLock([sx0 * .56, .252, .058],
                      [sx0 * 1.04, (fem ? .318 : .336) + lift - Math.abs(sT) * .03, -.004],
                      [sx0 * 1.44, (fem ? .27 : .282) - Math.abs(sT) * .038, -.116],
@@ -39173,6 +39343,32 @@ three/build/three.module.js:
         { emissive: o.amuletColor, ei: .5 }), 0, .385 * u, .16 * u, torso, 1, 1.25, .5)
         .castShadow = false;
     }
+    /* 1.0.52: efeitos animados das pecas equipadas — armadura
+       (ombros/peito/costas), capacete e botas mostram o elemento
+       orbitando a peca, junto da arma e do escudo. */
+    var fxList = [];
+    if (weapon && weapon.userData.fx) fxList.push(weapon.userData.fx);
+    if (shieldMesh && shieldMesh.userData.fx) fxList.push(shieldMesh.userData.fx);
+    if (o.armorVis) {
+      var aFx = g3EquipFx(o.armorVis,
+        [[-.24 * bulk * u, .56 * u, .06 * u], [.24 * bulk * u, .56 * u, .06 * u],
+         [0, .47 * u, .17 * u], [0, .42 * u, -.17 * u],
+         [-.16 * bulk * u, .3 * u, .13 * u], [.16 * bulk * u, .3 * u, .13 * u]],
+        u, 11);
+      if (aFx) { torso.add(aFx); fxList.push(aFx); }
+    }
+    if (o.helmetVis) {
+      var hFx = g3EquipFx(o.helmetVis,
+        [[0, .3 * u, 0], [-.11 * u, .22 * u, .04 * u], [.11 * u, .22 * u, .04 * u]],
+        u * .8, 7);
+      if (hFx) { head.add(hFx); fxList.push(hFx); }
+    }
+    if (o.bootsVis) {
+      [-1, 1].forEach(function (sd) {
+        var bFx = g3EquipFx(o.bootsVis, [[0, .02 * u, .1 * u]], u * .7, 4);
+        if (bFx) { (sd < 0 ? legL : legR).ankle.add(bFx); fxList.push(bFx); }
+      });
+    }
     if (o.armorGlow) { // efeito da armadura: gemas brilhando nos ombros
       [-1, 1].forEach(function (sd) {
         g3Ball(.032 * u, g3Mat(o.armorGlow, .16, .25,
@@ -39269,7 +39465,7 @@ three/build/three.module.js:
     g.userData.parts = { armL: armL, armR: armR, legL: legL, legR: legR,
       head: head, torso: torso, weapon: weapon, weaponKind: weaponKind,
       weaponSide: weaponSide, u: u, eyes: eyeMeshes,
-      shield: shieldMesh, cape: capeGrp, hairSway: hairSway,
+      shield: shieldMesh, cape: capeGrp, hairSway: hairSway, fxList: fxList,
       shY: shoulderY - hipY, hipY: hipY,
       shieldBase: shieldMesh ? shieldMesh.position.clone() : null };
     return g;
@@ -39289,11 +39485,14 @@ three/build/three.module.js:
       pauldron: skinVis ? skinVis.pauldron : null };
     // Modelagem principal dos heróis (referências dele): proporções adultas,
     // placas sobrepostas em quem usa placa, couro/tecido em quem não usa.
-    o.bulk = gender === "feminino" ? .97 : 1.02;
+    /* 1.0.52 (referencias): cabeca um fio maior e corpo menos
+       blocado — a silhueta das referencias e jovem/adulta enxuta,
+       nao tanque. Ombro e braco continuam definidos. */
+    o.bulk = gender === "feminino" ? .95 : .99;
     o.height = gender === "feminino" ? 1.72 : 1.8;
     o.detail = !light; o.clsId = clsId;
     o.contactShadow = true; // sombra de contato do herói (assenta no chão)
-    o.armBulk = gender === "feminino" ? .98 : 1.08; // braco com volume de roupa/armadura
+    o.armBulk = gender === "feminino" ? .94 : 1.0; // braco com volume de roupa/armadura, sem blocar
     o.weaponScale = 1.0;
     o.pauldron = o.pauldron || null;
     var heroCloth = { guerreiro: "#6e4630", mago: "#3a3460", arqueiro: "#4d5c38",
@@ -39407,6 +39606,7 @@ three/build/three.module.js:
       }
     }
     if (eq.boots) {
+      o.bootsVis = eq.boots;
       o.bootColor = eq.boots.mat ? eq.boots.mat[1] : null;
       o.bootMetal = eq.boots.shape === "ironBoots";
       o.leatherBoots = !o.bootMetal;
@@ -41548,6 +41748,9 @@ three/build/three.module.js:
       p.cape.rotation.y = Math.sin(phase - .8) * .07 * amp +
         Math.sin(time * .7 + seed) * .025 * (1 - amp);
     }
+    if (p.fxList && p.fxList.length) // 1.0.52 efeitos do equipamento orbitando
+      for (var fxi = 0; fxi < p.fxList.length; fxi++)
+        g3AnimateFx(p.fxList[fxi], time, seed + fxi * 1.7);
     if (p.hairSway) { // cabelo longo/rabo acompanha com atraso
       p.hairSway.rotation.x = amp * .15 +
         Math.sin(phase * 2 - 1.2) * .055 * amp + breath * .012 * (1 - amp);
@@ -43853,6 +44056,41 @@ three/build/three.module.js:
             hero("guerreiro", "masculino", -.62, Math.PI);
             hero("guerreiro", "feminino", .62, Math.PI);
             cam.position.set(0, 1.66, 2.05); cam.lookAt(0, 1.5, 0);
+          } else if (kind === "equipado" || kind === "efeitos") {
+            // prova 1.0.52: heroi alto nivel equipado, efeito por elemento
+            function eqHero(cls, gender, x, rotY, slots) {
+              var vis = {};
+              Object.keys(slots).forEach(function (slot) {
+                vis[slot] = itemVisualOf(slots[slot]);
+              });
+              var m = g3HeroModel(cls, gender, null, null, vis, false);
+              m.position.x = x; m.rotation.y = rotY; sc.add(m);
+              g3AnimateHumanoid(m, {}, { moving: false, phase: 0, baseY: 0, seed: 2,
+                attack: 0, shield: !!vis.shield });
+              if (m.userData.parts && m.userData.parts.eyes)
+                m.userData.parts.eyes.forEach(function (em) {
+                  if (em.userData._sy0) em.scale.y = em.userData._sy0;
+                });
+              m.position.x = x; m.rotation.y = rotY;
+              return m;
+            }
+            eqHero("guerreiro", "masculino", -1.7, .25, {
+              weapon: { id: "espada_chamas", rarity: "mitico", effect: { type: "chamas" } },
+              shield: { id: "shield_iron", rarity: "lendario", ench: { type: "defesa" } },
+              armor: { id: "armadura_chamas", rarity: "mitico" },
+              helmet: { id: "helm_iron", rarity: "epico", ench: { type: "chamas" } },
+              boots: { id: "boots_swift", rarity: "lendario" } });
+            eqHero("mago", "feminino", 0, -.2, {
+              weapon: { id: "staff_crystal", rarity: "divino" },
+              armor: { id: "robe_arcane", rarity: "secreto" },
+              helmet: { id: "hood_shadow", rarity: "mitico" },
+              boots: { id: "botas_gelo", rarity: "lendario" } });
+            eqHero("invocador", "masculino", 1.7, .15, {
+              weapon: { id: "scepter_summon", rarity: "celestial" },
+              shield: { id: "escudo_gel", rarity: "mitico" },
+              armor: { id: "armor_plate", rarity: "divino", ench: { type: "velocidade" } },
+              boots: { id: "boots_iron", rarity: "epico", ench: { type: "velocidade" } } });
+            cam.position.set(0, 1.42, 6.4); cam.lookAt(0, 1.0, 0);
           } else if (kind === "classes") {
             ["guerreiro","mago","arqueiro","ladino","necromante","invocador","sucateiro"]
               .forEach(function (c, i) { hero(c, i % 2 ? "feminino" : "masculino", (i - 3) * 1.05, 0); });

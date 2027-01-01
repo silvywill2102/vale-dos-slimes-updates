@@ -1,11 +1,11 @@
 <!doctype html>
-<!--VALE_VERSION:1.0.53 GAME_VERSION = "1.0.53" "version":"1.0.53" version: 1.0.53-->
+<!--VALE_VERSION:1.0.54 GAME_VERSION = "1.0.54" "version":"1.0.54" version: 1.0.54-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="vale-version" content="1.0.53" />
-<meta name="version" content="1.0.53" />
-<script>window.__valeVersion="1.0.53";window.GAME_VERSION="1.0.53";</script>
+<meta name="vale-version" content="1.0.54" />
+<meta name="version" content="1.0.54" />
+<script>window.__valeVersion="1.0.54";window.GAME_VERSION="1.0.54";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#10160f" />
@@ -135,7 +135,7 @@
   /* Barra do evento: pill pequena na borda direita, acima dos botões de
      habilidade — nunca no centro da tela nem sobre o personagem. */
   #eventBar { position: fixed; right: calc(8px + env(safe-area-inset-right,0px));
-    bottom: calc(466px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    bottom: calc(290px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     z-index: 6; max-width: min(340px, 72vw); padding: 6px 12px; border-radius: 14px;
     pointer-events: none; background: rgba(38,24,64,.88); border: 2px solid #a887e8;
     color: #f0e8ff; font: 800 14px/1.2 'Alegreya Sans', sans-serif; text-align: left;
@@ -342,21 +342,24 @@
   .subCard h4 { font-family: "Cinzel", Georgia, serif; margin: 0 0 2px; font-size: 16px; color: #ffe9b0; }
   .subCard p { margin: 0; font-size: 15px; line-height: 1.18; color: #cfc4a8; }
   /* Botões das habilidades ativas de marco (nível 10, 20, 30…) */
-  /* 1.0.53 RETANGULARES ALINHADOS NA BORDA (pedido do William:
-     os redondos grandes invadiam o campo de visão). As 3
-     habilidades equipadas + a da classe viram uma coluna de
-     retângulos iguais (116x54) colada na borda direita, acima
-     do ATACAR: centro e personagem livres, ícone + nome +
-     recarga legíveis, alvo largo e fácil de apertar. Deitado,
-     a mesma fileira deita alinhada na borda de baixo. */
+  /* 1.0.54 RETANGULARES LADO A LADO NA HORIZONTAL (correção do
+     William: retângulo só nas 3 habilidades equipadas, nada de
+     empilhar para cima). A fileira fica logo acima do conjunto
+     de combate, encostada na borda direita, baixa e fora do
+     centro/personagem: ícone + nome + recarga legíveis, alvo
+     largo e fácil de apertar. O botão da classe (FUNDIR no
+     Sucateiro) voltou ao redondo de antes, no conjunto de
+     combate — combate não se altera. Deitado, a mesma fileira
+     alinha na borda de baixo, entre o joystick e o ATACAR. */
   #abilityCol { position: absolute; z-index: 6; pointer-events: none;
     right: calc(8px + env(safe-area-inset-right,0px));
-    bottom: calc(224px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    width: 116px; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
-  #milestoneBtns { display: flex; flex-direction: column-reverse; gap: 6px;
-    pointer-events: none; width: 116px; }
+    bottom: calc(226px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width: min(362px, calc(100vw - 16px));
+    display: flex; flex-direction: row; gap: 6px; align-items: stretch; }
+  #milestoneBtns { display: flex; flex-direction: row; gap: 6px;
+    pointer-events: none; width: 100%; }
   .msBtn { position: relative; overflow: hidden; pointer-events: auto;
-    flex: 0 0 auto; width: 116px; height: 54px;
+    flex: 1 1 0; width: auto; min-width: 0; height: 54px;
     border-radius: 12px; border: 3px solid #0d0a06; cursor: pointer; color: #fff8e7;
     display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 7px;
     font-family: "Cinzel", Georgia, serif; font-weight: 800; padding: 0 6px 0 21px;
@@ -385,7 +388,7 @@
       inset 0 3px 0 rgba(255,255,255,.4), 0 0 16px 3px rgba(255,215,94,.55); } }
   @media (prefers-reduced-motion: reduce) { .msBtn.ready { animation: none; } }
   .msBtn:active, .msBtn.pressed { transform: translateY(3px); }
-  body.layout-editing #milestoneBtns:empty { width: 116px; height: 54px; border-radius: 12px;
+  body.layout-editing #milestoneBtns:empty { width: 362px; max-width: calc(100vw - 16px); height: 54px; border-radius: 12px;
     background: linear-gradient(180deg, #8a68d8, #46306e); }
   body.layout-editing #milestoneBtns:empty::after { content: "✨"; display: grid; place-items: center;
     width: 100%; height: 100%; font-size: 26px; }
@@ -565,21 +568,15 @@
   #btnDodge small, #btnPotion small { font-size:7px; }
   #btnPotion { right:12px; top:0; width: 60px; height: 60px; background: radial-gradient(circle at 35% 28%, #c09aa2, #8e4a58 60%, #5f303c); }
   #btnPotion svg { width: 23px; height: 23px; }
-  /* 1.0.53: habilidade da classe no MESMO retângulo alinhado das
-     equipadas, no pé da coluna da borda (logo acima do ATACAR) */
-  #btnSkill { position: relative; right: auto; top: auto; flex: 0 0 auto;
-    width: 116px; height: 54px; border-radius: 12px;
-    border: 3px solid #0d0a06; font-size: 21px;
-    flex-direction: row; justify-content: flex-start; gap: 7px;
-    padding: 0 6px 0 11px; text-align: left;
-    background: linear-gradient(180deg, #4fae94, #2f6e5c 55%, #1f4036);
-    box-shadow: 0 4px 0 rgba(0,0,0,.5), 0 7px 16px rgba(0,0,0,.38),
-      inset 0 0 0 2px rgba(255,215,94,.85),
-      inset 0 2px 0 rgba(255,255,255,.35), inset 0 -10px 16px rgba(0,0,0,.3); }
-  #btnSkill #skillIcon { position: relative; z-index: 1; line-height: 1.05; flex: 0 0 auto; }
-  #btnSkill small { font: 800 11px "Alegreya Sans", sans-serif; letter-spacing: .2px; flex: 1 1 auto; min-width: 0;
-    white-space: normal; overflow: hidden; line-height: 1.12; text-align: left;
-    background: none; border: none; border-radius: 0; padding: 0; }
+  /* 1.0.54: o botão da classe (FUNDIR no Sucateiro) VOLTOU ao
+     formato de antes da 1.0.53 — redondo, no meio do conjunto de
+     combate (ATACAR/ESQUIVA/POÇÃO/FALAR não foram alterados).
+     Retângulo é só nas 3 habilidades equipadas, na horizontal. */
+  #btnSkill { left: 54px; top: 52px; width: 84px; height: 84px;
+    border-radius: 50%; font-size: 27px;
+    background: radial-gradient(circle at 35% 28%, #7fc4ae, #2f6e5c 60%, #1f4036); }
+  #btnSkill #skillIcon { position: relative; z-index: 1; line-height: 1.05; }
+  #btnSkill small { font-size: 8px; }
   #btnSkill .cool { z-index: 2; }
   #btnInteract.ready { animation: pulse 0.9s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 0 0 0 rgba(255,215,94,.75); } 50% { box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 0 0 12px rgba(255,215,94,0); } }
@@ -1011,7 +1008,7 @@
     font: 800 9.5px "Alegreya Sans", sans-serif; line-height: 1.25; pointer-events: none; }
   body.kb .keyBadge { display: block; }
   .actBtn .keyBadge, .msBtn .keyBadge { left: 50%; transform: translateX(-50%); top: 3px; }
-  .msBtn .keyBadge, #btnSkill .keyBadge { left: auto; right: 3px; transform: none; top: 3px; }
+  .msBtn .keyBadge { left: auto; right: 3px; transform: none; top: 3px; }
   #btnSideToggle .keyBadge { top: 3px; left: 3px; font-size: 8.5px; min-width: 14px; }
   #keybindList { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 4px; }
   @media (max-width: 560px) { #keybindList { grid-template-columns: 1fr; } }
@@ -1327,11 +1324,12 @@
     #btnDodge { width: 56px; height: 56px; left:8px; }
     #btnPotion { width: 54px; height: 54px; right:8px; }
     #actionBtns { right: 8px; width:182px; height:182px; }
-    #abilityCol { width: 112px; bottom: calc(202px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
-    #milestoneBtns { width: 112px; }
-    .msBtn, #btnSkill { width: 112px; height: 52px; font-size: 20px; }
-    .msBtn small, #btnSkill small { font-size: 10.5px; }
-    #eventBar { bottom: calc(444px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #abilityCol { width: min(362px, calc(100vw - 16px)); bottom: calc(204px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #milestoneBtns { width: 100%; }
+    .msBtn { height: 52px; font-size: 20px; }
+    .msBtn small { font-size: 10.5px; }
+    #btnSkill { left: 48px; top: 46px; width: 78px; height: 78px; font-size: 25px; }
+    #eventBar { bottom: calc(268px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     #dlgText { font-size: 22px; }
   }
 
@@ -1381,7 +1379,7 @@
        minimapa/joystick. */
     #storageMini { top: clamp(292px, 54%, calc(100dvh - 318px)); }
     #abilityCol { right: calc(8px + env(safe-area-inset-right,0px)); }
-    #dialogue { bottom: calc(206px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    #dialogue { bottom: calc(268px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
                 max-height: 42dvh; overflow-y: auto; touch-action: pan-y; }
     #toast { top: calc(272px + env(safe-area-inset-top,0px)); max-width: 92vw; }
     .lookLayout { grid-template-columns: 1fr; }
@@ -1413,14 +1411,15 @@
     #btnInteract { width: 60px; height: 60px; top: 14px; }
     #btnDodge { width: 56px; height: 56px; }
     #btnPotion { width: 54px; height: 54px; }
-    /* 1.0.53 deitado: retângulos alinhados na borda de baixo,
-       entre o joystick e o ATACAR — centro livre */
+    /* 1.0.54 deitado: fileira horizontal na borda de baixo,
+       entre o joystick e o conjunto de combate — centro livre */
     #abilityCol { flex-direction: row; width: auto; align-items: stretch;
       right: calc(194px + env(safe-area-inset-right,0px));
       bottom: calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
-    #milestoneBtns { flex-direction: row-reverse; width: auto; }
-    .msBtn, #btnSkill { width: 102px; height: 50px; font-size: 21px; }
-    .msBtn small, #btnSkill small { font-size: 10px; }
+    #milestoneBtns { flex-direction: row; width: auto; }
+    .msBtn { flex: 0 0 auto; width: 102px; height: 50px; font-size: 21px; }
+    .msBtn small { font-size: 10px; }
+    #btnSkill { left: 46px; top: 44px; width: 78px; height: 78px; font-size: 25px; }
     #dialogue { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
                 overflow-y: auto; touch-action: pan-y; padding: 10px 14px 9px; }
     #dlgText { font-size: 20px; min-height: 0; }
@@ -1693,14 +1692,14 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 3.3a1 1 0 0 0-1.4 0L9 13.6V11H6.4L3.6 13.8a2.12 2.12 0 1 0 3 3L9.4 14v-2.6h2.6L22.3 1.1a1 1 0 0 0-1.6 2.2zM5.1 15.4a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4z" transform="rotate(8 12 12)"/></svg>
         <small>ATACAR</small>
       </button>
-    </div>
-    <div id="abilityCol">
-      <div id="milestoneBtns" aria-label="Habilidades ativas dos níveis marcantes"></div>
       <button class="actBtn" id="btnSkill" aria-label="Habilidade especial da classe"><span class="keyBadge" data-keyfor="habilidade" aria-hidden="true"></span>
         <span id="skillIcon" aria-hidden="true">✦</span>
         <small id="skillLabel">HABILID.</small>
         <span class="cool" id="skillCool"></span>
       </button>
+    </div>
+    <div id="abilityCol">
+      <div id="milestoneBtns" aria-label="Habilidades ativas dos níveis marcantes"></div>
     </div>
   </div>
 
@@ -11560,15 +11559,16 @@ three/build/three.module.js:
     ATTR_DEFS.forEach(function (d) { a[d.key] = 0; });
     return a;
   }
-  function attrEarned(level) {
+  function attrEarned(level, layersOverride) {
     var n = Math.max(0, (Math.round(level) || 1) - 1);
     // 3 pontos por nível (antes 5); mestria: 5/nível (antes 8).
     // Camadas: 297 do ciclo comum + 495 por camada completa + 5/nível atual.
-    var layers = (typeof masteryLayers === "function") ? masteryLayers() : 0;
+    var layers = layersOverride != null ? layersOverride
+      : (typeof masteryLayers === "function") ? masteryLayers() : 0;
     if (layers > 0) return 297 + (layers - 1) * 495 + n * 5;
     return n * 3;
   }
-  function sanitizeAttrs(raw, level) {
+  function sanitizeAttrs(raw, level, layersOverride) {
     var a = emptyAttrs();
     if (raw && typeof raw === "object")
       ATTR_DEFS.forEach(function (d) {
@@ -11578,7 +11578,7 @@ three/build/three.module.js:
     // mantém a MESMA proporção entre atributos, só o total encolhe
     // para o novo limite — nada de apagar um atributo inteiro.
     var spent = ATTR_DEFS.reduce(function (sum, d) { return sum + a[d.key]; }, 0);
-    var earned = attrEarned(level);
+    var earned = attrEarned(level, layersOverride);
     if (spent > earned && spent > 0) {
       var fracs = ATTR_DEFS.map(function (d) {
         var exact = a[d.key] * earned / spent;
@@ -17775,7 +17775,7 @@ three/build/three.module.js:
       player.mana = Math.min(effMaxMana(), player.mana + (effMaxMana() - manaBefore));
     if (key === "inteligencia") refreshAllyStats();
     attrResetArmed = false;
-    sfx.quest(); updateHud(); saveGame(false); renderAttrs();
+    sfx.quest(); updateHud(); saveGame(false, true); renderAttrs();
     var def = ATTR_DEFS.filter(function (d) { return d.key === key; })[0];
     showToast(def.icon + " " + def.name + " +" + give + " (agora " + attrVal(key) + ")" +
       (attrFree() > 0 ? " · restam " + attrFree() + " pontos" : " · pontos distribuídos!"), "quick");
@@ -17805,7 +17805,7 @@ three/build/three.module.js:
     player.hp = clamp(player.hp, 1, effMaxHp());
     if (hasMana()) player.mana = clamp(player.mana, 0, effMaxMana());
     refreshAllyStats();
-    sfx.sell(); updateHud(); saveGame(false); renderAttrs();
+    sfx.sell(); updateHud(); saveGame(false, true); renderAttrs();
     showToast("↺ Pontos devolvidos! " + attrFree() + " livres para redistribuir.", "good");
   }
   function openAttrs(from) {
@@ -17818,6 +17818,7 @@ three/build/three.module.js:
     sfx.talk();
   }
   function closeAttrs() {
+    if (characterStarted) saveGame(false, true); // fechar o painel grava na hora
     $("attrOverlay").classList.remove("open");
     attrResetArmed = false;
     if (state !== "attrs") return;
@@ -19014,8 +19015,27 @@ three/build/three.module.js:
         player.maxHp = s.maxHp; player.level = s.level;
         player.atk = s.v >= 2 ? s.atk : Math.max(5, s.atk - 4);
         player.xp = s.xp; player.coins = s.coins;
+        /* 1.0.54 CAUSA DO "NÃO SALVA OS ATRIBUTOS": a classe e as
+           camadas de ★ Mestria (cycles/masteryPath) eram restauradas
+           DEPOIS dos atributos. Na validação, masteryLayers() ainda
+           era 0, o teto caía para o ciclo comum (★87: 258 em vez de
+           727) e a distribuição salva era APARADA para 258 a cada
+           entrada — sobravam 469 livres e parecia que não salvou.
+           Agora classe + mestria + renascimento entram ANTES, e a
+           validação usa o teto certo: o que distribuiu, fica. */
+        if (s.cls && CLASSES[s.cls]) player.cls = s.cls;
+        player.masteryPath = Array.isArray(s.masteryPath)
+          ? s.masteryPath.filter(function (id) { return subclassDef(player.cls, id); })
+          : (s.mastery && subclassDef(player.cls, s.mastery) ? [s.mastery] : []);
+        player.mastery = player.masteryPath.length ? player.masteryPath[player.masteryPath.length - 1] : null;
+        player.cycles = Math.max(player.masteryPath.length, Math.round(s.cycles) || 0);
+        if (player.level >= 100) { // save antigo parado no 100+: renasce já
+          player.cycles += Math.floor(player.level / 100);
+          player.level = player.level % 100 || 1;
+          player.masterySkillsChosen = 0;
+        }
         // Atributos salvos; save antigo (sem attrs) ganha os pontos retroativos do nível
-        player.attrs = sanitizeAttrs(s.attrs, player.level); ensureAttrs();
+        player.attrs = sanitizeAttrs(s.attrs, player.level, masteryLayers()); ensureAttrs();
         // Habilidades de marco salvas; save antigo / quem já passou do marco
         // ganha as escolhas pendentes correspondentes (retroativo, sem perder)
         player.milestoneSkills = (Array.isArray(s.milestoneSkills) ? s.milestoneSkills : [])
@@ -19051,18 +19071,8 @@ three/build/three.module.js:
         player.stats = (s.stats && typeof s.stats === "object") ? s.stats : null;
         player.achievements = (s.achievements && typeof s.achievements === "object") ? s.achievements : {};
         player.skin = typeof s.skin === "string" ? s.skin : null;
-        player.masteryPath = Array.isArray(s.masteryPath)
-          ? s.masteryPath.filter(function (id) { return subclassDef(player.cls, id); })
-          : (s.mastery && subclassDef(player.cls, s.mastery) ? [s.mastery] : []);
-        player.mastery = player.masteryPath.length ? player.masteryPath[player.masteryPath.length - 1] : null;
-        player.cycles = Math.max(player.masteryPath.length, Math.round(s.cycles) || 0);
-        // Save antigo parado no 100+ esperando a escolha: renasce agora,
-        // mantendo o excedente de nível como progresso do ciclo novo.
-        if (player.level >= 100) {
-          player.cycles += Math.floor(player.level / 100);
-          player.level = player.level % 100 || 1;
-          player.masterySkillsChosen = 0;
-        }
+        // (classe, masteryPath, cycles e renascimento já restaurados
+        // antes dos atributos, no começo do carregamento — 1.0.54)
         player.masteryChoices = (Array.isArray(s.masteryChoices) ? s.masteryChoices : [])
           .filter(function (c) { return c && Array.isArray(c.options); })
           .map(function (c) {
@@ -21679,13 +21689,23 @@ three/build/three.module.js:
      assets/version.json: é ele que o vigia de atualização (fim da
      página) confere para o link e o APK pegarem a correção sozinhos,
      sem sincronizar na mão e sem reinstalar. Nunca reuse um número. */
-  var GAME_VERSION = "1.0.53";
+  var GAME_VERSION = "1.0.54";
   /* Pontes para o vigia de atualização (script no fim da página):
      versão em execução, estado atual e salvar antes de recarregar. */
   window.__valeVersion = GAME_VERSION;
   window.__valeState = function () { return state; };
   window.__valeSaveNow = function () { try { saveGame(true, true); } catch (e) {} };
   var PATCH_NOTES = [
+    { version: "1.0.54", date: "01/01/2027",
+      title: "⭐ Atributos salvando de verdade, kit scout visível equipado e botões na horizontal",
+      fixes: [
+        "⭐ ATRIBUTOS NÃO VOLTAM MAIS — ACHEI A CAUSA: você distribuiu, salvou, e ao entrar de novo estava tudo de volta (469 livres, 258 de 727). O jogo validava seus atributos ANTES de restaurar as camadas da ★ Mestria: nessa hora o teto caía de 727 para 258 e a distribuição era aparada para 258 a cada entrada. Agora classe e ★ Mestria entram antes da validação, o teto é o certo e o que você distribui FICA — e cada toque em +1/+5, redistribuir e fechar o painel grava na hora, em todas as camadas. Seus pontos não sumiram: os 469 estão livres esperando — distribui de novo que agora salva e continua salvo ao fechar e reabrir.",
+        "🧍 O MODELO NOVO AGORA APARECE EQUIPADO: na 1.0.53 o kit das folhas (♂ Aero / ♀ Lyra) sumia justamente em quem está todo equipado — camisa, punho e luva só apareciam sem armadura, a joelheira era pulada com placa na perna, as alças da mochila ficavam finas e escuras atrás da couraça e a bolsa de coxa escondida atrás do tasset. De frente, lia igual ao de antes. Agora o kit é lona e couro claros e vai POR CIMA da peça equipada, como nas folhas: alças largas com fivela no peito, tira de peito ligando as alças, gola de lona no pescoço, mochila maior com rolo de cobertor claro aparecendo na silhueta, bolsa de coxa para fora com fivela, joelheira com tira sobre a placa e punho de luva sobre a manopla. Armadura, capacete, arma, escudo e efeitos equipados continuam aparecendo inteiros por cima de tudo, ombros naturais como você aprovou.",
+        "▭ BOTÕES DE HABILIDADE NA HORIZONTAL, COMBATE COMO ANTES: os retângulos ficaram, mas só nas 3 habilidades equipadas e agora LADO A LADO na horizontal, numa fileira baixa logo acima do conjunto de combate — nada de empilhar para cima no campo de visão. E o botão da classe (🔧 FUNDIR no Sucateiro) voltou ao formato redondo de antes, no meio do conjunto de combate: ATACAR, ESQUIVA, POÇÃO e FALAR não foram alterados. Deitado, a fileira continua alinhada na borda de baixo entre o joystick e o combate. Quem personalizou o layout continua com os botões onde pôs.",
+        "💾 NADA SE PERDE: conta, personagens, save, ★ Mestria, subclasse, atributos, equipamentos, mochila, habilidades equipadas nos botões, layout dos botões, cidades descobertas e configurações continuam exatamente como estavam.",
+        "🏷️ Confira no selo da tela de abertura: \u201cBeta · versão 1.0.54 · 01/01/2027\u201d. Se o seu APK ainda mostra versão menor, toque em ⬆ Atualizar: ele puxa esta versão sozinho, sem baixar APK de novo."
+      ],
+      news: [] },
     { version: "1.0.53", date: "01/01/2027",
       title: "🧍 Ombros no tamanho da referência e botões de habilidade retangulares alinhados na borda",
       fixes: [
@@ -22868,10 +22888,10 @@ three/build/three.module.js:
     { id: "joyZone", label: "Joystick", w: 148, h: 148 },
     { id: "btnAttack", label: "Botão ATACAR", w: 90, h: 90 },
     { id: "btnInteract", label: "Botão FALAR", w: 68, h: 68 },
-    { id: "btnSkill", label: "Botão de HABILIDADE", w: 116, h: 54 },
+    { id: "btnSkill", label: "Botão da classe (FUNDIR)", w: 84, h: 84 },
     { id: "btnPotion", label: "Botão POÇÃO", w: 60, h: 60 },
     { id: "btnDodge", label: "Botão ESQUIVA", w: 62, h: 62 },
-    { id: "milestoneBtns", label: "Botões das 3 HABILIDADES equipadas", w: 116, h: 174 }
+    { id: "milestoneBtns", label: "Botões das 3 HABILIDADES equipadas", w: 362, h: 54 }
   ];
   var movableOriginal = {}; // id -> {parent, next} para restaurar o padrão
   var layoutPending = null, layoutSelected = null, layoutApplyAll = false, layoutHudWasHidden = false;
@@ -22908,9 +22928,10 @@ three/build/three.module.js:
     el.style.left = c.x + "px"; el.style.top = c.y + "px";
     el.style.right = "auto"; el.style.bottom = "auto"; el.style.margin = "0";
     if (el.id === "milestoneBtns") {
-      /* 1.0.53: o conjunto das 3 habilidades NUNCA recebe largura
-         fixa — era isso que espremia os botões quando havia layout
-         salvo. Largura automática = retângulos inteiros, sempre. */
+      /* 1.0.54: o conjunto das 3 habilidades (fileira horizontal)
+         NUNCA recebe largura fixa — era isso que espremia os botões
+         quando havia layout salvo. Largura automática = fileira
+         inteira, sempre. */
       el.style.width = "max-content"; el.style.height = "auto";
     } else {
       el.style.width = el.dataset.baseW + "px"; el.style.height = el.dataset.baseH + "px";
@@ -37299,6 +37320,21 @@ three/build/three.module.js:
         leatherDark = g3Mat(avM[2], .92, 0, { tex: "leather", bump: .045 });
       }
     }
+    /* 1.0.54 KIT SCOUT VISÍVEL COM ARMADURA EQUIPADA: na 1.0.53 o
+       kit das folhas sumia justamente em quem está equipado —
+       camisa/punho/luva só sem armadura, joelheira pulada com
+       placa na perna, alças da mochila finas e escuras atrás da
+       couraça, bolsa de coxa escondida atrás do tasset. De frente
+       o personagem equipado lia igual ao de antes ("gráfico não
+       mudou"). Agora o kit é lona/couro CLARO de contraste e vai
+       POR CIMA da peça equipada, como nas folhas: alças largas com
+       fivela no peito, tira de peito ligando as alças, mochila
+       maior aparecendo na silhueta, bolsa de coxa para fora,
+       joelheira com tira sobre a placa e punho de luva sobre a
+       manopla. A peça equipada continua aparecendo inteira. */
+    var scoutCanvas = g3Mat("#b08a58", .92, 0, { tex: "cloth", bump: .04 });
+    var scoutCanvasDark = g3Mat("#7d5f3a", .92, 0, { tex: "cloth", bump: .04 });
+    var scoutStrap = g3Mat("#8a6238", .88, 0, { tex: "leather", bump: .03 });
     var g = new THREE.Group();
     var capeGrp = null, hairSway = null; // balançam com o passo (ver animação)
     var H = o.height || 1.78, u = H / 1.78;
@@ -37520,31 +37556,34 @@ three/build/three.module.js:
                  (.008 - toe * .001) * u, skin, ankle, { rad: 7 });
         }
       }
-      if (o.scout && !o.robe && !o.bareLegs) { /* 1.0.53 FOLHAS SCOUT:
-         joelheira de couro/aco fosco com tira (quem usa placa ja tem
-         a joelheira de placa) e bolsa de coxa com tira, como nas
-         folhas ♂/♀ — adaptado ao medieval, sem virar roupa moderna. */
-        if (!o.armorLegs) {
-          g3Patch(function (uu, vv) {
-            var th = (uu - .5) * 2.0, y = (.045 - vv * .11) * u;
-            var r = ((fem ? .054 : .059) + Math.sin(vv * Math.PI) * .01) * bulk * u;
-            return [Math.sin(th) * r, y, .008 * u + Math.cos(th) * r * .92];
-          }, 12, 7, steelDark, knee, .007 * u);
-          g3RingTube((fem ? .052 : .057) * bulk * u, (fem ? .058 : .064) * bulk * u,
-            .028 * u, .007 * u, leatherDark, knee, { cz: -.004 * u });
-          g3Ball(.009 * u, accentMat, side * (fem ? .054 : .059) * bulk * u, .028 * u, 0,
-            knee, .5, 1, 1.2).castShadow = false; // fivela da joelheira
-        }
-        var tpX = side * (fem ? .082 : .088) * bulk * u;
-        g3Sculpt(P([[ -.07,.03,.042,0,0],[-.03,.036,.048,0,0],[.025,.035,.047,0,0],
-                    [.06,.029,.04,0,0]]),
-          leather, hip, { detail: det, x: tpX, y: -.245 * u, z: .006 * u, capB: -.01 * u });
-        g3Sculpt(P([[.018,.037,.049,0,0],[.062,.03,.041,0,0]]), clothDark, hip,
-          { detail: det, x: tpX, y: -.245 * u, z: .006 * u }); // tampa da bolsa
-        g3Ball(.01 * u, accentMat, tpX + side * .034 * u, -.225 * u, .006 * u, hip)
-          .castShadow = false;
-        g3RingTube((fem ? .078 : .086) * bulk * u, (fem ? .088 : .096) * bulk * u,
-          -.175 * u, .008 * u, leatherDark, hip, { cz: -.002 * u }); // tira da coxa
+      if (o.scout && !o.robe && !o.bareLegs) { /* FOLHAS SCOUT:
+         joelheira de lona/couro com tira e bolsa de coxa com tira,
+         como nas folhas ♂/♀ — 1.0.54 também POR CIMA da placa da
+         perna (antes a joelheira era pulada e a bolsa ficava atrás
+         do tasset: equipado, nada aparecia). */
+        var kneeR = (fem ? .054 : .059) + (o.armorLegs ? .009 : 0);
+        g3Patch(function (uu, vv) {
+          var th = (uu - .5) * 2.0, y = (.045 - vv * .11) * u;
+          var r = (kneeR + Math.sin(vv * Math.PI) * .01) * bulk * u;
+          return [Math.sin(th) * r, y, .008 * u + Math.cos(th) * r * .92];
+        }, 12, 7, scoutCanvasDark, knee, .007 * u);
+        g3RingTube((kneeR - .002) * bulk * u, (kneeR + .005) * bulk * u,
+          .028 * u, .008 * u, scoutStrap, knee, { cz: -.004 * u });
+        g3Ball(.011 * u, accentMat, side * kneeR * bulk * u, .028 * u, 0,
+          knee, .5, 1, 1.2).castShadow = false; // fivela da joelheira
+        var tpX = side * ((fem ? .088 : .096) + (o.armorLegs ? .014 : 0)) * bulk * u;
+        var tpZ = (o.armorLegs ? .03 : .012) * u;
+        g3Sculpt(P([[ -.075,.034,.046,0,0],[-.03,.041,.052,0,0],[.025,.04,.051,0,0],
+                    [.065,.033,.044,0,0]]),
+          scoutCanvas, hip, { detail: det, x: tpX, y: -.255 * u, z: tpZ, capB: -.01 * u });
+        g3Sculpt(P([[.018,.042,.053,0,0],[.068,.034,.045,0,0]]), scoutCanvasDark, hip,
+          { detail: det, x: tpX, y: -.255 * u, z: tpZ }); // tampa da bolsa
+        g3Ball(.012 * u, accentMat, tpX + side * .038 * u, -.232 * u, tpZ, hip)
+          .castShadow = false; // fivela da bolsa de coxa
+        var thighRing = (o.armorLegs ? .012 : 0);
+        g3RingTube(((fem ? .08 : .088) + thighRing) * bulk * u,
+          ((fem ? .09 : .098) + thighRing) * bulk * u,
+          -.18 * u, .009 * u, scoutStrap, hip, { cz: -.002 * u }); // tira da coxa
       }
       return { hip: hip, knee: knee, ankle: ankle };
     }
@@ -38159,43 +38198,64 @@ three/build/three.module.js:
       g3RingTube(.075 * u, .075 * u, .42 * u, .014 * u, accentMat, torso,
         { cx: -.085 * u, cz: -.225 * u });
     }
-    if (o.scout && !o.toolPack && !o.quiver && !o.herbBasket) {
-      /* 1.0.53 MOCHILA DAS FOLHAS SCOUT (medieval): corpo de lona/
-         couro nas costas com tampa, rolo de cobertor em cima, tiras
-         verticais com fivelas atras e alcas passando pelo ombro ate
-         o cinto na frente — leitura de aventureiro das folhas ♂/♀,
-         por baixo de arma/escudo e sem capa. */
-      var packMat = g3Mat(shade(o.clothDark || "#5c4630", 26), .92, 0,
-        { tex: "cloth", bump: .04 });
-      g3Sculpt(P([[.1,.104,.052,0,-.152],[.18,.122,.06,0,-.158],[.36,.124,.062,0,-.158],
-                  [.47,.112,.056,0,-.152],[.515,.088,.044,0,-.146]]),
-        packMat, torso, { detail: det, capT: .018 * u, capB: -.018 * u,
-          disp: function (th, y) { return Math.sin(th * 8 + y * 14) * .0028 * u; } });
-      g3Sculpt(P([[.42,.126,.064,0,-.158],[.5,.112,.056,0,-.152],[.53,.09,.045,0,-.146]]),
-        leather, torso, { detail: det }); // tampa da mochila
-      g3Tube([[-.105 * bulk * u, .555 * u, -.152 * u], [0, .565 * u, -.156 * u],
-              [.105 * bulk * u, .555 * u, -.152 * u]], .037 * u, .037 * u,
-             cloth, torso, { rad: 10 }); // rolo de cobertor
+    if (o.scout && !o.quiver && !o.herbBasket) {
+      /* MOCHILA DAS FOLHAS SCOUT (medieval): corpo de lona/couro
+         CLARO nas costas com tampa, rolo de cobertor em cima, tiras
+         verticais com fivelas atrás e alças LARGAS passando pelo
+         ombro até o cinto na frente, com tira de peito ligando as
+         duas — 1.0.54 por cima da armadura equipada e maior na
+         silhueta, para o modelo novo aparecer de frente, de lado
+         e de costas mesmo todo equipado (sem capa, escudo na
+         frente como sempre). Sucateiro sem armadura mantém a
+         mochila de sucata dele e ganha as mesmas alças. */
+      var strapOut = o.armor ? .016 : 0; // alça por cima da couraça
+      if (!o.toolPack) {
+        g3Sculpt(P([[.09,.118,.056,0,-.158],[.18,.138,.066,0,-.164],[.36,.14,.068,0,-.164],
+                    [.47,.126,.06,0,-.158],[.52,.098,.048,0,-.15]]),
+          scoutCanvas, torso, { detail: det, capT: .018 * u, capB: -.018 * u,
+            disp: function (th, y) { return Math.sin(th * 8 + y * 14) * .0028 * u; } });
+        g3Sculpt(P([[.42,.142,.07,0,-.164],[.5,.126,.06,0,-.158],[.535,.1,.049,0,-.15]]),
+          scoutCanvasDark, torso, { detail: det }); // tampa da mochila
+        g3Tube([[-.12 * bulk * u, .56 * u, -.156 * u], [0, .572 * u, -.16 * u],
+                [.12 * bulk * u, .56 * u, -.156 * u]], .04 * u, .04 * u,
+               g3Mat("#c9b18a", .92, 0, { tex: "cloth", bump: .04 }),
+               torso, { rad: 10 }); // rolo de cobertor claro
+        [-1, 1].forEach(function (sd) {
+          g3Tube([[sd * .062 * bulk * u, .52 * u, -.224 * u],
+                  [sd * .062 * bulk * u, .34 * u, -.234 * u],
+                  [sd * .062 * bulk * u, .15 * u, -.224 * u]],
+                 .016 * u, .016 * u, scoutStrap, torso, { rad: 6, flatX: 1.5, flatY: .45 });
+          g3Ball(.015 * u, accentMat, sd * .062 * bulk * u, .3 * u, -.238 * u, torso,
+            1.15, 1.3, .5).castShadow = false; // fivela da tira de trás
+          g3Sculpt(P([[.13,.034,.042,sd * .142,-.152],[.2,.04,.048,sd * .145,-.154],
+                      [.3,.038,.046,sd * .145,-.154],[.345,.032,.04,sd * .142,-.152]]),
+            scoutCanvasDark, torso, { detail: det, capB: -.01 * u }); // bolsinha lateral
+        });
+      }
       [-1, 1].forEach(function (sd) {
-        g3Tube([[sd * .058 * bulk * u, .52 * u, -.212 * u],
-                [sd * .058 * bulk * u, .34 * u, -.222 * u],
-                [sd * .058 * bulk * u, .16 * u, -.212 * u]],
-               .014 * u, .014 * u, leatherDark, torso, { rad: 6, flatX: 1.5, flatY: .45 });
-        g3Ball(.013 * u, accentMat, sd * .058 * bulk * u, .3 * u, -.224 * u, torso,
-          1.15, 1.3, .5).castShadow = false; // fivela da tira
-        // alca pelo ombro ate o cinto, na frente (como nas folhas)
-        g3Tube([[sd * .082 * bulk * u, .5 * u, -.14 * u],
-                [sd * (fem ? .1 : .108) * bulk * u, .575 * u, -.03 * u],
-                [sd * (fem ? .096 : .104) * bulk * u, .47 * u, (fem ? .078 : .088) * u],
-                [sd * (fem ? .09 : .098) * bulk * u, .28 * u, (fem ? .088 : .1) * u],
-                [sd * (fem ? .086 : .094) * bulk * u, .13 * u, (fem ? .084 : .096) * u]],
-               .0155 * u, .0155 * u, leather, torso, { rad: 7, flatX: 1.45, flatY: .5 });
-        g3Ball(.012 * u, accentMat, sd * (fem ? .09 : .098) * bulk * u, .3 * u,
-          (fem ? .1 : .112) * u, torso, 1.1, 1.25, .5).castShadow = false;
+        // alça larga pelo ombro até o cinto, na frente (como nas folhas)
+        g3Tube([[sd * .084 * bulk * u, .5 * u, -.145 * u],
+                [sd * (fem ? .104 : .112) * bulk * u, .58 * u, -.03 * u],
+                [sd * (fem ? .1 : .108) * bulk * u, .47 * u, ((fem ? .082 : .092) + strapOut) * u],
+                [sd * (fem ? .094 : .102) * bulk * u, .28 * u, ((fem ? .092 : .104) + strapOut) * u],
+                [sd * (fem ? .09 : .098) * bulk * u, .13 * u, ((fem ? .088 : .1) + strapOut) * u]],
+               .019 * u, .019 * u, scoutCanvasDark, torso, { rad: 7, flatX: 1.5, flatY: .5 });
+        g3Ball(.015 * u, accentMat, sd * (fem ? .094 : .102) * bulk * u, .3 * u,
+          ((fem ? .106 : .118) + strapOut) * u, torso, 1.15, 1.3, .5)
+          .castShadow = false; // fivela da alça no peito
       });
-      g3Sculpt(P([[.14,.032,.04,.128,-.15],[.2,.038,.046,.13,-.152],
-                  [.3,.036,.044,.13,-.152],[.34,.03,.038,.128,-.15]]),
-        leather, torso, { detail: det, capB: -.01 * u }); // bolsinha lateral
+      // tira de peito ligando as alças, com fivela central
+      g3Tube([[-(fem ? .096 : .104) * bulk * u, .405 * u, ((fem ? .09 : .1) + strapOut) * u],
+              [0, .398 * u, ((fem ? .1 : .112) + strapOut) * u],
+              [(fem ? .096 : .104) * bulk * u, .405 * u, ((fem ? .09 : .1) + strapOut) * u]],
+             .011 * u, .011 * u, scoutStrap, torso, { rad: 6, flatY: .55 });
+      g3Ball(.014 * u, accentMat, 0, .398 * u, ((fem ? .108 : .12) + strapOut) * u,
+        torso, 1.25, 1, .5).castShadow = false;
+      // gola de lona das folhas, aparecendo no pescoço sobre a peça
+      if (!o.robe) g3Sculpt(P([[.545, fem ? .104 : .12, fem ? .07 : .082, 0, -.008],
+                               [.585, fem ? .092 : .106, fem ? .062 : .074, 0, -.01],
+                               [.615, fem ? .074 : .086, fem ? .054 : .064, 0, -.012]]),
+        scoutCanvasDark, torso, { detail: det });
     }
     if (o.scout && !o.armor && !o.robe) { /* camada das folhas: camisa
        clara aparecendo na abertura da jaqueta/tunica */
@@ -38429,16 +38489,19 @@ three/build/three.module.js:
             - g3G(g3AngD(th, side * 1.35), .16) * g3G(yy + .18, .13) * .003 * u // sulco lateral
             + g3G(th, .34) * g3G(yy + .27, .035) * .0025 * u;                   // tendoes do pulso
         } });
-      if (o.scout && !o.armor) { /* 1.0.53 folhas: manga arregacada com
-         punho dobrado e luva sem dedos de couro (mao otimizada das
-         folhas, dedos de verdade aparecendo) */
-        g3Sculpt(P([[ -.145,.047,.05,0,0],[-.105,.052,.055,0,0],[-.07,.048,.051,0,0]]),
+      if (o.scout) { /* folhas: manga arregaçada com punho dobrado
+         e luva sem dedos de couro — 1.0.54 o punho de lona e a
+         tira da luva aparecem também sobre a manopla da armadura */
+        if (!o.armor) g3Sculpt(P([[ -.145,.047,.05,0,0],[-.105,.052,.055,0,0],[-.07,.048,.051,0,0]]),
           clothDark, elbow, { detail: det,
             disp: function (th) { return Math.sin(th * 6) * .0025 * u; } });
-        g3Sculpt(P([[ -.315,.026,.028,0,0],[-.285,.03,.032,0,0],[-.255,.032,.034,0,0]]),
-          leatherDark, elbow, { detail: det });
-        g3RingTube(.031 * bulk * u, .033 * bulk * u, -.262 * u, .006 * u,
-          leather, elbow, {}).castShadow = false; // tira da luva
+        var cuffR = o.armor ? .006 : 0;
+        g3Sculpt(P([[ -.315,.026 + cuffR,.028 + cuffR,0,0],
+                    [-.285,.03 + cuffR,.032 + cuffR,0,0],
+                    [-.255,.032 + cuffR,.034 + cuffR,0,0]]),
+          scoutCanvasDark, elbow, { detail: det });
+        g3RingTube((.031 + cuffR) * bulk * u, (.033 + cuffR) * bulk * u, -.262 * u, .007 * u,
+          scoutStrap, elbow, {}).castShadow = false; // tira da luva
       }
       if (o.armor) { /* COTOVELEIRA + ANTEBRACO 1.0.43: copo do
         cotovelo proporcional, lames de placa sobrepostos no antebraco,

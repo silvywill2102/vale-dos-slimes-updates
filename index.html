@@ -1,11 +1,11 @@
 <!doctype html>
-<!--VALE_VERSION:1.0.52 GAME_VERSION = "1.0.52" "version":"1.0.52" version: 1.0.52-->
+<!--VALE_VERSION:1.0.53 GAME_VERSION = "1.0.53" "version":"1.0.53" version: 1.0.53-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="vale-version" content="1.0.52" />
-<meta name="version" content="1.0.52" />
-<script>window.__valeVersion="1.0.52";window.GAME_VERSION="1.0.52";</script>
+<meta name="vale-version" content="1.0.53" />
+<meta name="version" content="1.0.53" />
+<script>window.__valeVersion="1.0.53";window.GAME_VERSION="1.0.53";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#10160f" />
@@ -135,7 +135,7 @@
   /* Barra do evento: pill pequena na borda direita, acima dos botões de
      habilidade — nunca no centro da tela nem sobre o personagem. */
   #eventBar { position: fixed; right: calc(8px + env(safe-area-inset-right,0px));
-    bottom: calc(314px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    bottom: calc(466px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     z-index: 6; max-width: min(340px, 72vw); padding: 6px 12px; border-radius: 14px;
     pointer-events: none; background: rgba(38,24,64,.88); border: 2px solid #a887e8;
     color: #f0e8ff; font: 800 14px/1.2 'Alegreya Sans', sans-serif; text-align: left;
@@ -342,34 +342,38 @@
   .subCard h4 { font-family: "Cinzel", Georgia, serif; margin: 0 0 2px; font-size: 16px; color: #ffe9b0; }
   .subCard p { margin: 0; font-size: 15px; line-height: 1.18; color: #cfc4a8; }
   /* Botões das habilidades ativas de marco (nível 10, 20, 30…) */
-  /* 1.0.52 REFORMULADOS: redondos de verdade, largos e grandes
-     (84px; 78px no celular em pé), aro dourado grosso, ícone
-     grande, nome legível numa faixa e recarga em varredura
-     circular com o número no meio. Nada de oval fino: cada botão
-     tem tamanho fixo (flex none + aspect-ratio) e o conjunto
-     nunca é espremido pelo layout salvo (ver placeMovable). */
-  #milestoneBtns { position: absolute; right: 12px; bottom: calc(232px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    display: flex; flex-direction: row-reverse; gap: 10px; pointer-events: none; z-index: 6;
-    width: max-content; }
+  /* 1.0.53 RETANGULARES ALINHADOS NA BORDA (pedido do William:
+     os redondos grandes invadiam o campo de visão). As 3
+     habilidades equipadas + a da classe viram uma coluna de
+     retângulos iguais (116x54) colada na borda direita, acima
+     do ATACAR: centro e personagem livres, ícone + nome +
+     recarga legíveis, alvo largo e fácil de apertar. Deitado,
+     a mesma fileira deita alinhada na borda de baixo. */
+  #abilityCol { position: absolute; z-index: 6; pointer-events: none;
+    right: calc(8px + env(safe-area-inset-right,0px));
+    bottom: calc(224px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width: 116px; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  #milestoneBtns { display: flex; flex-direction: column-reverse; gap: 6px;
+    pointer-events: none; width: 116px; }
   .msBtn { position: relative; overflow: hidden; pointer-events: auto;
-    flex: 0 0 auto; width: 84px; height: 84px; aspect-ratio: 1 / 1;
-    border-radius: 50%; border: 3px solid #0d0a06; cursor: pointer; color: #fff8e7;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-    font-family: "Cinzel", Georgia, serif; font-weight: 800; padding: 0; touch-action: none; font-size: 34px;
-    background: radial-gradient(circle at 35% 26%, #dcc6ff, #7a55c4 52%, #3d2766 88%);
-    box-shadow: 0 5px 0 rgba(0,0,0,.5), 0 9px 20px rgba(0,0,0,.4),
-      inset 0 0 0 3px rgba(255,215,94,.85), inset 0 0 0 6px rgba(20,12,40,.55),
-      inset 0 3px 0 rgba(255,255,255,.4), inset 0 -14px 20px rgba(0,0,0,.35);
+    flex: 0 0 auto; width: 116px; height: 54px;
+    border-radius: 12px; border: 3px solid #0d0a06; cursor: pointer; color: #fff8e7;
+    display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 7px;
+    font-family: "Cinzel", Georgia, serif; font-weight: 800; padding: 0 6px 0 21px;
+    touch-action: none; font-size: 21px; text-align: left;
+    background: linear-gradient(180deg, #8a68d8, #5a3fa0 55%, #3d2766);
+    box-shadow: 0 4px 0 rgba(0,0,0,.5), 0 7px 16px rgba(0,0,0,.38),
+      inset 0 0 0 2px rgba(255,215,94,.85),
+      inset 0 2px 0 rgba(255,255,255,.35), inset 0 -10px 16px rgba(0,0,0,.3);
     text-shadow: 1px 1px 0 rgba(0,0,0,.6); }
-  .msBtn .msIcon { position: relative; z-index: 1; line-height: 1.05;
+  .msBtn .msIcon { position: relative; z-index: 1; line-height: 1.05; flex: 0 0 auto;
     filter: drop-shadow(0 2px 2px rgba(0,0,0,.55)); }
-  .msBtn small { position: relative; z-index: 1; font-size: 9.5px; letter-spacing: .4px;
-    max-width: 76px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    background: rgba(10,6,24,.72); border: 1px solid rgba(255,215,94,.5);
-    border-radius: 999px; padding: 1.5px 7px; line-height: 1.25; }
-  /* recarga: varredura circular escura + número grande no meio */
-  .msBtn .cool { position: absolute; inset: 0; border-radius: 50%;
-    background: conic-gradient(rgba(6,6,16,.78) calc(var(--cd, 0) * 1turn), transparent 0);
+  .msBtn small { position: relative; z-index: 1; font: 800 11px "Alegreya Sans", sans-serif; letter-spacing: .2px;
+    flex: 1 1 auto; min-width: 0; white-space: normal; overflow: hidden; line-height: 1.12;
+    text-align: left; }
+  /* recarga: sombra subindo de baixo + número à direita */
+  .msBtn .cool { position: absolute; left: 0; right: 0; bottom: 0;
+    height: calc(var(--cd, 0) * 100%); background: rgba(6,6,16,.72);
     pointer-events: none; z-index: 2; }
   .msBtn.ready { animation: msReady 1.6s ease-in-out infinite; }
   @keyframes msReady {
@@ -381,8 +385,8 @@
       inset 0 3px 0 rgba(255,255,255,.4), 0 0 16px 3px rgba(255,215,94,.55); } }
   @media (prefers-reduced-motion: reduce) { .msBtn.ready { animation: none; } }
   .msBtn:active, .msBtn.pressed { transform: translateY(3px); }
-  body.layout-editing #milestoneBtns:empty { width: 84px; height: 84px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 28%, #c9b0f0, #6d4da8 58%, #46306e); }
+  body.layout-editing #milestoneBtns:empty { width: 116px; height: 54px; border-radius: 12px;
+    background: linear-gradient(180deg, #8a68d8, #46306e); }
   body.layout-editing #milestoneBtns:empty::after { content: "✨"; display: grid; place-items: center;
     width: 100%; height: 100%; font-size: 26px; }
   /* Tela de escolha / painel de habilidades de marco */
@@ -421,12 +425,12 @@
   .skillEquipBtn.equipped { color: #eaffea; background: linear-gradient(180deg,#5d9a4c,#3d6e30); }
   .skillPassiveTag { flex: 0 0 auto; margin-left: auto; padding: 6px 9px; border-radius: 999px; font-size: 12px; font-weight: 900;
     background: #2e4a34; color: #cde8bc; border: 1px solid #7ab86a; text-align: center; }
-  .msBtn .slotBadge { position: absolute; top: 2px; left: 5px; z-index: 3; min-width: 20px; height: 20px;
-    padding: 0 4px; border-radius: 10px; display: grid; place-items: center; background: #ffd75e;
-    color: #3a2403; border: 2px solid #0d0a06; font-size: 11.5px; font-weight: 900; text-shadow: none; }
-  .msBtn .cdNum { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center;
-    font-size: 27px; font-weight: 900; color: #fff; text-shadow: 0 2px 3px #000, 0 0 10px rgba(0,0,0,.8);
-    pointer-events: none; }
+  .msBtn .slotBadge { position: absolute; top: 3px; left: 4px; z-index: 3; min-width: 17px; height: 17px;
+    padding: 0 3px; border-radius: 6px; display: grid; place-items: center; background: #ffd75e;
+    color: #3a2403; border: 2px solid #0d0a06; font-size: 10.5px; font-weight: 900; text-shadow: none; }
+  .msBtn .cdNum { position: absolute; right: 5px; top: 3px;
+    z-index: 3; font-size: 15px; font-weight: 900; color: #fff; line-height: 1;
+    text-shadow: 0 2px 3px #000, 0 0 10px rgba(0,0,0,.8); pointer-events: none; }
   /* 1.0.48: quantidade por toque na fusao (+1/+5/+10/TODOS iguais) */
   .fusionQtyRow { display: flex; align-items: center; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
   .fusionQtyRow > span { font-size: 14px; font-weight: 800; color: #ffe9b0; }
@@ -561,17 +565,21 @@
   #btnDodge small, #btnPotion small { font-size:7px; }
   #btnPotion { right:12px; top:0; width: 60px; height: 60px; background: radial-gradient(circle at 35% 28%, #c09aa2, #8e4a58 60%, #5f303c); }
   #btnPotion svg { width: 23px; height: 23px; }
-  /* 1.0.52: habilidade da classe no mesmo padrão reformulado dos
-     botões equipados — redonda, larga (84px), aro dourado, nome legível */
-  #btnSkill { right:56px; top:40px; width: 84px; height: 84px; aspect-ratio: 1 / 1;
-    border: 3px solid #0d0a06; font-size: 33px;
-    background: radial-gradient(circle at 35% 26%, #b8ecdd, #3f8a76 52%, #1f4036 90%);
-    box-shadow: 0 5px 0 rgba(0,0,0,.5), 0 9px 20px rgba(0,0,0,.4),
-      inset 0 0 0 3px rgba(255,215,94,.85), inset 0 0 0 6px rgba(8,32,26,.55),
-      inset 0 3px 0 rgba(255,255,255,.4), inset 0 -14px 20px rgba(0,0,0,.35); }
-  #btnSkill small { font-size: 9px; letter-spacing: .4px; max-width: 78px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    background: rgba(6,26,20,.72); border: 1px solid rgba(255,215,94,.5); padding: 1.5px 7px; }
+  /* 1.0.53: habilidade da classe no MESMO retângulo alinhado das
+     equipadas, no pé da coluna da borda (logo acima do ATACAR) */
+  #btnSkill { position: relative; right: auto; top: auto; flex: 0 0 auto;
+    width: 116px; height: 54px; border-radius: 12px;
+    border: 3px solid #0d0a06; font-size: 21px;
+    flex-direction: row; justify-content: flex-start; gap: 7px;
+    padding: 0 6px 0 11px; text-align: left;
+    background: linear-gradient(180deg, #4fae94, #2f6e5c 55%, #1f4036);
+    box-shadow: 0 4px 0 rgba(0,0,0,.5), 0 7px 16px rgba(0,0,0,.38),
+      inset 0 0 0 2px rgba(255,215,94,.85),
+      inset 0 2px 0 rgba(255,255,255,.35), inset 0 -10px 16px rgba(0,0,0,.3); }
+  #btnSkill #skillIcon { position: relative; z-index: 1; line-height: 1.05; flex: 0 0 auto; }
+  #btnSkill small { font: 800 11px "Alegreya Sans", sans-serif; letter-spacing: .2px; flex: 1 1 auto; min-width: 0;
+    white-space: normal; overflow: hidden; line-height: 1.12; text-align: left;
+    background: none; border: none; border-radius: 0; padding: 0; }
   #btnSkill .cool { z-index: 2; }
   #btnInteract.ready { animation: pulse 0.9s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 0 0 0 rgba(255,215,94,.75); } 50% { box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 0 0 12px rgba(255,215,94,0); } }
@@ -1003,6 +1011,7 @@
     font: 800 9.5px "Alegreya Sans", sans-serif; line-height: 1.25; pointer-events: none; }
   body.kb .keyBadge { display: block; }
   .actBtn .keyBadge, .msBtn .keyBadge { left: 50%; transform: translateX(-50%); top: 3px; }
+  .msBtn .keyBadge, #btnSkill .keyBadge { left: auto; right: 3px; transform: none; top: 3px; }
   #btnSideToggle .keyBadge { top: 3px; left: 3px; font-size: 8.5px; min-width: 14px; }
   #keybindList { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 4px; }
   @media (max-width: 560px) { #keybindList { grid-template-columns: 1fr; } }
@@ -1318,11 +1327,11 @@
     #btnDodge { width: 56px; height: 56px; left:8px; }
     #btnPotion { width: 54px; height: 54px; right:8px; }
     #actionBtns { right: 8px; width:182px; height:182px; }
-    #btnSkill { width: 80px; height: 80px; right: 54px; top: 40px; font-size: 31px; }
-    #milestoneBtns { bottom: calc(210px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); gap: 8px; }
-    .msBtn { width: 78px; height: 78px; font-size: 32px; }
-    .msBtn small { font-size: 9px; max-width: 70px; }
-    #eventBar { bottom: calc(296px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #abilityCol { width: 112px; bottom: calc(202px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #milestoneBtns { width: 112px; }
+    .msBtn, #btnSkill { width: 112px; height: 52px; font-size: 20px; }
+    .msBtn small, #btnSkill small { font-size: 10.5px; }
+    #eventBar { bottom: calc(444px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     #dlgText { font-size: 22px; }
   }
 
@@ -1371,7 +1380,7 @@
        (antes ficava a 46% da altura, sobre o texto dela) e acima do
        minimapa/joystick. */
     #storageMini { top: clamp(292px, 54%, calc(100dvh - 318px)); }
-    #milestoneBtns { right: 10px; bottom: calc(210px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #abilityCol { right: calc(8px + env(safe-area-inset-right,0px)); }
     #dialogue { bottom: calc(206px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
                 max-height: 42dvh; overflow-y: auto; touch-action: pan-y; }
     #toast { top: calc(272px + env(safe-area-inset-top,0px)); max-width: 92vw; }
@@ -1404,11 +1413,14 @@
     #btnInteract { width: 60px; height: 60px; top: 14px; }
     #btnDodge { width: 56px; height: 56px; }
     #btnPotion { width: 54px; height: 54px; }
-    #btnSkill { width: 76px; height: 76px; right: 54px; top: 38px; font-size: 29px; }
-    #milestoneBtns { right: calc(10px + env(safe-area-inset-right,0px));
-                     bottom: calc(204px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); gap: 8px; }
-    .msBtn { width: 72px; height: 72px; font-size: 28px; }
-    .msBtn small { font-size: 8.5px; max-width: 64px; }
+    /* 1.0.53 deitado: retângulos alinhados na borda de baixo,
+       entre o joystick e o ATACAR — centro livre */
+    #abilityCol { flex-direction: row; width: auto; align-items: stretch;
+      right: calc(194px + env(safe-area-inset-right,0px));
+      bottom: calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #milestoneBtns { flex-direction: row-reverse; width: auto; }
+    .msBtn, #btnSkill { width: 102px; height: 50px; font-size: 21px; }
+    .msBtn small, #btnSkill small { font-size: 10px; }
     #dialogue { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
                 overflow-y: auto; touch-action: pan-y; padding: 10px 14px 9px; }
     #dlgText { font-size: 20px; min-height: 0; }
@@ -1677,17 +1689,19 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 5v2h10V8H7zm0 4v2h7v-2H7z"/></svg>
         <small>FALAR</small>
       </button>
-      <button class="actBtn" id="btnSkill" aria-label="Habilidade especial da classe"><span class="keyBadge" data-keyfor="habilidade" aria-hidden="true"></span>
-        <span id="skillIcon" aria-hidden="true">✦</span>
-        <small id="skillLabel">HABILID.</small>
-        <span class="cool" id="skillCool"></span>
-      </button>
       <button class="actBtn" id="btnAttack" aria-label="Atacar com a espada"><span class="keyBadge" data-keyfor="atacar" aria-hidden="true"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 3.3a1 1 0 0 0-1.4 0L9 13.6V11H6.4L3.6 13.8a2.12 2.12 0 1 0 3 3L9.4 14v-2.6h2.6L22.3 1.1a1 1 0 0 0-1.6 2.2zM5.1 15.4a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4z" transform="rotate(8 12 12)"/></svg>
         <small>ATACAR</small>
       </button>
     </div>
-    <div id="milestoneBtns" aria-label="Habilidades ativas dos níveis marcantes"></div>
+    <div id="abilityCol">
+      <div id="milestoneBtns" aria-label="Habilidades ativas dos níveis marcantes"></div>
+      <button class="actBtn" id="btnSkill" aria-label="Habilidade especial da classe"><span class="keyBadge" data-keyfor="habilidade" aria-hidden="true"></span>
+        <span id="skillIcon" aria-hidden="true">✦</span>
+        <small id="skillLabel">HABILID.</small>
+        <span class="cool" id="skillCool"></span>
+      </button>
+    </div>
   </div>
 
   <!-- Diálogo -->
@@ -21665,13 +21679,23 @@ three/build/three.module.js:
      assets/version.json: é ele que o vigia de atualização (fim da
      página) confere para o link e o APK pegarem a correção sozinhos,
      sem sincronizar na mão e sem reinstalar. Nunca reuse um número. */
-  var GAME_VERSION = "1.0.52";
+  var GAME_VERSION = "1.0.53";
   /* Pontes para o vigia de atualização (script no fim da página):
      versão em execução, estado atual e salvar antes de recarregar. */
   window.__valeVersion = GAME_VERSION;
   window.__valeState = function () { return state; };
   window.__valeSaveNow = function () { try { saveGame(true, true); } catch (e) {} };
   var PATCH_NOTES = [
+    { version: "1.0.53", date: "01/01/2027",
+      title: "🧍 Ombros no tamanho da referência e botões de habilidade retangulares alinhados na borda",
+      fixes: [
+        "🧍 PERSONAGENS REFORMULADOS PELAS FOLHAS NOVAS (♂ Aero / ♀ Lyra): proporção adulta enxuta de ~7 cabeças, ombros naturais no tamanho certo — a ombreira era um cone alto e pontudo acima da linha do ombro; agora a articulação entrou um fio, o deltoide achatou e a ombreira virou placa baixa seguindo a rampa do ombro, mesmo com armadura de raridade alta. E o kit de aventureiro das folhas, adaptado ao medieval: MOCHILA de lona/couro nas costas com tampa, rolo de cobertor, tiras com fivelas e alças passando pelo ombro até o cinto, joelheira com tira, bolsa na coxa, cinto com bolsinhas, manga arregaçada com punho, luva sem dedos, camisa clara aparecendo na abertura da túnica e botas com tira e fivela. ♂ e ♀ distintos como nas folhas; classe, armadura, arma, escudo e efeitos equipados continuam por cima de tudo. Sendo honesto: é modelo 3D feito por código empurrado para as folhas — proporção, ombro e kit agora batem, mas rosto/pele/cabelo pintados das folhas ainda são mais finos que os nossos.",
+        "▭ BOTÕES DE HABILIDADE RETANGULARES E ALINHADOS: os redondos grandes ficavam no meio do campo de visão. Agora as 3 habilidades equipadas e a habilidade da classe são retângulos iguais, alinhados numa coluna colada na borda direita, logo acima do ATACAR (112x52 no celular em pé) — centro da tela e personagem livres. Cada um mostra ícone, nome e a recarga (sombra subindo + número), com o número do botão no cantinho. Deitado, a mesma fileira de retângulos alinha na borda de baixo, entre o joystick e o ATACAR. Quem personalizou o layout continua com os botões onde pôs (⚙ CONFIG → AJUSTAR BOTÕES restaura o padrão novo).",
+        "🔥🏃 O QUE VEIO NA 1.0.52 CONTINUA: efeitos visuais por elemento/raridade nas armas e armaduras equipadas e velocidade com teto suave (efetiva × bruta nos atributos) seguem iguais.",
+        "💾 NADA SE PERDE: conta, personagens, save, ★ Mestria, subclasse, atributos, equipamentos, mochila, habilidades equipadas nos botões, layout dos botões, cidades descobertas e configurações continuam exatamente como estavam.",
+        "🏷️ Confira no selo da tela de abertura: \u201cBeta · versão 1.0.53 · 01/01/2027\u201d. Se o seu APK ainda mostra versão menor, toque em ⬆ Atualizar: ele puxa esta versão sozinho, sem baixar APK de novo."
+      ],
+      news: [] },
     { version: "1.0.52", date: "01/01/2027",
       title: "🧍 Personagem pelas referências, botões de habilidade novos, efeitos nos equipamentos e velocidade controlável",
       fixes: [
@@ -22844,10 +22868,10 @@ three/build/three.module.js:
     { id: "joyZone", label: "Joystick", w: 148, h: 148 },
     { id: "btnAttack", label: "Botão ATACAR", w: 90, h: 90 },
     { id: "btnInteract", label: "Botão FALAR", w: 68, h: 68 },
-    { id: "btnSkill", label: "Botão de HABILIDADE", w: 84, h: 84 },
+    { id: "btnSkill", label: "Botão de HABILIDADE", w: 116, h: 54 },
     { id: "btnPotion", label: "Botão POÇÃO", w: 60, h: 60 },
     { id: "btnDodge", label: "Botão ESQUIVA", w: 62, h: 62 },
-    { id: "milestoneBtns", label: "Botões das 3 HABILIDADES equipadas", w: 272, h: 84 }
+    { id: "milestoneBtns", label: "Botões das 3 HABILIDADES equipadas", w: 116, h: 174 }
   ];
   var movableOriginal = {}; // id -> {parent, next} para restaurar o padrão
   var layoutPending = null, layoutSelected = null, layoutApplyAll = false, layoutHudWasHidden = false;
@@ -22884,10 +22908,9 @@ three/build/three.module.js:
     el.style.left = c.x + "px"; el.style.top = c.y + "px";
     el.style.right = "auto"; el.style.bottom = "auto"; el.style.margin = "0";
     if (el.id === "milestoneBtns") {
-      /* 1.0.52: o conjunto das 3 habilidades NUNCA recebe largura
-         fixa — era isso que espremia os 3 botões redondos em ovais
-         finos quando havia layout salvo (a base guardada era a de
-         UM botão). Largura automática = 3 botões inteiros, sempre. */
+      /* 1.0.53: o conjunto das 3 habilidades NUNCA recebe largura
+         fixa — era isso que espremia os botões quando havia layout
+         salvo. Largura automática = retângulos inteiros, sempre. */
       el.style.width = "max-content"; el.style.height = "auto";
     } else {
       el.style.width = el.dataset.baseW + "px"; el.style.height = el.dataset.baseH + "px";
@@ -37296,7 +37319,12 @@ three/build/three.module.js:
        ombreira flutuando fora do ombro. */
     var hipY = .915 * u;
     var shoulderY = hipY + .545 * u;
-    var shW = (fem ? .141 : .164) * bulk * u;
+    /* 1.0.53 OMBROS MEDIDOS NA REFERENCIA: largura externa do
+       ombro ~1,6x a largura da cabeca, topo do ombro ABAIXO do
+       queixo, caindo em rampa do pescoco. Articulacao um fio
+       para dentro e deltoide/ombreira achatados: nada de cone
+       alto nem ombro fora do tamanho (print do William). */
+    var shW = (fem ? .136 : .157) * bulk * u;
     var ab = (o.armBulk || 1) * (fem ? .9 : 1.02);
     function P(list) { // escala perfil [y,rx,rz,cx,cz] por bulk/u
       return list.map(function (p) {
@@ -37492,6 +37520,32 @@ three/build/three.module.js:
                  (.008 - toe * .001) * u, skin, ankle, { rad: 7 });
         }
       }
+      if (o.scout && !o.robe && !o.bareLegs) { /* 1.0.53 FOLHAS SCOUT:
+         joelheira de couro/aco fosco com tira (quem usa placa ja tem
+         a joelheira de placa) e bolsa de coxa com tira, como nas
+         folhas ♂/♀ — adaptado ao medieval, sem virar roupa moderna. */
+        if (!o.armorLegs) {
+          g3Patch(function (uu, vv) {
+            var th = (uu - .5) * 2.0, y = (.045 - vv * .11) * u;
+            var r = ((fem ? .054 : .059) + Math.sin(vv * Math.PI) * .01) * bulk * u;
+            return [Math.sin(th) * r, y, .008 * u + Math.cos(th) * r * .92];
+          }, 12, 7, steelDark, knee, .007 * u);
+          g3RingTube((fem ? .052 : .057) * bulk * u, (fem ? .058 : .064) * bulk * u,
+            .028 * u, .007 * u, leatherDark, knee, { cz: -.004 * u });
+          g3Ball(.009 * u, accentMat, side * (fem ? .054 : .059) * bulk * u, .028 * u, 0,
+            knee, .5, 1, 1.2).castShadow = false; // fivela da joelheira
+        }
+        var tpX = side * (fem ? .082 : .088) * bulk * u;
+        g3Sculpt(P([[ -.07,.03,.042,0,0],[-.03,.036,.048,0,0],[.025,.035,.047,0,0],
+                    [.06,.029,.04,0,0]]),
+          leather, hip, { detail: det, x: tpX, y: -.245 * u, z: .006 * u, capB: -.01 * u });
+        g3Sculpt(P([[.018,.037,.049,0,0],[.062,.03,.041,0,0]]), clothDark, hip,
+          { detail: det, x: tpX, y: -.245 * u, z: .006 * u }); // tampa da bolsa
+        g3Ball(.01 * u, accentMat, tpX + side * .034 * u, -.225 * u, .006 * u, hip)
+          .castShadow = false;
+        g3RingTube((fem ? .078 : .086) * bulk * u, (fem ? .088 : .096) * bulk * u,
+          -.175 * u, .008 * u, leatherDark, hip, { cz: -.002 * u }); // tira da coxa
+      }
       return { hip: hip, knee: knee, ankle: ankle };
     }
     var legL = leg(-1), legR = leg(1);
@@ -37586,10 +37640,10 @@ three/build/three.module.js:
     var torsoProf = fem
       ? [[.02,.126,.086,0,-.002],[.1,.104,.074,0,0],[.18,.092,.066,0,.002],
          [.26,.098,.069,0,.002],[.34,.122,.08,0,.004],[.42,.136,.088,0,.004],
-         [.49,.126,.08,0,0],[.535,.106,.07,0,-.006],[.58,.08,.059,0,-.01],[.615,.051,.046,0,-.012]]
+         [.49,.124,.08,0,0],[.535,.102,.07,0,-.006],[.58,.078,.059,0,-.01],[.615,.051,.046,0,-.012]]
       : [[.02,.124,.085,0,-.002],[.1,.115,.079,0,0],[.18,.114,.076,0,.002],
          [.26,.123,.082,0,.002],[.34,.144,.089,0,.004],[.42,.16,.097,0,.004],
-         [.49,.154,.091,0,0],[.535,.136,.08,0,-.006],[.58,.101,.068,0,-.01],[.615,.063,.053,0,-.012]];
+         [.49,.152,.091,0,0],[.535,.13,.08,0,-.006],[.58,.097,.068,0,-.01],[.615,.063,.053,0,-.012]];
     if (o.armor) { /* ===== ARMADURA REAL 1.0.43 =====
       A couraca e cada detalhe (filete, lame, rebite, correia, fauld,
       tasset, costas) sao calculados da SUPERFICIE REAL do tronco
@@ -38105,6 +38159,60 @@ three/build/three.module.js:
       g3RingTube(.075 * u, .075 * u, .42 * u, .014 * u, accentMat, torso,
         { cx: -.085 * u, cz: -.225 * u });
     }
+    if (o.scout && !o.toolPack && !o.quiver && !o.herbBasket) {
+      /* 1.0.53 MOCHILA DAS FOLHAS SCOUT (medieval): corpo de lona/
+         couro nas costas com tampa, rolo de cobertor em cima, tiras
+         verticais com fivelas atras e alcas passando pelo ombro ate
+         o cinto na frente — leitura de aventureiro das folhas ♂/♀,
+         por baixo de arma/escudo e sem capa. */
+      var packMat = g3Mat(shade(o.clothDark || "#5c4630", 26), .92, 0,
+        { tex: "cloth", bump: .04 });
+      g3Sculpt(P([[.1,.104,.052,0,-.152],[.18,.122,.06,0,-.158],[.36,.124,.062,0,-.158],
+                  [.47,.112,.056,0,-.152],[.515,.088,.044,0,-.146]]),
+        packMat, torso, { detail: det, capT: .018 * u, capB: -.018 * u,
+          disp: function (th, y) { return Math.sin(th * 8 + y * 14) * .0028 * u; } });
+      g3Sculpt(P([[.42,.126,.064,0,-.158],[.5,.112,.056,0,-.152],[.53,.09,.045,0,-.146]]),
+        leather, torso, { detail: det }); // tampa da mochila
+      g3Tube([[-.105 * bulk * u, .555 * u, -.152 * u], [0, .565 * u, -.156 * u],
+              [.105 * bulk * u, .555 * u, -.152 * u]], .037 * u, .037 * u,
+             cloth, torso, { rad: 10 }); // rolo de cobertor
+      [-1, 1].forEach(function (sd) {
+        g3Tube([[sd * .058 * bulk * u, .52 * u, -.212 * u],
+                [sd * .058 * bulk * u, .34 * u, -.222 * u],
+                [sd * .058 * bulk * u, .16 * u, -.212 * u]],
+               .014 * u, .014 * u, leatherDark, torso, { rad: 6, flatX: 1.5, flatY: .45 });
+        g3Ball(.013 * u, accentMat, sd * .058 * bulk * u, .3 * u, -.224 * u, torso,
+          1.15, 1.3, .5).castShadow = false; // fivela da tira
+        // alca pelo ombro ate o cinto, na frente (como nas folhas)
+        g3Tube([[sd * .082 * bulk * u, .5 * u, -.14 * u],
+                [sd * (fem ? .1 : .108) * bulk * u, .575 * u, -.03 * u],
+                [sd * (fem ? .096 : .104) * bulk * u, .47 * u, (fem ? .078 : .088) * u],
+                [sd * (fem ? .09 : .098) * bulk * u, .28 * u, (fem ? .088 : .1) * u],
+                [sd * (fem ? .086 : .094) * bulk * u, .13 * u, (fem ? .084 : .096) * u]],
+               .0155 * u, .0155 * u, leather, torso, { rad: 7, flatX: 1.45, flatY: .5 });
+        g3Ball(.012 * u, accentMat, sd * (fem ? .09 : .098) * bulk * u, .3 * u,
+          (fem ? .1 : .112) * u, torso, 1.1, 1.25, .5).castShadow = false;
+      });
+      g3Sculpt(P([[.14,.032,.04,.128,-.15],[.2,.038,.046,.13,-.152],
+                  [.3,.036,.044,.13,-.152],[.34,.03,.038,.128,-.15]]),
+        leather, torso, { detail: det, capB: -.01 * u }); // bolsinha lateral
+    }
+    if (o.scout && !o.armor && !o.robe) { /* camada das folhas: camisa
+       clara aparecendo na abertura da jaqueta/tunica */
+      g3Patch(function (uu, vv) {
+        var wdt = (.026 + vv * .03) * u;
+        return [(uu - .5) * 2 * wdt, (.465 - vv * .31) * u,
+                ((fem ? .09 : .1) + vv * .004 -
+                 Math.pow(Math.abs(uu - .5) * 2, 2) * .012) * u];
+      }, 8, 10, g3Mat("#e6dbc4", .9, 0, { tex: "cloth", bump: .025 }), torso, .005 * u);
+      [-1, 1].forEach(function (sd) { // borda da abertura
+        g3Tube([[sd * .028 * u, .465 * u, (fem ? .094 : .104) * u],
+                [sd * .042 * u, .31 * u, (fem ? .096 : .106) * u],
+                [sd * .058 * u, .16 * u, (fem ? .092 : .102) * u]],
+               .006 * u, .006 * u, clothDark, torso, { rad: 5, tub: 10 })
+          .castShadow = false;
+      });
+    }
     if (o.herbBasket) { // cesto de ervas nas costas
       g3Sculpt(P([[.14,.112,.112,0,-.195],[.24,.14,.14,0,-.2],[.4,.152,.152,0,-.2],
                   [.45,.156,.156,0,-.2]]),
@@ -38171,15 +38279,15 @@ three/build/three.module.js:
       torso.add(sh);
       var armMat = o.armor && o.sleeves ? mail : o.sleeves || o.robe ? cloth : skin; // malha sob a placa
       var deltMat = o.armor ? steel : o.pauldron ? clothDark : armMat;
-      g3Sculpt(P([[ -.16,.028,.032,side * .005,0],[-.09,.041,.045,side * .009,0],
-                  [-.02,.05,.054,side * .011,0],[.045,.043,.046,side * .007,0],
-                  [.09,.026,.03,0,0]]),
+      g3Sculpt(P([[ -.16,.026,.03,side * .005,0],[-.09,.038,.042,side * .008,0],
+                  [-.02,.046,.05,side * .01,0],[.04,.039,.042,side * .006,0],
+                  [.075,.023,.027,0,0]]),
         deltMat, sh, { detail: det, capT: .02 * u,
           disp: function (th, y) {
             var yy = y / u;
-            return g3G(g3AngD(th, side * 1.57), .7) * g3G(yy + .02, .09) * .012 * u
-              + g3G(g3AngD(th, side * .72), .42) * g3G(yy + .01, .08) * .007 * u  // deltoide anterior
-              + g3G(g3AngD(th, Math.PI - side * .72), .42) * g3G(yy + .01, .08) * .007 * u // posterior
+            return g3G(g3AngD(th, side * 1.57), .7) * g3G(yy + .02, .09) * .008 * u
+              + g3G(g3AngD(th, side * .72), .42) * g3G(yy + .01, .08) * .005 * u  // deltoide anterior
+              + g3G(g3AngD(th, Math.PI - side * .72), .42) * g3G(yy + .01, .08) * .005 * u // posterior
               - g3G(g3AngD(th, side * 1.18), .14) * g3G(yy + .08, .07) * .004 * u; // separacao das cabecas
           } });
       if (o.pauldron || o.armor) { /* OMBREIRA REAL 1.0.43: tres lames
@@ -38194,22 +38302,26 @@ three/build/three.module.js:
         var pdMat2 = o.pauldronMat ? pdMat : steelDark;
         var lames = o.spikyPauldron ? 4 : 3;
         for (var li = 0; li < lames; li++) (function (li2) {
-          var R = (.059 + li2 * .004) * pdS * bulk * u;
-          var aTop = 1.12 - li2 * .28, aBot = .24 - li2 * .28;
-          var cx = side * (.004 + li2 * .006) * u, cy = (-li2 * .021) * u;
+          /* 1.0.53: ombreira BAIXA e achatada seguindo a rampa do
+           ombro da referencia — raio menor, topo mais baixo e
+           altura comprimida (.72): placa sobre o deltoide, nunca
+           cone pontudo acima da linha do ombro. */
+        var R = (.05 + li2 * .0035) * pdS * bulk * u;
+          var aTop = .85 - li2 * .22, aBot = .14 - li2 * .22;
+          var cx = side * (.002 + li2 * .005) * u, cy = (-li2 * .019) * u;
           function pdPt(beta, alpha, rr) {
             var ca = Math.cos(alpha);
             return [cx + side * ca * Math.cos(beta) * rr,
-                    cy + Math.sin(alpha) * rr * .94,
+                    cy + Math.sin(alpha) * rr * .55,
                     Math.cos(alpha) * Math.sin(beta) * rr * .98];
           }
           g3Patch(function (uu, vv) {
-            return pdPt((uu - .5) * 2.1, aTop + (aBot - aTop) * vv,
-                        R * (1 + vv * .12)); // abre na barra, como placa de verdade
+            return pdPt((uu - .5) * 2.5, aTop + (aBot - aTop) * vv,
+                        R * (1 + vv * .08)); // abre na barra, como placa de verdade
           }, 16, 8, li2 % 2 ? pdMat2 : pdMat, sh, .0065 * u);
           var rimPts = []; // borda virada da placa
           for (var ri = 0; ri <= 16; ri++)
-            rimPts.push(pdPt((ri / 16 - .5) * 2.1, aBot, R * 1.12));
+            rimPts.push(pdPt((ri / 16 - .5) * 2.5, aBot, R * 1.08));
           g3Tube(rimPts, .0042 * u, .0042 * u,
             o.pauldronMat && !o.pauldronMetal ? leatherDark : trimMat, sh,
             { tub: 32, rad: 6 }).castShadow = false;
@@ -38223,18 +38335,18 @@ three/build/three.module.js:
           [[.04,.07,0,.3],[.07,.04,.06,.58],[.07,.04,-.06,.58],[.01,.09,-.04,.12]]
             .forEach(function (sp3) {
               g3Tube([[side * sp3[0] * u, sp3[1] * u, sp3[2] * u],
-                      [side * (sp3[0] + sp3[3] * .08) * u, (sp3[1] + .075) * u, sp3[2] * u],
-                      [side * (sp3[0] + sp3[3] * .15) * u, (sp3[1] + .13) * u, sp3[2] * u]],
+                      [side * (sp3[0] + sp3[3] * .08) * u, (sp3[1] + .055) * u, sp3[2] * u],
+                      [side * (sp3[0] + sp3[3] * .15) * u, (sp3[1] + .095) * u, sp3[2] * u]],
                      .022 * u, .003 * u, steel, sh, { rad: 8 });
             });
         if (o.darkPlate && o.clsId === "necromante") // faixa da classe sob as placas
           g3Sculpt(P([[ -.15,.054,.058,side * .028,0],[-.118,.058,.062,side * .03,0]]),
             cloth, sh, { detail: det });
         if (o.pauldron === "spike" && !o.darkPlate)
-          g3Tube([[side * .026 * u, .07 * u, 0], [side * .04 * u, .15 * u, 0],
-                  [side * .05 * u, .21 * u, 0]], .022 * u, .003 * u, accentMat, sh, { rad: 8 });
+          g3Tube([[side * .024 * u, .055 * u, 0], [side * .036 * u, .11 * u, 0],
+                  [side * .044 * u, .15 * u, 0]], .02 * u, .003 * u, accentMat, sh, { rad: 8 });
         if (o.pauldron === "bone")
-          g3Ball(.052 * u, g3Mat("#e8e0c8", .82), side * .026 * u, .062 * u, 0, sh, 1, .76, 1);
+          g3Ball(.045 * u, g3Mat("#e8e0c8", .82), side * .022 * u, .05 * u, 0, sh, 1, .72, 1);
       }
       var upperProf = fem
         ? [[-.325,.023,.025,0,0],[-.26,.03,.032,0,0],[-.17,.038,.041,0,.002],
@@ -38317,6 +38429,17 @@ three/build/three.module.js:
             - g3G(g3AngD(th, side * 1.35), .16) * g3G(yy + .18, .13) * .003 * u // sulco lateral
             + g3G(th, .34) * g3G(yy + .27, .035) * .0025 * u;                   // tendoes do pulso
         } });
+      if (o.scout && !o.armor) { /* 1.0.53 folhas: manga arregacada com
+         punho dobrado e luva sem dedos de couro (mao otimizada das
+         folhas, dedos de verdade aparecendo) */
+        g3Sculpt(P([[ -.145,.047,.05,0,0],[-.105,.052,.055,0,0],[-.07,.048,.051,0,0]]),
+          clothDark, elbow, { detail: det,
+            disp: function (th) { return Math.sin(th * 6) * .0025 * u; } });
+        g3Sculpt(P([[ -.315,.026,.028,0,0],[-.285,.03,.032,0,0],[-.255,.032,.034,0,0]]),
+          leatherDark, elbow, { detail: det });
+        g3RingTube(.031 * bulk * u, .033 * bulk * u, -.262 * u, .006 * u,
+          leather, elbow, {}).castShadow = false; // tira da luva
+      }
       if (o.armor) { /* COTOVELEIRA + ANTEBRACO 1.0.43: copo do
         cotovelo proporcional, lames de placa sobrepostos no antebraco,
         correia de couro com fivela e punho da manopla na largura do
@@ -39488,11 +39611,12 @@ three/build/three.module.js:
     /* 1.0.52 (referencias): cabeca um fio maior e corpo menos
        blocado — a silhueta das referencias e jovem/adulta enxuta,
        nao tanque. Ombro e braco continuam definidos. */
-    o.bulk = gender === "feminino" ? .95 : .99;
+    o.bulk = gender === "feminino" ? .93 : .97; // 1.0.53 folhas scout: adulto enxuto ~7 cabecas
     o.height = gender === "feminino" ? 1.72 : 1.8;
     o.detail = !light; o.clsId = clsId;
     o.contactShadow = true; // sombra de contato do herói (assenta no chão)
-    o.armBulk = gender === "feminino" ? .94 : 1.0; // braco com volume de roupa/armadura, sem blocar
+    o.armBulk = gender === "feminino" ? .92 : .97; // braco com volume de roupa/armadura, sem blocar
+    o.scout = true; // 1.0.53 kit das folhas de referencia: mochila/alcas, joelheira, bolsa na coxa, luvas, camadas
     o.weaponScale = 1.0;
     o.pauldron = o.pauldron || null;
     var heroCloth = { guerreiro: "#6e4630", mago: "#3a3460", arqueiro: "#4d5c38",
@@ -39589,7 +39713,7 @@ three/build/three.module.js:
       o.clothDark = aMat[2] || o.clothDark;
       o.pauldronMat = aMat[1] || o.pauldronMat;
       o.pauldronMetal = metalArmor;
-      o.pauldronScale = Math.min(1.28, .94 + (eq.armor.rank || 0) * .05);
+      o.pauldronScale = Math.min(1.1, .9 + (eq.armor.rank || 0) * .035); // 1.0.53 ombreira proporcional, mesmo em raridade alta
       if (aShape === "robe" || aShape === "silkRobe") {
         o.robe = true; o.armor = false; o.darkPlate = false; o.armorLegs = false;
       } else { // placa, cota, couro, túnica, fera: couraça da peça no tronco

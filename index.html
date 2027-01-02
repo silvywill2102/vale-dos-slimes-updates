@@ -1,11 +1,11 @@
 <!doctype html>
-<!--VALE_VERSION:1.0.57 GAME_VERSION = "1.0.57" "version":"1.0.57" version: 1.0.57-->
+<!--VALE_VERSION:1.0.58 GAME_VERSION = "1.0.58" "version":"1.0.58" version: 1.0.58-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="vale-version" content="1.0.57" />
-<meta name="version" content="1.0.57" />
-<script>window.__valeVersion="1.0.57";window.GAME_VERSION="1.0.57";</script>
+<meta name="vale-version" content="1.0.58" />
+<meta name="version" content="1.0.58" />
+<script>window.__valeVersion="1.0.58";window.GAME_VERSION="1.0.58";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#10160f" />
@@ -19752,6 +19752,18 @@ three/build/three.module.js:
     }
     g.closePath(); g.fill();
     if (detail) {
+      g.strokeStyle = "rgba(20,12,6,.28)"; g.lineWidth = 2.1; g.lineCap = "round";
+      g.beginPath();
+      if (side) {
+        g.moveTo(x - flip * 5.6, shoulderY - 14);
+        g.quadraticCurveTo(x - flip * 8.6, shoulderY + 2, x - flip * 7.2 - sway * flip, hipY - 1);
+      } else {
+        [-5.4, 0, 5.4].forEach(function (off) {
+          g.moveTo(x + off, shoulderY - 15);
+          g.quadraticCurveTo(x + off * 1.28, shoulderY, x + off * 1.18 + sway, hipY - 3);
+        });
+      }
+      g.stroke();
       g.strokeStyle = "rgba(255,224,175,.32)"; g.lineWidth = 1.7; g.lineCap = "round";
       g.beginPath();
       if (side) {
@@ -19786,6 +19798,16 @@ three/build/three.module.js:
       g.quadraticCurveTo(x, shoulderY - 18.4, x - 4.6, shoulderY - 15);
     }
     g.closePath(); g.fill();
+    g.strokeStyle = "rgba(20,12,6,.28)"; g.lineWidth = 2.1; g.lineCap = "round";
+    g.beginPath();
+    if (side) {
+      g.moveTo(x - flip * 6.6, shoulderY - 12);
+      g.quadraticCurveTo(x - flip * 9.6, shoulderY + 4, x - flip * 8.6 - sway * flip, hipY);
+    } else if (back) {
+      g.moveTo(x + 1.6, shoulderY - 13);
+      g.quadraticCurveTo(x + 2.4 + sway, shoulderY + 4, x + 1 + sway, hipY + 3);
+    }
+    g.stroke();
     g.strokeStyle = "rgba(255,224,175,.35)"; g.lineWidth = 1.7; g.lineCap = "round";
     g.beginPath();
     if (side) {
@@ -21696,13 +21718,25 @@ three/build/three.module.js:
      assets/version.json: é ele que o vigia de atualização (fim da
      página) confere para o link e o APK pegarem a correção sozinhos,
      sem sincronizar na mão e sem reinstalar. Nunca reuse um número. */
-  var GAME_VERSION = "1.0.57";
+  var GAME_VERSION = "1.0.58";
   /* Pontes para o vigia de atualização (script no fim da página):
      versão em execução, estado atual e salvar antes de recarregar. */
   window.__valeVersion = GAME_VERSION;
   window.__valeState = function () { return state; };
   window.__valeSaveNow = function () { try { saveGame(true, true); } catch (e) {} };
   var PATCH_NOTES = [
+    { version: "1.0.58", date: "02/01/2027",
+      title: "💇 Cabelo refeito em mechas grossas — aparência e design no padrão das folhas",
+      fixes: [
+        "💇 CABELO EM MODO GERAL, COMO VOCÊ PEDIU: acabou a mecha plana tipo telha/escama. Agora cada mecha é GROSSA e volumosa de verdade — nasce estreita na raiz, enche no meio com sulco central de fio e afunila até a ponta — em três tons da cor que você escolheu (base, luz quente no topo, sombra embaixo), com brilho controlado de cabelo, sem capacete brilhoso e sem bloco preto sem forma. Vale para o seu personagem, para todas as classes e para os aldeões das cidades.",
+        "🧍 ♂ ESPETADO COMO O AERO, ♀ RABO ALTO COMO A LYRA: o curto masculino ganhou franja em pontas grossas varrendo para o lado, espetos na frente, topo com volume varrido para trás, laterais curtas afuniladas com a orelha livre, costeletas e nuca em camadas acima da gola. O feminino de rabo/coque/longo repartiu no meio, com mechas emoldurando o rosto até a mandíbula, coroa lisa puxada para trás e o rabo de cavalo alto e CHEIO, caindo em onda grossa até o meio das costas com amarrador — de frente, de lado e de costas como nas folhas.",
+        "✂️ TODAS AS OPÇÕES DE APARÊNCIA NO MESMO PADRÃO: curto (♀ vira bob cheio até a mandíbula), longo em ondas grossas sobre os ombros com balanço no passo, rabo de cavalo, coque enrolado com mechas girando e presilha, moicano em crista grossa sobre laterais raspadas e raspado rente com a linha do cabelo desenhada. Todas as cores — do preto ao branco, loiro, ruivo e as coloridas — ganharam os três tons, e quem já tem personagem mantém estilo, cor, pele, olhos e rosto que escolheu.",
+        "🪖 CAPACETE E ÓCULOS SEM ENTERRAR O CABELO: com capacete equipado, a franja aparece sob a faixa e as mechas escapam pelas laterais e pela nuca (longo e rabo continuam caindo nas costas); no capuz, a franja segue dentro da abertura. Os óculos de explorador subiram um fio e assentam sobre o cabelo com as duas lentes inteiras e a tira em volta da cabeça, sem esmagar a franja.",
+        "🎨 APARÊNCIA E DESIGN POLIDOS SEM REGREDIR: o modelo 1.0.57 (jaqueta teal, camisa creme, kit, ombros e proporções das folhas) ficou intacto — só o cabelo e o acabamento ao redor dele mudaram. Sendo honesto: é 3D procedural empurrado para as folhas; a mecha agora tem volume, direção e ponta como no desenho, mas o fio pintado das folhas ainda é mais fino que o nosso. Botões, HUD e atributos não foram tocados.",
+        "💾 NADA SE PERDE: conta, personagens, save, ★ Mestria, subclasse, atributos, equipamentos, mochila, habilidades equipadas nos botões, layout dos botões, cidades descobertas e configurações continuam exatamente como estavam.",
+        "🏷️ Confira no selo da tela de abertura: \u201cBeta · versão 1.0.58 · 02/01/2027\u201d. Se o seu APK ainda mostra versão menor, toque em ⬆ Atualizar: ele puxa esta versão sozinho, sem baixar APK de novo."
+      ],
+      news: [] },
     { version: "1.0.57", date: "02/01/2027",
       title: "🧍 Modelagem refeita pelas folhas ♂ Aero / ♀ Lyra — jaqueta teal, camisa creme e kit completo",
       fixes: [
@@ -33866,8 +33900,8 @@ three/build/three.module.js:
       if ((metal || 0) > .3) { m.clearcoat = .42; m.clearcoatRoughness = .38; }
       if (texKind === "skin") { m.sheen = .5; m.sheenRoughness = .55;
         m.sheenColor = new THREE.Color("#ffb98f"); }
-      if (texKind === "hair" || texKind === "fur") { m.sheen = .8; m.sheenRoughness = .42;
-        m.sheenColor = new THREE.Color(color).lerp(new THREE.Color("#ffffff"), .45); }
+      if (texKind === "hair" || texKind === "fur") { m.sheen = .55; m.sheenRoughness = .48;
+        m.sheenColor = new THREE.Color(color).lerp(new THREE.Color("#ffe2c4"), .3); }
       if (texKind === "cloth") { m.sheen = .65; m.sheenRoughness = .6;
         m.sheenColor = new THREE.Color(color).lerp(new THREE.Color("#ffffff"), .35); }
       if (texKind === "leaf") { m.sheen = .45; m.sheenRoughness = .5;
@@ -37322,8 +37356,12 @@ three/build/three.module.js:
                                                    : { tex: "plate", bump: .012 });
     /* 1.0.52: cabelo com luz de mecha (referencia: preto/castanho
        com reflexo azulado-quente, nunca bloco preto sem forma) */
-    var hairMat = g3Mat(shade(o.hair || "#4a3421", 10), .6, 0, { tex: "hair", noMap: true }); // 1.0.56 fosco, sem capacete brilhoso
-    var hairDark = g3Mat(shade(o.hair || "#4a3421", -6), .68, 0, { tex: "hair", noMap: true });
+    /* 1.0.58 CABELO EM TRES TONS da cor escolhida: base, luz quente
+       nas mechas do topo e sombra nas de baixo -- volume e direcao
+       sem virar capacete brilhoso nem bloco preto. */
+    var hairMat = g3Mat(shade(o.hair || "#4a3421", 8), .54, 0, { tex: "hair", noMap: true });
+    var hairDark = g3Mat(shade(o.hair || "#4a3421", -20), .64, 0, { tex: "hair", noMap: true });
+    var hairLight = g3Mat(shade(o.hair || "#4a3421", 26), .46, 0, { tex: "hair", noMap: true });
     /* METAL REAL 1.0.43: aco com peso -- reflexo controlado, desgaste
        sutil na textura, sem sujeira nem brilho de plastico. */
     /* 1.0.52: no print do William a armadura escura lia quase
@@ -39130,19 +39168,29 @@ three/build/three.module.js:
           head, .95, .6, .2).castShadow = false;
       });
     }
-    // ---------- cabelo esculpido em laminas sobrepostas ----------
-    /* CABELO 1.0.39: mecha e LAMINA achatada e larga, sobreposta
-       como escultura das referencias -- nao tubo redondo (tubo lia
-       como dreadlock/corda no close). Cada mecha nasce larga, tem
-       barriga suave no meio e afunila ate a ponta. */
+    // ---------- cabelo esculpido em mechas grossas (1.0.58) ----------
+    /* CABELO 1.0.58 (folhas Aero/Lyra): mecha GROSSA e volumosa de
+       verdade -- secao transversal domada com sulco central (le como
+       dois fios grossos), nasce estreita na raiz, enche no meio e
+       afunila ate a ponta. Acabou a lamina plana tipo telha/escama
+       das versoes anteriores. Tres tons da mesma cor (base, luz no
+       topo, sombra embaixo) dao direcao e brilho controlado sem
+       textura de fios. Silhueta por estilo: ♂ espetado varrendo p/
+       tras com franja em pontas (Aero), ♀ repartido no meio com
+       mechas emoldurando o rosto e rabo alto cheio (Lyra), longo em
+       ondas, coque enrolado, moicano em crista grossa e raspado
+       rente com linha do cabelo desenhada. */
     var style = o.hairStyle || "curto";
     function hairLock(root, mid, tip, w, mat, out, parent, thick) {
       var O = new THREE.Vector3(out[0], out[1], out[2]).normalize();
       var R = new THREE.Vector3(root[0], root[1], root[2]);
       var M = new THREE.Vector3(mid[0], mid[1], mid[2]);
       var T = new THREE.Vector3(tip[0], tip[1], tip[2]);
-      g3Patch(function (uu, vv) {
-        var t = vv, it = 1 - t;
+      var nu = 8, nv = det ? 18 : 10;
+      var pos = [], uv = [], idx = [], front = [], back = [];
+      var th2 = (thick || .006);
+      for (var j = 0; j <= nv; j++) {
+        var t = j / nv, it = 1 - t;
         var c = new THREE.Vector3()
           .addScaledVector(R, it * it).addScaledVector(M, 2 * it * t)
           .addScaledVector(T, t * t);
@@ -39151,252 +39199,394 @@ three/build/three.module.js:
           .addScaledVector(new THREE.Vector3().subVectors(T, M), 2 * t);
         var side = new THREE.Vector3().crossVectors(tan, O);
         if (side.lengthSq() < 1e-8) side.set(1, 0, 0); side.normalize();
-        /* MECHA 1.0.42: nasce larga, corpo cheio e afunila macio ate
-           uma pontinha arredondada -- mecha de escultura da referencia,
-           sem dente, sem lamina de papel. */
-        /* 1.0.48: ponta de mecha de verdade, como no modelo — corpo
-           cheio no meio e afunila ate quase um ponto (antes a ponta
-           ficava larga e a franja lia como faixa reta de capacete). */
-        var prof = (.66 + .34 * Math.sin(Math.PI * Math.min(1, .1 + t * .9))) *
-          (t > .5 ? 1 - Math.pow((t - .5) / .5, 1.65) * .88 : 1);
-        var across = (uu - .5) * w * prof;
-        var bulge = (1 - Math.pow(uu * 2 - 1, 2)) * .005 * prof;
-        return [(c.x + side.x * across + O.x * bulge) * u,
-                (c.y + side.y * across + O.y * bulge) * u,
-                (c.z + side.z * across + O.z * bulge) * u];
-      }, det ? 10 : 6, det ? 20 : 10, mat, parent || head, (thick || .005) * u);
-      /* 1.0.41: mecha nao projeta nem recebe sombra -- era a acne de
-         sombra listrando o cabelo como madeira no close. A massa do
-         cabelo e a cabeca continuam dando a sombra do personagem. */
-      var lockMesh = (parent || head).children[(parent || head).children.length - 1];
-      if (lockMesh) { lockMesh.castShadow = false; lockMesh.receiveShadow = false; }
+        var prof = (.52 + .48 * Math.min(1, t / .3)) *
+          (t > .52 ? 1 - Math.pow((t - .52) / .48, 1.7) * .95 : 1);
+        var domeH = w * .165 * Math.pow(Math.sin(Math.PI * Math.min(1, .1 + t * .9)), .8) *
+          (t > .7 ? 1 - (t - .7) / .3 * .85 : 1);
+        for (var i = 0; i <= nu; i++) {
+          var uu = i / nu, e = uu * 2 - 1;
+          var cross = Math.pow(Math.max(0, 1 - e * e), .72);
+          var groove = .1 * Math.exp(-Math.pow((uu - .5) / .15, 2));
+          var lift = domeH * cross * (1 - groove) - w * .045 * Math.pow(Math.abs(e), 3);
+          var across = e * .5 * w * prof;
+          var px = (c.x + side.x * across + O.x * lift) * u;
+          var py = (c.y + side.y * across + O.y * lift) * u;
+          var pz = (c.z + side.z * across + O.z * lift) * u;
+          front.push([px, py, pz]);
+          back.push([px - O.x * th2 * u, py - O.y * th2 * u, pz - O.z * th2 * u]);
+          pos.push(px, py, pz); uv.push(uu * 2, t * 2);
+        }
+      }
+      var off = pos.length / 3;
+      back.forEach(function (p, k) { pos.push(p[0], p[1], p[2]); uv.push(uv[k * 2], uv[k * 2 + 1]); });
+      var W = nu + 1;
+      for (var j2 = 0; j2 < nv; j2++) for (var i2 = 0; i2 < nu; i2++) {
+        var a = j2 * W + i2, b = a + 1, cc = a + W, d = cc + 1;
+        idx.push(a, b, cc, b, d, cc);
+        idx.push(off + a, off + cc, off + b, off + b, off + cc, off + d);
+      }
+      function rim(list) {
+        for (var k = 0; k < list.length - 1; k++) {
+          var a2 = list[k], b2 = list[k + 1];
+          idx.push(a2, off + a2, b2, b2, off + a2, off + b2);
+        }
+      }
+      var top = [], bot = [], lef = [], rig = [];
+      for (var i3 = 0; i3 <= nu; i3++) { top.push(i3); bot.push(nv * W + i3); }
+      for (var j3 = 0; j3 <= nv; j3++) { lef.push(j3 * W); rig.push(j3 * W + nu); }
+      rim(top); rim(bot); rim(lef); rim(rig);
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+      geo.setIndex(idx);
+      geo.computeVertexNormals();
+      var lockMesh = g3Mesh(geo, g3SideMat(mat), 0, 0, 0, parent || head);
+      lockMesh.castShadow = false; lockMesh.receiveShadow = false;
+      return lockMesh;
     }
     function hairCap(rad, yBase, frontLift) {
-      /* CABELO 1.0.40: massa com volume da referencia (cabelo cheio,
-         nao capacete colado) e sulcos diagonais de mecha; a borda
-         da massa some sob as mechas -- franja, laterais e nuca sao
-         mechas sobrepostas, nunca a borda reta da massa aparecendo. */
-      g3Sculpt(P([[yBase, rad * 1.04, rad * 1.08, 0, -.007],
-                  [yBase + .052, rad * 1.08, rad * 1.12, 0, -.009],
-                  [yBase + .1, rad * 1.0, rad * 1.05, 0, -.011],
-                  [yBase + .15, rad * .74, rad * .82, 0, -.013]]),
-        hairMat, head, { detail: det, capT: .034 * u,
+      /* Massa sob as mechas: volume cheio, sulcos suaves seguindo o
+         fluxo (nada de listra de madeira) e linha do cabelo com
+         entradas nas temporas -- a borda some sob franja/laterais. */
+      g3Sculpt(P([[yBase, rad * 1.03, rad * 1.07, 0, -.007],
+                  [yBase + .052, rad * 1.07, rad * 1.11, 0, -.009],
+                  [yBase + .1, rad * .99, rad * 1.04, 0, -.011],
+                  [yBase + .15, rad * .73, rad * .81, 0, -.013]]),
+        hairMat, head, { detail: det, capT: .036 * u,
           disp: function (th, y) {
             var yy = y / u;
-            var d = Math.sin(th * 26 + yy * 14) * .0014 * u +
-                    Math.sin(th * 13 - yy * 9) * .0012 * u +
-                    Math.sin(th * 5 + 1.2) * .0016 * u * g3G(yy - yBase - .06, .09);
-            d -= g3G(th, .95) * g3G(yy - yBase - .02, .075) * frontLift * u;
-            d -= g3G(th, .7) * Math.max(0, .16 - yy) * .16 * u;
+            var d = Math.sin(th * 21 + yy * 24) * .0008 * u +
+                    Math.sin(th * 8 - yy * 11) * .0011 * u +
+                    g3G(g3AngD(th, Math.PI), 1.1) * g3G(yy - yBase - .05, .1) * .006 * u;
+            d -= g3G(th, .92) * g3G(yy - yBase - .02, .075) * frontLift * u;
+            d -= g3G(th, .68) * Math.max(0, .16 - yy) * .15 * u;
+            [-1, 1].forEach(function (sd) { // entradas nas temporas
+              d -= g3G(g3AngD(th, sd * .86), .3) * g3G(yy - yBase - .045, .05) * .012 * u;
+            });
             return d;
           } });
     }
+    var pulledBack = style === "rabo" || style === "coque";
     if (!o.hood && !o.hat && !o.helmet && !o.closedHelm) {
       if (style === "raspado") {
-        hairCap(fem ? .09 : .094, .1, .01);
+        /* Raspado rente: massa colada com linha do cabelo e degrade
+           na nuca/laterais -- le como cabelo de verdade, nao touca. */
+        hairCap(fem ? .09 : .094, .104, .012);
+        for (var rf = 0; rf < (lite ? 5 : 7); rf++) {
+          var rT = rf / ((lite ? 5 : 7) - 1) - .5;
+          hairLock([rT * .1, .238 - Math.abs(rT) * .02, .07],
+                   [rT * .14, .205 - Math.abs(rT) * .018, .096],
+                   [rT * .152 + .012, .172 - Math.abs(rT) * .03, .098],
+                   .05, rf % 2 ? hairDark : hairMat, [rT * .5, .35, 1], head, .004);
+        }
       } else {
-        hairCap(fem ? .098 : .102, fem ? .098 : .112, fem ? .034 : .042);
+        hairCap(fem ? .097 : .101, fem ? .1 : .11, fem ? .03 : .04);
         if (style !== "moicano") {
-          /* FRANJA 1.0.40: mechas finas em 3 camadas varrendo na
-             diagonal como na referencia -- camada de tras escura e
-             mais longa, meio, e frente com pontas irregulares perto
-             da sobrancelha. Sem faixa reta de capacete. */
-          var frLayers = lite ? [2] : [1, 2]; // 2 camadas lisas, sem escama (1.0.41)
-          /* FRANJA 1.0.42: mechas mais estreitas e numerosas varrendo
-             na diagonal, pontas em alturas bem variadas com triangulos
-             de testa entre elas, como na referencia -- sem faixa reta. */
-          frLayers.forEach(function (layer) {
-            /* 1.0.52: franja da referencia — mechas LARGAS em espiga,
-               varrendo na diagonal, pontas em alturas bem diferentes
-               com testa aparecendo entre elas (antes: fileira de
-               mechas finas com ponta na mesma altura = faixa reta). */
-            var frN = lite ? 6 : fem ? 9 : 8; // 1.0.56 franja em mechas largas varrendo, como nas folhas
+          /* ---------- FRANJA ---------- */
+          if (pulledBack || style === "longo") {
+            /* Repartido no meio (Lyra): mechas varrem do centro para
+               os lados, pontas na altura da sobrancelha nas temporas,
+               e a mecha que emoldura o rosto desce ate a mandibula. */
+            [-1, 1].forEach(function (sd) {
+              for (var k = 0; k < (lite ? 2 : 3); k++)
+                hairLock([sd * (.008 + k * .032), .28 - k * .007, .05 - k * .004],
+                         [sd * (.046 + k * .034), .24 - k * .004, .097 - k * .006],
+                         [sd * (.08 + k * .027), .172 - k * .018, .1 - k * .013],
+                         .064, k === 1 ? hairLight : hairMat,
+                         [sd * .35, .3, 1], head, .008);
+              hairLock([sd * .074, .244, .056], [sd * .106, .152, .058],
+                       [sd * .098, style === "longo" ? -.07 : .012, .048],
+                       .04, hairMat, [sd * .6, .1, .8], head, .006);
+              if (det) hairLock([sd * .062, .2, .07], [sd * .09, .1, .062],
+                [sd * .086, .028, .052], .02, hairDark, [sd * .5, 0, .85], head, .0035);
+            });
+          } else if (fem) { // curto ♀: franja reta em pontas grossas (bob)
+            var bfN = lite ? 5 : 7;
+            for (var bf = 0; bf < bfN; bf++) {
+              var bT = bf / (bfN - 1) - .5, bHash = ((bf * 37) % 5) / 4;
+              hairLock([bT * .1, .272 - Math.abs(bT) * .026, .052],
+                       [bT * .142, .232, .1],
+                       [bT * .156 + .008, .152 + bHash * .026 - Math.abs(bT) * .012,
+                        .104 - Math.abs(bT) * .02],
+                       .07, bf % 3 === 1 ? hairLight : hairMat,
+                       [bT * .5, .3, 1], head, .009);
+            }
+          } else { // curto ♂ Aero: franja em pontas varrendo p/ o lado
+            var frN = lite ? 5 : 7;
             for (var fr = 0; fr < frN; fr++) {
               var frT = fr / (frN - 1) - .5;
-              var hash = ((fr * 53 + layer * 31) % 9) / 8;
-              var fx2 = frT * (fem ? .15 : .156) + (layer - 1) * .007;
-              var sweep = (fem ? .03 : .055) * (.3 + layer * .35);
-              var tipY = (fem ? .156 : .148) + hash * .048 -
-                Math.abs(frT) * .01 + (2 - layer) * .014 -
-                frT * (fem ? .03 : .05);
-              hairLock([fx2 * .62, .272 - Math.abs(frT) * .03 + (2 - layer) * .008,
-                        .056 - (2 - layer) * .009],
-                       [fx2 * .92 + sweep * .45, .232 - Math.abs(frT) * .012,
-                        .102 - (2 - layer) * .008],
-                       [fx2 + sweep, tipY, .106 - Math.abs(frT) * .018 - (2 - layer) * .007],
-                       (fem ? .066 : .074) - layer * .003,
-                       (fr + layer) % 2 ? hairDark : hairMat,
-                       [frT * .5, .3, 1], head, .013);
+              var hash = ((fr * 53) % 7) / 6;
+              var fx2 = frT * .15;
+              hairLock([fx2 * .6, .276 - Math.abs(frT) * .028, .05],
+                       [fx2 * .94 + .014, .236 - Math.abs(frT) * .01, .101],
+                       [fx2 + .034, .158 + hash * .04 - Math.abs(frT) * .014,
+                        .108 - Math.abs(frT) * .022],
+                       .072, fr % 3 === 1 ? hairLight : hairMat,
+                       [frT * .5, .32, 1], head, .01);
             }
-          });
+            /* Espetos da frente do Aero: pontas subindo sobre a testa,
+               por tras dos oculos -- assinatura da folha. */
+            for (var fs = 0; fs < 2; fs++) {
+              var fsx = (fs - .5) * .07;
+              hairLock([fsx * .7, .266, .058], [fsx + .008, .324, .06],
+                       [fsx + .03, .296, .104],
+                       .05, fs === 1 ? hairLight : hairMat, [fsx * 4, .8, .55], head, .009);
+            }
+          }
+          /* ---------- LATERAIS ---------- */
           [-1, 1].forEach(function (sd) {
-            /* LATERAIS 1.0.40: mechas finas sobrepostas cobrindo a
-               lateral da cabeca e o topo da orelha, pontas em
-               alturas diferentes ate a mandibula/pescoco. */
-            for (var sl = 0; sl < (lite ? 3 : 5); sl++) { // 1.0.56 lateral larga e curta, sem fio de vassoura
-              var wave = ((sl * 37) % 5 - 2) * .0035;
-              var tipY2 = fem ? (style === "rabo" || style === "coque" ? .072 - (sl % 3) * .012 : .01 - (sl % 3) * .016) : .112 + (sl % 3) * .014 - sl * .003; // lateral curta das folhas
-              hairLock([sd * (.062 + sl * .009), .256 - sl * .01, .056 - sl * .03],
-                       [sd * .122, .188 - sl * .009, .05 - sl * .031],
-                       [sd * (.112 + wave), tipY2, .044 - sl * .032],
-                       .056, sl % 2 ? hairDark : hairMat, [sd, .18, .3], head, .0095);
+            if (pulledBack) { // laterais puxadas p/ o amarrador
+              for (var pk = 0; pk < (lite ? 2 : 3); pk++)
+                hairLock([sd * (.066 + pk * .008), .258 - pk * .012, .042 - pk * .04],
+                         [sd * .108, .202 - pk * .014, .008 - pk * .038],
+                         [sd * .05, .252, -.08],
+                         .04, pk === 1 ? hairLight : hairMat,
+                         [sd, .25, -.1], head, .007);
+            } else if (style === "longo") { // ondas caindo nos ombros
+              for (var lk = 0; lk < (lite ? 2 : 3); lk++)
+                hairLock([sd * (.07 + lk * .01), .252 - lk * .012, .04 - lk * .038],
+                         [sd * (.122 + (lk % 2) * .008), .1 - lk * .02, .03 - lk * .036],
+                         [sd * .108, -.14 - lk * .05, .012 - lk * .034],
+                         .06, lk === 1 ? hairLight : hairMat,
+                         [sd, .1, .25], head, .007);
+            } else if (fem) { // bob: lateral cheia ate a mandibula
+              for (var bk = 0; bk < (lite ? 2 : 3); bk++)
+                hairLock([sd * (.068 + bk * .01), .254 - bk * .012, .042 - bk * .04],
+                         [sd * .124, .156 - bk * .01, .032 - bk * .038],
+                         [sd * .112, .008 - bk * .014, .02 - bk * .036],
+                         .062, bk === 1 ? hairLight : hairMat,
+                         [sd, .15, .3], head, .008);
+            } else { // ♂ curto: lateral curta e afunilada, orelha livre
+              for (var sl = 0; sl < (lite ? 3 : 4); sl++)
+                hairLock([sd * (.064 + sl * .01), .256 - sl * .011, .048 - sl * .036],
+                         [sd * .12, .192 - sl * .01, .04 - sl * .036],
+                         [sd * .109, .108 + (sl % 2) * .016 - sl * .004, .034 - sl * .037],
+                         .06, sl === 1 ? hairLight : hairMat,
+                         [sd, .2, .3], head, .008);
+              hairLock([sd * .088, .152, .042], [sd * .095, .102, .044],
+                [sd * .091, .056, .041], .02, hairMat, [sd, 0, .45], head, .004); // costeletas
             }
-            hairLock([sd * .072, .246, .072], [sd * .122, .17, .068],
-              [sd * .112, fem ? .04 : .09, .054], .034,
-              hairMat, [sd, .15, .55], head, .006); // mecha da tempora
-            if (!fem) hairLock([sd * .09, .15, .044], [sd * .096, .1, .046],
-              [sd * .092, .055, .043], .018, hairMat, [sd, 0, .4], head, .005); // costeletas
           });
-          if (fem && style === "curto") [-1, 1].forEach(function (sd) { // bob
+          if (fem && style === "curto") [-1, 1].forEach(function (sd) { // volume do bob
             g3Sculpt(P([[ -.1,.026,.048,sd * .078,.002],[-.02,.031,.055,sd * .083,0],
                         [.06,.03,.053,sd * .081,-.002],[.12,.023,.044,sd * .074,-.004]]),
-              hairMat, head, { detail: det, capB: -.02 * u,
-                disp: function (th) { return Math.sin(th * 15) * .0022 * u; } });
+              hairDark, head, { detail: det, capB: -.02 * u,
+                disp: function (th) { return Math.sin(th * 13) * .0018 * u; } });
           });
-          /* TOPO 1.0.40: volume espetado da referencia -- mechas
-             finas subindo e varrendo p/ tras e p/ os lados, pontas
-             livres em alturas diferentes. */
-          /* TOPO 1.0.42: volume varrido p/ tras e contido, mechas
-             largas deitando sobre a massa -- sem espeto atras. */
-          var topN = lite ? 6 : 9; // 1.0.56 topo deitado p/ tras, volume das folhas sem espeto
-          for (var sp = 0; sp < topN; sp++) {
-            var sT = sp / (topN - 1) - .5, sx0 = sT * .128;
-            var lift = ((sp * 29) % 5) * .004;
-            hairLock([sx0 * .56, .252, .058],
-                     [sx0 * 1.04, (fem ? .312 : .332) + lift - Math.abs(sT) * .026, -.004],
-                     [sx0 * 1.42, (fem ? .27 : .284) - Math.abs(sT) * .034, -.114],
-                     .06, sp % 2 ? hairDark : hairMat, [sT * .7, 1, -.1], head, .0095);
+          /* ---------- TOPO ---------- */
+          if (pulledBack) { // coroa lisa puxada p/ tras ate o amarrador
+            var tpN = lite ? 5 : 7;
+            for (var tp = 0; tp < tpN; tp++) {
+              var tpT = tp / (tpN - 1) - .5, tpx = tpT * .11;
+              hairLock([tpx * .58, .274 - Math.abs(tpT) * .014, .048],
+                       [tpx * .9, .302 - Math.abs(tpT) * .024, -.022],
+                       [tpx * .36, .27, -.09],
+                       .054, tp % 3 === 1 ? hairLight : hairMat,
+                       [tpT * .7, 1, -.15], head, .008);
+            }
+          } else {
+            /* Topo com volume: ♂ espetado p/ tras (Aero), ♀/longo
+               varrido com repartido. Duas camadas: sombra embaixo,
+               luz por cima -- direcao legivel de longe. */
+            var topN = lite ? 5 : 7;
+            for (var sp = 0; sp < topN; sp++) {
+              var sT = sp / (topN - 1) - .5, sx0 = sT * .132;
+              var lift = ((sp * 29) % 5) * .005;
+              hairLock([sx0 * .54, .256, .05],
+                       [sx0 * 1.04, (fem ? .31 : .322) + lift - Math.abs(sT) * .05, -.006],
+                       [sx0 * 1.38, (fem ? .272 : .288) - Math.abs(sT) * .038, -.118],
+                       .07, sp % 2 ? hairDark : hairMat, [sT * .7, 1, -.1], head, .009);
+            }
+            for (var sp2 = 0; sp2 < (lite ? 0 : 5); sp2++) {
+              var sT2 = sp2 / 4 - .5, sx2 = sT2 * .108;
+              hairLock([sx2 * .5, .264, .056],
+                       [sx2 * 1.02, (fem ? .318 : .332) - Math.abs(sT2) * .042 +
+                          ((sp2 * 17) % 3) * .004, .002],
+                       [sx2 * 1.4, (fem ? .282 : .298) - Math.abs(sT2) * .034, -.114],
+                       .062, sp2 % 2 ? hairLight : hairMat, [sT2 * .7, 1, -.06], head, .008);
+            }
           }
-          if (!fem && style === "curto") for (var spk = 0; spk < 5; spk++) {
-            var skT = spk / 4 - .5;
-            hairLock([skT * .07, .27, .03 - Math.abs(skT) * .03],
-                     [skT * .11, .365 - Math.abs(skT) * .05, -.03],
-                     [skT * .15, .31 - Math.abs(skT) * .04, -.115],
-                     .052, spk % 2 ? hairDark : hairMat, [skT * .6, 1, -.15], head, .009);
-          }
-          for (var sp2 = 0; sp2 < (lite ? 0 : 6); sp2++) {
-            var sT2 = sp2 / 7 - .5, sx2 = sT2 * .104;
-            hairLock([sx2 * .48, .26, .064],
-                     [sx2 * 1.0, (fem ? .318 : .338) - Math.abs(sT2) * .024 + ((sp2 * 17) % 3) * .003, .004],
-                     [sx2 * 1.38, (fem ? .278 : .292) - Math.abs(sT2) * .03, -.112],
-                     .054, sp2 % 2 ? hairMat : hairDark, [sT2 * .7, 1, -.06], head, .009);
-          }
-          for (var cb = 0; cb < (lite ? 5 : 9); cb++) {
-            var cT = cb / ((lite ? 5 : 9) - 1) - .5, cx2 = cT * .126;
-            hairLock([cx2 * .55, .276 - Math.abs(cT) * .02, -.018],
-                     [cx2 * 1.02, .238 - Math.abs(cT) * .024, -.128],
-                     [cx2 * 1.06, .128 - Math.abs(cT) * .03 +
-                        ((cb * 19) % 3) * .012, -.146],
-                     .046, cb % 2 ? hairDark : hairMat, [cT * .5, .55, -1], head, .0058);
-          }
-          /* NUCA 1.0.40: mechas descendo das costas da cabeca ate
-             cobrir a nuca e o comeco do pescoco, pontas irregulares
-             sobrepostas em 2 camadas -- acabou a nuca exposta e a
-             borda reta de capacete do print reprovado. */
-          var nbN = lite ? 6 : 10;
-          for (var nb = 0; nb < nbN; nb++) {
-            var nT = nb / (nbN - 1) - .5, nx = nT * .138;
-            var nHash = ((nb * 41) % 5) / 4;
-            hairLock([nx * .74, .258 - Math.abs(nT) * .03, -.082],
-                     [nx * 1.04, .158 - Math.abs(nT) * .02, -.136],
-                     [nx * .94, (fem ? -.012 : .014) + nHash * .026 -
-                        Math.abs(nT) * .018, -.112],
-                     .052, nb % 2 ? hairDark : hairMat, [nT * .6, .15, -1], head, .007);
-          }
-          for (var nb2 = 0; nb2 < (lite ? 0 : 8); nb2++) {
-            var nT2 = nb2 / 7 - .5, nx2 = nT2 * .12;
-            hairLock([nx2 * .68, .27 - Math.abs(nT2) * .026, -.074],
-                     [nx2 * 1.04, .176 - Math.abs(nT2) * .018, -.144],
-                     [nx2 * .92, .024 + ((nb2 * 23) % 4) * .015 -
-                        Math.abs(nT2) * .022, -.124],
-                     .038, nb2 % 2 ? hairMat : hairDark, [nT2 * .6, .2, -1], head, .005);
+          /* ---------- COSTAS / NUCA ---------- */
+          if (pulledBack) { // nuca subindo p/ o amarrador + fios soltos
+            var npN = lite ? 5 : 7;
+            for (var np = 0; np < npN; np++) {
+              var npT = np / (npN - 1) - .5, npx = npT * .13;
+              hairLock([npx * .92, .132 - Math.abs(npT) * .02, -.122],
+                       [npx * 1.04, .2 - Math.abs(npT) * .016, -.136],
+                       [npx * .38, .266, -.09],
+                       .056, np % 3 === 1 ? hairLight : hairMat,
+                       [npT * .6, .2, -1], head, .007);
+            }
+            if (det) for (var nw = 0; nw < 4; nw++) {
+              var nwT = nw / 3 - .5;
+              hairLock([nwT * .09, .12, -.118], [nwT * .1, .07, -.122],
+                       [nwT * .096, .026, -.108], .022, hairDark,
+                       [nwT * .5, 0, -1], head, .0035);
+            }
+          } else if (style !== "longo") {
+            /* Nuca em camadas afunilando: ♂ curta acima da gola,
+               ♀ bob ate a mandibula atras. Pontas irregulares. */
+            var nbN = lite ? 6 : 8;
+            for (var nb = 0; nb < nbN; nb++) {
+              var nT = nb / (nbN - 1) - .5, nx = nT * .134;
+              var nHash = ((nb * 41) % 5) / 4;
+              hairLock([nx * .72, .262 - Math.abs(nT) * .028, -.078],
+                       [nx * 1.05, .17 - Math.abs(nT) * .02, -.134],
+                       [nx * .95, (fem ? -.006 : .052) + nHash * .03 -
+                          Math.abs(nT) * .016, -.11],
+                       .058, nb % 3 === 1 ? hairLight : hairMat,
+                       [nT * .6, .18, -1], head, .008);
+            }
+            for (var nb2 = 0; nb2 < (lite ? 0 : 6); nb2++) {
+              var nT2 = nb2 / 5 - .5, nx2 = nT2 * .116;
+              hairLock([nx2 * .68, .272 - Math.abs(nT2) * .024, -.07],
+                       [nx2 * 1.05, .188 - Math.abs(nT2) * .018, -.142],
+                       [nx2 * .93, (fem ? .014 : .068) + ((nb2 * 23) % 4) * .014 -
+                          Math.abs(nT2) * .02, -.122],
+                       .046, nb2 % 2 ? hairDark : hairMat,
+                       [nT2 * .6, .22, -1], head, .006);
+            }
           }
         }
-        if (style === "longo") { /* longo: laminas em S sobre miolo
-          estreito, pontas em alturas diferentes, movimento no passo */
+        if (style === "longo") { /* longo: ondas grossas em S sobre
+          miolo estreito, pontas em alturas diferentes, balanco */
           hairSway = new THREE.Group();
           hairSway.position.set(0, .18 * u, -.07 * u); head.add(hairSway);
-          g3Sculpt(P([[ -.58,.041,.026,0,-.026],[-.44,.059,.033,0,-.024],
-                      [-.26,.067,.037,0,-.018],[-.1,.069,.04,0,-.009],[-.01,.063,.039,0,.002]]),
+          g3Sculpt(P([[ -.58,.038,.024,0,-.026],[-.44,.055,.031,0,-.024],
+                      [-.26,.063,.035,0,-.018],[-.1,.065,.038,0,-.009],[-.01,.059,.037,0,.002]]),
             hairDark, hairSway, { detail: det, capB: -.03 * u,
               disp: function (th, y) {
-                return Math.sin(th * 21 + y * 11) * .0042 * u +
-                       Math.sin(th * 9 - y * 6) * .0028 * u;
+                return Math.sin(th * 17 + y * 9) * .0036 * u +
+                       Math.sin(th * 7 - y * 5) * .0024 * u;
               } });
-          var strandN = lite ? 8 : 14;
+          var strandN = lite ? 8 : 13;
           for (var lw = 0; lw < strandN; lw++) {
-            var lt2 = lw / (strandN - 1) - .5, lx2 = lt2 * .15;
-            var sway2 = ((lw % 3) - 1) * .02 + lt2 * .03;
+            var lt2 = lw / (strandN - 1) - .5, lx2 = lt2 * .148;
+            var sway2 = ((lw % 3) - 1) * .022 + lt2 * .03;
             var len2 = .52 + ((lw * 47) % 5) * .046 - Math.abs(lt2) * .08;
             hairLock([lx2 * .7, -.008, -.006 - Math.abs(lt2) * .02],
-                     [lx2 + sway2, -len2 * .5, -.052 - (lw % 3) * .013],
-                     [lx2 + sway2 * .3, -len2, -.03 - (lw % 2) * .012],
-                     .042, lw % 2 ? hairDark : hairMat, [lt2 * .5, .1, -1], hairSway, .0056);
+                     [lx2 + sway2, -len2 * .5, -.054 - (lw % 3) * .013],
+                     [lx2 + sway2 * .3, -len2, -.032 - (lw % 2) * .012],
+                     .056, lw % 3 === 1 ? hairLight : lw % 2 ? hairDark : hairMat,
+                     [lt2 * .5, .1, -1], hairSway, .007);
           }
-          [-1, 1].forEach(function (sd) { // laminas da frente nos ombros
-            for (var lf = 0; lf < (lite ? 2 : 4); lf++) {
-              var fw = (lf % 2 ? 1 : -1) * .009;
-              hairLock([sd * (.064 + lf * .01), .196, .032 - lf * .021],
-                       [sd * (.108 + fw + lf * .003), -.05 - lf * .028, .04 - lf * .023],
-                       [sd * (.09 + fw * .4 + lf * .004), -.4 - lf * .05, .028 - lf * .021],
-                       .018, lf % 2 ? hairDark : hairMat, [sd * .45, .05, 1], head, .004);
+          [-1, 1].forEach(function (sd) { // ondas da frente nos ombros
+            for (var lf = 0; lf < (lite ? 2 : 3); lf++) {
+              var fw = (lf % 2 ? 1 : -1) * .01;
+              hairLock([sd * (.066 + lf * .012), .2, .034 - lf * .024],
+                       [sd * (.112 + fw + lf * .004), -.04 - lf * .03, .042 - lf * .026],
+                       [sd * (.094 + fw * .4 + lf * .005), -.38 - lf * .055, .03 - lf * .024],
+                       .042, lf === 1 ? hairLight : hairMat,
+                       [sd * .45, .05, 1], head, .006);
             }
           });
         } else if (style === "rabo") {
+          /* Rabo alto e CHEIO da Lyra: nasce alto, abre em volume,
+             cai em onda grossa ate o meio das costas. */
           hairSway = new THREE.Group();
-          hairSway.position.set(0, .255 * u, -.07 * u); head.add(hairSway);
-          for (var pw = 0; pw < (lite ? 4 : 7); pw++) {
-            var pT = pw / ((lite ? 4 : 7) - 1) - .5, px2 = pT * .082;
-            hairLock([px2 * .35, .02, -.008],
-                     [px2 + .014, -.2, -.13],
-                     [px2 * .55, -.46 - ((pw * 31) % 3) * .03, -.1],
-                     .062, pw % 2 ? hairDark : hairMat, [pT * .6, .1, -1], hairSway, .009); // rabo alto e cheio da Lyra
+          hairSway.position.set(0, .268 * u, -.082 * u); head.add(hairSway);
+          g3Sculpt(P([[ -.52,.03,.026,.012,-.05],[-.38,.048,.04,.008,-.062],
+                      [-.22,.056,.047,.002,-.058],[-.08,.052,.045,0,-.04],
+                      [.01,.04,.036,0,-.012]]),
+            hairDark, hairSway, { detail: det, capB: -.035 * u,
+              disp: function (th, y) {
+                return Math.sin(th * 15 + y * 10) * .0034 * u;
+              } });
+          var pwN = lite ? 6 : 9;
+          for (var pw = 0; pw < pwN; pw++) {
+            var pT = pw / (pwN - 1) - .5, px2 = pT * .096;
+            var wave = ((pw % 3) - 1) * .018;
+            hairLock([px2 * .32, .018, -.01],
+                     [px2 + wave + .012, -.21, -.145 - Math.abs(pT) * .02],
+                     [px2 * .58 + wave * .4, -.5 - ((pw * 31) % 3) * .035, -.108],
+                     .074, pw % 3 === 1 ? hairLight : pw % 2 ? hairDark : hairMat,
+                     [pT * .6, .12, -1], hairSway, .009);
           }
-          g3Ball(.03 * u, accentMat, 0, -.005 * u, -.005 * u, hairSway);
+          g3Ball(.032 * u, accentMat, 0, -.002 * u, -.006 * u, hairSway, 1.05, .82, 1.05);
           if (det) [-1, 1].forEach(function (sd) { // fios soltos no rosto
             hairLock([sd * .07, .17, .045], [sd * .088, .08, .04],
-              [sd * .084, .0, .03], .018, hairDark, [sd * .5, 0, .8], head, .0035);
+              [sd * .084, .0, .03], .02, hairDark, [sd * .5, 0, .8], head, .0035);
           });
         } else if (style === "coque") {
-          g3Sculpt(P([[.222,.036,.038,0,-.053],[.264,.049,.051,0,-.056],[.306,.034,.036,0,-.054]]),
-            hairMat, head, { detail: det, capT: .018 * u,
-              disp: function (th, y) { return Math.sin(th * 13 + y * 22) * .0026 * u; } });
+          /* Coque enrolado: massa com mechas girando ao redor e
+             presilha -- nao uma bola lisa. */
+          g3Sculpt(P([[.228,.038,.04,0,-.06],[.272,.052,.054,0,-.063],[.316,.036,.038,0,-.06]]),
+            hairMat, head, { detail: det, capT: .02 * u,
+              disp: function (th, y) { return Math.sin(th * 11 + y * 26) * .0024 * u; } });
+          for (var ck = 0; ck < (lite ? 3 : 5); ck++) {
+            var ca = ck / (lite ? 3 : 5) * Math.PI * 2;
+            hairLock([Math.sin(ca) * .042, .238, -.06 + Math.cos(ca) * .044],
+                     [Math.sin(ca + .9) * .056, .286, -.062 + Math.cos(ca + .9) * .056],
+                     [Math.sin(ca + 1.9) * .03, .322, -.06 + Math.cos(ca + 1.9) * .032],
+                     .04, ck % 2 ? hairLight : hairDark,
+                     [Math.sin(ca), .5, Math.cos(ca)], head, .006);
+          }
+          g3Ball(.02 * u, accentMat, .038 * u, .252 * u, -.096 * u, head).castShadow = false;
           if (det) [-1, 1].forEach(function (sd) {
             hairLock([sd * .068, .16, .05], [sd * .086, .04, .042],
-              [sd * .082, .01, .032], .018, hairDark, [sd * .5, 0, .8], head, .0035);
+              [sd * .082, .01, .032], .02, hairDark, [sd * .5, 0, .8], head, .0035);
           });
         } else if (style === "moicano") {
-          for (var mi = 0; mi < 7; mi++)
-            hairLock([0, .238, .082 - mi * .028],
-                     [0, .338 - Math.abs(mi - 3) * .013, .07 - mi * .028],
-                     [0, .252, .04 - mi * .028],
-                     .03, mi % 2 ? hairDark : hairMat, [0, .4, 1], head, .007);
+          /* Crista grossa em pontas sobre laterais raspadas. */
+          for (var mi = 0; mi < (lite ? 6 : 8); mi++) {
+            var mz = .088 - mi * .027, mH = .362 - Math.abs(mi - 3.5) * .016;
+            hairLock([0, .24, mz], [(mi % 2 ? .008 : -.008), mH, mz - .012],
+                     [0, .262, mz - .042],
+                     .052, mi % 3 === 1 ? hairLight : hairMat, [0, .45, 1], head, .009);
+          }
+          [-1, 1].forEach(function (sd) { // faixa raspada das laterais
+            hairLock([sd * .07, .24, .05], [sd * .114, .18, .01],
+                     [sd * .104, .1, -.03], .07, hairDark, [sd, .2, .2], head, .004);
+          });
         }
       }
     }
-    if ((o.hood || o.closedHelm) && style !== "raspado") {
-      // cabelo escolhido aparece escapando: franja na testa (capuz) e
-      // laminas longas nas costas/ombros (longo, rabo, coque)
+    if ((o.hood || o.helmet || o.closedHelm) && style !== "raspado") {
+      /* Cabelo escolhido ESCAPA da peca da cabeca, sem enterrar:
+         franja na testa (capuz), mechas sob a borda do capacete e
+         laminas longas nas costas/ombros (longo, rabo, coque). */
       if (o.hood && style !== "moicano")
         for (var hf = 0; hf < 5; hf++) {
           var hfx = (-.04 + hf * .02);
-          hairLock([hfx * .8, .24, .048], [hfx, .212, .082],
-            [hfx + (hf - 2) * .004, .162 - (hf % 2) * .012, .09],
-            .034, hf % 2 ? hairDark : hairMat, [0, .2, 1], head, .005);
+          hairLock([hfx * .8, .242, .05], [hfx, .214, .084],
+            [hfx + (hf - 2) * .005, .16 - (hf % 2) * .014, .092],
+            .04, hf % 2 ? hairDark : hairMat, [0, .2, 1], head, .006);
         }
+      if (o.helmet && !o.hood) {
+        for (var he = 0; he < (lite ? 3 : 5); he++) { // franja sob a faixa
+          var hex = (he / ((lite ? 3 : 5) - 1) - .5) * .11;
+          hairLock([hex * .85, .178, .086], [hex, .158, .098],
+                   [hex + .008, .136 - (he % 2) * .01, .098],
+                   .038, he % 2 ? hairDark : hairMat, [hex * 3, .15, 1], head, .006);
+        }
+        [-1, 1].forEach(function (sd) { // laterais/nuca sob a borda
+          for (var hs = 0; hs < (lite ? 2 : 3); hs++)
+            hairLock([sd * (.096 + hs * .004), .1 - hs * .01, .03 - hs * .055],
+                     [sd * .112, .03 - hs * .012, .022 - hs * .055],
+                     [sd * .104, (style === "longo" ? -.16 : -.03) - hs * .02,
+                      .012 - hs * .052],
+                     .046, hs % 2 ? hairDark : hairMat, [sd, .1, .3], head, .006);
+        });
+        for (var hn = 0; hn < (lite ? 3 : 5); hn++) { // nuca sob o elmo
+          var hnT = hn / ((lite ? 3 : 5) - 1) - .5;
+          hairLock([hnT * .11, .09, -.1], [hnT * .118, .02, -.116],
+                   [hnT * .108, style === "longo" ? -.2 : -.045 - (hn % 2) * .016, -.102],
+                   .05, hn % 2 ? hairDark : hairMat, [hnT * .6, .1, -1], head, .006);
+        }
+      }
       if (style === "longo" || style === "rabo") [-1, 1].forEach(function (sd) {
         for (var hl = 0; hl < 2; hl++)
-          hairLock([sd * (.075 + hl * .014), .06, -.02 - hl * .03],
-                   [sd * (.1 + hl * .012), -.16, -.03 - hl * .03],
-                   [sd * (.096 + hl * .01), style === "rabo" ? -.42 : -.38, -.02 - hl * .028],
-                   .032, hl ? hairDark : hairMat, [sd * .5, .05, .6]);
+          hairLock([sd * (.078 + hl * .016), .06, -.02 - hl * .032],
+                   [sd * (.104 + hl * .013), -.16, -.03 - hl * .032],
+                   [sd * (.1 + hl * .011), style === "rabo" ? -.44 : -.4, -.02 - hl * .03],
+                   .044, hl ? hairDark : hairMat, [sd * .5, .05, .6], head, .007);
       });
       if (style === "coque")
-        g3Ball(.04 * u, hairMat, 0, .264 * u, -.082 * u, head, 1, .92, 1);
+        g3Ball(.042 * u, hairMat, 0, .27 * u, -.088 * u, head, 1, .92, 1);
       if (style === "moicano" && o.hood)
         for (var hm = 0; hm < 4; hm++)
-          hairLock([0, .258, .05 - hm * .035], [0, .326, .042 - hm * .035],
-            [0, .264, .012 - hm * .035], .026, hairMat, [0, .4, 1], head, .006);
+          hairLock([0, .26, .052 - hm * .037], [0, .332, .044 - hm * .037],
+            [0, .268, .012 - hm * .037], .034, hairMat, [0, .45, 1], head, .007);
     }
     if (o.hood) { // capuz esculpido com abertura do rosto e gola em camadas
       var hoodMat = g3SideMat(o.hoodColor
@@ -39596,25 +39786,25 @@ three/build/three.module.js:
         for (var gi2 = 0; gi2 <= 20; gi2++) {
           var ga = gi2 / 20 * Math.PI * 2;
           gpts.push([sd * .04 * u + Math.cos(ga) * .03 * u,
-                     .218 * u + Math.sin(ga) * .03 * u,
-                     (.104 - Math.abs(Math.cos(ga)) * .006) * u]);
+                     (.228 + Math.sin(ga) * .03) * u,
+                     (.112 - Math.abs(Math.cos(ga)) * .006) * u]);
         }
         g3Tube(gpts, .0095 * u, .0095 * u, gogFrame, head, { tub: 40, rad: 7 });
-        g3Ball(.0255 * u, g3Mat("#6fb6cf", .12, .3), sd * .04 * u, .218 * u,
-          .1 * u, head, 1, 1, .4);
-        g3Ball(.008 * u, g3Mat("#dff4ff", .1), sd * .032 * u, .23 * u,
-          .112 * u, head, 1, 1, .4).castShadow = false; // brilho da lente
-        g3Tube([[sd * .068 * u, .218 * u, .098 * u],
-                [sd * .104 * u, .21 * u, .04 * u],
-                [sd * .108 * u, .202 * u, -.045 * u],
-                [sd * .07 * u, .198 * u, -.1 * u]],
+        g3Ball(.0255 * u, g3Mat("#6fb6cf", .12, .3), sd * .04 * u, .228 * u,
+          .108 * u, head, 1, 1, .4);
+        g3Ball(.008 * u, g3Mat("#dff4ff", .1), sd * .032 * u, .24 * u,
+          .12 * u, head, 1, 1, .4).castShadow = false; // brilho da lente
+        g3Tube([[sd * .068 * u, .228 * u, .106 * u],
+                [sd * .114 * u, .22 * u, .04 * u],
+                [sd * .118 * u, .212 * u, -.045 * u],
+                [sd * .072 * u, .208 * u, -.108 * u]],
                .011 * u, .011 * u, scoutStrap, head, { rad: 6, flatY: .55 });
       });
-      g3Tube([[-.012 * u, .224 * u, .108 * u], [0, .228 * u, .112 * u],
-              [.012 * u, .224 * u, .108 * u]], .007 * u, .007 * u, gogFrame, head,
+      g3Tube([[-.012 * u, .234 * u, .116 * u], [0, .238 * u, .12 * u],
+              [.012 * u, .234 * u, .116 * u]], .007 * u, .007 * u, gogFrame, head,
              { rad: 6 }); // ponte
-      g3Tube([[-.07 * u, .198 * u, -.1 * u], [0, .194 * u, -.122 * u],
-              [.07 * u, .198 * u, -.1 * u]], .011 * u, .011 * u, scoutStrap, head,
+      g3Tube([[-.072 * u, .208 * u, -.108 * u], [0, .204 * u, -.13 * u],
+              [.072 * u, .208 * u, -.108 * u]], .011 * u, .011 * u, scoutStrap, head,
              { rad: 6, flatY: .55 }); // tira atras da cabeca
     }
     if (o.antlers) [-1, 1].forEach(function (sd) {
@@ -44320,7 +44510,6 @@ three/build/three.module.js:
   refreshStorageState();
   try { updateHud(); } catch (e) {}
   window.__valeBooted = true; // avisa o vigia de abertura: abriu de verdade
-  try { var bootRetry = $("btnBootRetry"); if (bootRetry) bootRetry.remove(); } catch (e) {}
   requestAnimationFrame(frame);
 
   // Gancho de teste (leitura do estado)
@@ -44517,6 +44706,51 @@ three/build/three.module.js:
             hero("guerreiro", "masculino", -.55, -.35, .62);
             hero("mago", "feminino", .55, -.35, .62);
             cam.position.set(0, 1.39, 4.7); cam.lookAt(0, 1.02, 0);
+          } else if (kind === "cabelos" || kind === "cores" || kind === "capacete") {
+            /* prova 1.0.58: opcoes e cores de cabelo, capacete/oculos */
+            function hairHero(gender, style, color, x, rotY, extra) {
+              var o = { gender: gender, scout: true, detail: true,
+                contactShadow: true, hairStyle: style, hair: color,
+                skin: "#eeb287", eyeColor: "#4a2e18",
+                cloth: "#2f828c", clothDark: "#1f5a63", accent: "#c8a24e",
+                bulk: gender === "feminino" ? .99 : 1.03,
+                armBulk: gender === "feminino" ? 1.0 : 1.08,
+                height: gender === "feminino" ? 1.72 : 1.8 };
+              if (extra) Object.keys(extra).forEach(function (k) { o[k] = extra[k]; });
+              var m = g3Humanoid(o);
+              m.position.x = x; m.rotation.y = rotY; sc.add(m);
+              g3AnimateHumanoid(m, {}, { moving: false, phase: 0, baseY: 0, seed: 2 });
+              if (m.userData.parts && m.userData.parts.eyes)
+                m.userData.parts.eyes.forEach(function (em) {
+                  if (em.userData._sy0) em.scale.y = em.userData._sy0;
+                });
+              m.position.x = x; m.rotation.y = rotY;
+              return m;
+            }
+            if (kind === "cabelos") {
+              ["curto", "longo", "rabo", "coque", "moicano", "raspado"]
+                .forEach(function (st, i) {
+                  hairHero(i % 2 ? "feminino" : "masculino", st, "#6b4a2a",
+                    (i - 2.5) * 1.02, i === 2 ? -.5 : .18);
+                });
+              cam.position.set(0, 1.5, 6.6); cam.lookAt(0, 1.12, 0);
+            } else if (kind === "cores") {
+              ["#1c1a1e", "#4a3421", "#e3c078", "#b3542e", "#ece7da", "#3a6fd8"]
+                .forEach(function (col, i) {
+                  hairHero(i % 2 ? "feminino" : "masculino",
+                    i % 2 ? "rabo" : "curto", col, (i - 2.5) * 1.02, .18);
+                });
+              cam.position.set(0, 1.5, 6.6); cam.lookAt(0, 1.12, 0);
+            } else {
+              hairHero("masculino", "curto", "#6b4a2a", -1.55, .2,
+                { helmet: true, helmetColor: "#8b97a4", helmetMetal: true,
+                  helmetShape: "helm" });
+              hairHero("feminino", "rabo", "#6b4a2a", -.52, .2,
+                { helmet: true, helmetColor: "#7a5636", helmetShape: "cap" });
+              hairHero("masculino", "longo", "#3a2418", .52, .2, { goggles: true });
+              hairHero("feminino", "rabo", "#8a5f36", 1.55, -.45, { goggles: true });
+              cam.position.set(0, 1.52, 5.2); cam.lookAt(0, 1.18, 0);
+            }
           } else if (kind === "arvores") {
             tree("folhosa", "campo", -4.6, 1.05, .21);
             tree("folhosa", "floresta", -2.3, 1.22, .57);

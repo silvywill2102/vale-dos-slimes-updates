@@ -1,11 +1,11 @@
 <!doctype html>
-<!--VALE_VERSION:1.0.56 GAME_VERSION = "1.0.56" "version":"1.0.56" version: 1.0.56-->
+<!--VALE_VERSION:1.0.57 GAME_VERSION = "1.0.57" "version":"1.0.57" version: 1.0.57-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="vale-version" content="1.0.56" />
-<meta name="version" content="1.0.56" />
-<script>window.__valeVersion="1.0.56";window.GAME_VERSION="1.0.56";</script>
+<meta name="vale-version" content="1.0.57" />
+<meta name="version" content="1.0.57" />
+<script>window.__valeVersion="1.0.57";window.GAME_VERSION="1.0.57";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#10160f" />
@@ -21696,13 +21696,25 @@ three/build/three.module.js:
      assets/version.json: é ele que o vigia de atualização (fim da
      página) confere para o link e o APK pegarem a correção sozinhos,
      sem sincronizar na mão e sem reinstalar. Nunca reuse um número. */
-  var GAME_VERSION = "1.0.56";
+  var GAME_VERSION = "1.0.57";
   /* Pontes para o vigia de atualização (script no fim da página):
      versão em execução, estado atual e salvar antes de recarregar. */
   window.__valeVersion = GAME_VERSION;
   window.__valeState = function () { return state; };
   window.__valeSaveNow = function () { try { saveGame(true, true); } catch (e) {} };
   var PATCH_NOTES = [
+    { version: "1.0.57", date: "02/01/2027",
+      title: "🧍 Modelagem refeita pelas folhas ♂ Aero / ♀ Lyra — jaqueta teal, camisa creme e kit completo",
+      fixes: [
+        "🧍 VOCÊ REPROVOU A 1.0.56 E TINHA RAZÃO: o personagem ainda lia cavaleiro de armadura com alça por cima, longe das folhas. A modelagem foi refeita medindo as imagens de referência parte por parte — proporção, rosto, cabelo, tronco, cintura, pernas, mochila e óculos — e comparando o render com as folhas a cada ajuste.",
+        "🧥 A ROUPA DAS FOLHAS, DE VERDADE: jaqueta teal curta e aberta com lapelas e pala bege, gola alta atrás, camisa creme em V aparecendo na abertura, manga 3/4 com punho bege dobrado, cinto marrom largo com bolsinhas, calça cargo caqui larga com bolso de coxa, joelheira cinza redonda, bota marrom alta com cadarço cruzado, luva sem dedos escura e mochila de lona bege maior, com tampa, bolso, rolo de cobertor e alças com fivela. Tecido liso e estilizado como nas folhas, sem o listrado de antes. Cada classe mantém sua tinta e seu acento (arqueiro verde-teal, ladino escuro, invocador azul-teal) e aldeão entra no mesmo modelo.",
+        "🛡 EQUIPADO CONTINUA EQUIPADO: a jaqueta veste POR CIMA da armadura aberta no centro — couraça, ombreiras, arma, escudo, capacete, botas e efeitos da peça equipada aparecem inteiros e legíveis, mas a silhueta agora é a do explorador das folhas, não a do cavaleiro. Mago de manto e necromante de elmo fechado mantêm a identidade da classe com o kit por cima.",
+        "😀 ROSTO E CABELO REFEITOS: acabou o olho de boneca — olho amendoado no tamanho das folhas, íris castanha com branco nos cantos, pálpebra e linha de cílios, sobrancelha presente e reta, nariz com dorso e asinhas, boca mais larga com lábio cheio e mandíbula afunilando. Cabelo em mechas grossas: ♂ espetado varrendo para trás como o Aero, ♀ de rabo de cavalo alto e cheio como a Lyra, e os óculos de explorador assentados na testa com as duas lentes inteiras e tira em volta da cabeça. Quem já tem personagem mantém pele, cabelo e cores que escolheu.",
+        "🎨 SENDO HONESTO: é 3D procedural empurrado ao máximo para as folhas — roupa, kit, cores, silhueta, óculos e cabelo agora batem com Aero/Lyra de frente, de lado e de costas. O que ainda fica aquém da pintura das folhas é o acabamento fino de pele e fio de cabelo. Botões, HUD e atributos não foram tocados.",
+        "💾 NADA SE PERDE: conta, personagens, save, ★ Mestria, subclasse, atributos, equipamentos, mochila, habilidades equipadas nos botões, layout dos botões, cidades descobertas e configurações continuam exatamente como estavam.",
+        "🏷️ Confira no selo da tela de abertura: \u201cBeta · versão 1.0.57 · 02/01/2027\u201d. Se o seu APK ainda mostra versão menor, toque em ⬆ Atualizar: ele puxa esta versão sozinho, sem baixar APK de novo."
+      ],
+      news: [] },
     { version: "1.0.56", date: "01/01/2027",
       title: "🧍 Personagem remodelado no modelo novo (folhas ♂ Aero / ♀ Lyra)",
       fixes: [
@@ -37359,9 +37371,26 @@ three/build/three.module.js:
        maior aparecendo na silhueta, bolsa de coxa para fora,
        joelheira com tira sobre a placa e punho de luva sobre a
        manopla. A peça equipada continua aparecendo inteira. */
-    var scoutCanvas = g3Mat("#c4a26e", .94, 0, { tex: "cloth", bump: .015 }); // 1.0.56 lona clara das folhas, sem veio de tabua
-    var scoutCanvasDark = g3Mat("#9a7a4c", .94, 0, { tex: "leather", bump: .015 });
-    var scoutStrap = g3Mat("#7a5636", .88, 0, { tex: "leather", bump: .015 });
+    var scoutCanvas = g3Mat("#c4a26e", .94, 0, { tex: "cloth", bump: .006, noMap: true }); // 1.0.56 lona clara das folhas, sem veio de tabua
+    var scoutCanvasDark = g3Mat("#9a7a4c", .94, 0, { tex: "leather", bump: .015, noMap: true });
+    var scoutStrap = g3Mat("#7a5636", .88, 0, { tex: "leather", bump: .015, noMap: true });
+    /* 1.0.57 PALETA DAS FOLHAS AERO/LYRA (medida nas imagens):
+       jaqueta teal aberta, paineis/ombros bege, camisa creme em V,
+       calca cargo caqui larga, joelheira cinza, bota marrom alta,
+       luva sem dedos escura e mochila de lona bege. A jaqueta vai
+       POR CIMA da peca equipada (aberta, couraca aparecendo no
+       centro) para o personagem equipado ler como o modelo das
+       folhas sem esconder o equipamento. */
+    var scoutJacket = g3Mat(o.scoutTint || "#2f828c", .88, 0, { tex: "cloth", bump: .005, noMap: true });
+    var scoutJacketDark = g3Mat(shade(o.scoutTint || "#2f828c", -38), .9, 0, { tex: "cloth", bump: .018, noMap: true });
+    var scoutTan = g3Mat("#c8a468", .9, 0, { tex: "cloth", bump: .006, noMap: true });
+    var scoutCream = g3Mat("#eee1c6", .92, 0, { tex: "cloth", bump: .006, noMap: true });
+    var scoutKhaki = g3Mat("#97855c", .94, 0, { tex: "cloth", bump: .007, noMap: true });
+    var scoutKhakiDark = g3Mat("#7d6f4b", .94, 0, { tex: "cloth", bump: .007, noMap: true });
+    var scoutPad = g3Mat("#7e868e", .72, .12, { tex: "cloth", bump: .03, noMap: true });
+    var scoutBoot = g3Mat("#6b452a", .86, 0, { tex: "leather", bump: .032, noMap: true });
+    var scoutGlove = g3Mat("#4a3a30", .9, 0, { tex: "leather", bump: .03, noMap: true });
+    var scoutOutfit = o.scout && !o.robe && !o.dress;
     var g = new THREE.Group();
     var capeGrp = null, hairSway = null; // balançam com o passo (ver animação)
     var H = o.height || 1.78, u = H / 1.78;
@@ -37400,14 +37429,16 @@ three/build/three.module.js:
       var hip = new THREE.Group();
       hip.position.set(side * (fem ? .088 : .092) * bulk * u, hipY, 0);
       g.add(hip);
-      var pantsMat = g3Mat("#8a7a56", .94, 0, { tex: "cloth", bump: .02 }); // 1.0.56 calca caqui das folhas
+      var pantsMat = scoutKhaki;
       var thighMat = o.bareLegs ? skin : o.robe ? clothDark :
-        o.thighCloth ? cloth : o.armorLegs ? mail : o.scout ? pantsMat : clothDark;
+        scoutOutfit ? pantsMat : o.thighCloth ? cloth : o.armorLegs ? mail : clothDark;
       var thighProf = fem
         ? [[-.47,.045,.049,0,.004],[-.40,.056,.06,0,.002],[-.30,.072,.08,0,0],
            [-.19,.089,.099,0,-.002],[-.08,.099,.109,0,-.004],[.02,.101,.111,0,-.004]]
         : [[-.47,.048,.052,0,.004],[-.40,.061,.065,0,.002],[-.30,.078,.086,0,0],
            [-.19,.095,.105,0,-.002],[-.08,.103,.113,0,-.004],[.02,.105,.115,0,-.004]];
+      if (scoutOutfit) thighProf = thighProf.map(function (p) { // calca cargo larga das folhas
+        return [p[0], p[1] * 1.17, p[2] * 1.15, p[3], p[4]]; });
       g3Sculpt(P(thighProf), thighMat, hip, { detail: det, capT: .03 * u,
         disp: function (th, y) {
           var yy = y / u;
@@ -37456,12 +37487,14 @@ three/build/three.module.js:
         });
       }
       var knee = new THREE.Group(); knee.position.y = -.47 * u; hip.add(knee);
-      var shinMat = o.bareLegs ? skin : o.armorLegs ? mail : o.scout && !o.robe ? pantsMat : leather; // 1.0.56 calca ate a bota, como nas folhas
+      var shinMat = o.bareLegs ? skin : scoutOutfit ? pantsMat : o.armorLegs ? mail : leather;
       var shinProf = fem
         ? [[-.45,.025,.027,0,-.002],[-.38,.031,.035,0,-.004],[-.28,.042,.049,0,-.008],
            [-.17,.055,.067,0,-.012],[-.07,.058,.068,0,-.01],[.01,.051,.057,0,-.004]]
         : [[-.45,.028,.03,0,-.002],[-.38,.034,.038,0,-.004],[-.28,.046,.054,0,-.008],
            [-.17,.062,.074,0,-.012],[-.07,.066,.076,0,-.01],[.01,.056,.062,0,-.004]];
+      if (scoutOutfit) shinProf = shinProf.map(function (p) {
+        return [p[0], p[1] * 1.22, p[2] * 1.2, p[3], p[4]]; });
       g3Sculpt(P(shinProf), shinMat, knee, { detail: det, capT: .02 * u,
         disp: function (th, y) {
           var yy = y / u;
@@ -37517,26 +37550,40 @@ three/build/three.module.js:
         }
         g3Tube(grEdge, .0038 * u, .0038 * u, trimMat, knee,
                { rad: 6, tub: 24 }).castShadow = false; // borda virada da greva
-      } else if (!o.bareLegs) { // bota de couro: cano com dobra
-        g3Sculpt(P([[ -.44,.042,.046,0,-.004],[-.36,.049,.054,0,-.006],
-                    [-.28,.054,.06,0,-.008],[-.22,.058,.064,0,-.008]]),
-          equipBootMat || leather, knee, { detail: det,
+      }
+      if (!o.bareLegs && (scoutOutfit || !o.armorLegs)) { // bota alta marrom das folhas
+        var shaftMat = equipBootMat || (scoutOutfit ? scoutBoot : leather);
+        g3Sculpt(P([[ -.45,.046,.05,0,-.004],[-.38,.052,.057,0,-.006],
+                    [-.3,.057,.063,0,-.008],[-.235,.06,.066,0,-.008],
+                    [-.2,.058,.064,0,-.008]]),
+          shaftMat, knee, { detail: det,
             disp: function (th, y) { return Math.sin(th * 7 + y * 22) * .0022 * u; } });
-        g3RingTube(.056 * bulk * u, .062 * bulk * u, -.225 * u, .009 * u, leatherDark, knee,
-          { cz: -.008 * u });
+        g3RingTube(.059 * bulk * u, .065 * bulk * u, -.212 * u, .009 * u,
+          scoutOutfit ? scoutStrap : leatherDark, knee, { cz: -.008 * u });
+        if (scoutOutfit && det) for (var lc = 0; lc < 4; lc++) { // cadarco cruzado da bota
+          var ly2 = -.24 - lc * .045;
+          g3Tube([[ -.026 * u, ly2 * u, .058 * u], [.026 * u, (ly2 - .04) * u, .056 * u]],
+            .0042 * u, .0042 * u, scoutTan, knee, { rad: 5 }).castShadow = false;
+          g3Tube([[ .026 * u, ly2 * u, .058 * u], [-.026 * u, (ly2 - .04) * u, .056 * u]],
+            .0042 * u, .0042 * u, scoutTan, knee, { rad: 5 }).castShadow = false;
+        }
       }
       // ---------- pé / bota em loft ----------
       var ankle = new THREE.Group(); ankle.position.y = -.45 * u; knee.add(ankle);
       var btS = o.darkPlate ? 1.12 : 1;
       var bootMat = o.bareLegs ? skin : equipBootMat ? equipBootMat :
-        o.leatherBoots ? leather : o.armorLegs ? steel : leather;
+        scoutOutfit ? scoutBoot : o.leatherBoots ? leather : o.armorLegs ? steel : leather;
       /* PE 1.0.45: comprimento e largura de pe adulto (~15% da
          altura), calcanhar firme e biqueira presente -- sem o pe
          pequeno que fazia a perna ler palito e sem sapatao. */
       var footSecs = [[-.094,.038,.044,.044],[-.066,.047,.054,.052],[-.02,.05,.056,.054],
         [.036,.049,.049,.047],[.09,.046,.04,.038],[.136,.039,.031,.029],
         [.16,.028,.021,.02],[.178,.012,.012,.012]];
-      if (o.armorLegs && !o.leatherBoots) // sapatão pontudo de placa
+      if (scoutOutfit) // bota das folhas: pe largo, biqueira redonda e firme
+        footSecs = [[-.096,.042,.047,.046],[-.068,.052,.057,.054],[-.02,.055,.059,.056],
+          [.038,.054,.052,.049],[.092,.051,.043,.04],[.138,.044,.034,.031],
+          [.164,.033,.024,.022],[.18,.016,.014,.014]];
+      else if (o.armorLegs && !o.leatherBoots) // sapatão pontudo de placa
         footSecs = [[-.094,.04,.046,.046],[-.066,.049,.056,.054],[-.02,.052,.058,.056],
           [.036,.05,.05,.048],[.09,.046,.04,.038],[.142,.038,.03,.028],
           [.182,.026,.02,.019],[.206,.009,.01,.01]];
@@ -37589,23 +37636,25 @@ three/build/three.module.js:
          como nas folhas ♂/♀ — 1.0.54 também POR CIMA da placa da
          perna (antes a joelheira era pulada e a bolsa ficava atrás
          do tasset: equipado, nada aparecia). */
-        var kneeR = (fem ? .054 : .059) + (o.armorLegs ? .009 : 0);
-        g3Patch(function (uu, vv) {
-          var th = (uu - .5) * 2.0, y = (.045 - vv * .11) * u;
-          var r = (kneeR + Math.sin(vv * Math.PI) * .01) * bulk * u;
+        var kneeR = (fem ? .06 : .065) + (o.armorLegs ? .008 : 0);
+        g3Patch(function (uu, vv) { // joelheira cinza redonda das folhas
+          var th = (uu - .5) * 2.15, y = (.058 - vv * .15) * u;
+          var r = (kneeR + Math.sin(vv * Math.PI) * .013) * bulk * u;
           return [Math.sin(th) * r, y, .008 * u + Math.cos(th) * r * .92];
-        }, 12, 7, scoutCanvasDark, knee, .007 * u);
+        }, 14, 8, scoutPad, knee, .008 * u);
+        g3Ball(.024 * u, scoutPad, 0, -.016 * u, (kneeR + .014) * u, knee,
+          1.3, 1.45, .55).castShadow = false; // copo central da joelheira
         g3RingTube((kneeR - .002) * bulk * u, (kneeR + .005) * bulk * u,
           .028 * u, .008 * u, scoutStrap, knee, { cz: -.004 * u });
         g3Ball(.011 * u, accentMat, side * kneeR * bulk * u, .028 * u, 0,
           knee, .5, 1, 1.2).castShadow = false; // fivela da joelheira
-        var tpX = side * ((fem ? .088 : .096) + (o.armorLegs ? .014 : 0)) * bulk * u;
-        var tpZ = (o.armorLegs ? .03 : .012) * u;
-        g3Sculpt(P([[ -.075,.034,.046,0,0],[-.03,.041,.052,0,0],[.025,.04,.051,0,0],
-                    [.065,.033,.044,0,0]]),
-          scoutCanvas, hip, { detail: det, x: tpX, y: -.255 * u, z: tpZ, capB: -.01 * u });
-        g3Sculpt(P([[.018,.042,.053,0,0],[.068,.034,.045,0,0]]), scoutCanvasDark, hip,
-          { detail: det, x: tpX, y: -.255 * u, z: tpZ }); // tampa da bolsa
+        var tpX = side * ((fem ? .098 : .106) + (o.armorLegs ? .012 : 0)) * bulk * u;
+        var tpZ = (o.armorLegs ? .032 : .014) * u;
+        g3Sculpt(P([[ -.082,.038,.05,0,0],[-.032,.046,.057,0,0],[.028,.045,.056,0,0],
+                    [.07,.037,.048,0,0]]),
+          scoutKhakiDark, hip, { detail: det, x: tpX, y: -.26 * u, z: tpZ, capB: -.01 * u });
+        g3Sculpt(P([[.02,.047,.058,0,0],[.072,.038,.049,0,0]]), scoutKhaki, hip,
+          { detail: det, x: tpX, y: -.26 * u, z: tpZ }); // tampa do bolso cargo
         g3Ball(.012 * u, accentMat, tpX + side * .038 * u, -.232 * u, tpZ, hip)
           .castShadow = false; // fivela da bolsa de coxa
         var thighRing = (o.armorLegs ? .012 : 0);
@@ -37622,7 +37671,7 @@ three/build/three.module.js:
     });
     // ---------- quadril, tronco e couraça esculpidos ----------
     var torso = new THREE.Group(); torso.position.y = hipY; g.add(torso);
-    var pelvisMat = o.robe ? cloth : o.armor ? mail : clothDark;
+    var pelvisMat = o.robe ? cloth : scoutOutfit ? scoutKhaki : o.armor ? mail : clothDark;
     /* PELVE 1.0.39: largura casando com a coxa (centro + raio) para
        cintura-quadril-coxa ser uma transicao continua, sem degrau
        nem bloco quadrado de cada lado. */
@@ -37981,11 +38030,12 @@ three/build/three.module.js:
         }, 8, 10, cloth, torso, .007 * u);
       }
     } else {
-      g3Sculpt(P(torsoProf), cloth, torso, { detail: det, disp: torsoDisp(false) });
+      g3Sculpt(P(torsoProf), scoutOutfit ? scoutCream : cloth, torso,
+        { detail: det, disp: torsoDisp(false) }); // camisa creme sob a jaqueta
       // gola da roupa e cadarço
       g3Sculpt(P([[.5,.107,.091,0,-.006],[.545,.093,.081,0,-.009],[.575,.08,.07,0,-.011]]),
         clothDark, torso, { detail: det });
-      if (!o.robe) {
+      if (!o.robe && !scoutOutfit) {
         g3Patch(function (uu, vv) { // tira diagonal de couro, rente ao tronco
           var s = uu * 2 - 1, wdt = (vv - .5) * .05 * u;
           var x = s * .088 * bulk * u - wdt * .55, y = (.34 + s * .16) * u + wdt;
@@ -38097,12 +38147,84 @@ three/build/three.module.js:
               [.15 * bulk * u, .515 * u, .116 * u]],
              .006 * u, .006 * u, accentMat, torso, { rad: 6, tub: 14 }); // corrente do fecho
     }
+
+    if (scoutOutfit) { /* 1.0.57 JAQUETA DAS FOLHAS: teal curta e
+       aberta, lapelas e ombros bege, gola alta atras e camisa
+       creme em V — por cima da couraca equipada (que aparece no
+       centro) e da roupa da classe, como Aero/Lyra vestem. */
+      var jkOff = o.armor ? .017 : .013;
+      function jkProf(y) {
+        var pr = torsoProf;
+        if (y <= pr[0][0]) return pr[0];
+        for (var i = 1; i < pr.length; i++) if (y <= pr[i][0]) {
+          var t = (y - pr[i - 1][0]) / (pr[i][0] - pr[i - 1][0]);
+          return [y, pr[i - 1][1] + (pr[i][1] - pr[i - 1][1]) * t,
+                  pr[i - 1][2] + (pr[i][2] - pr[i - 1][2]) * t, 0,
+                  pr[i - 1][4] + (pr[i][4] - pr[i - 1][4]) * t];
+        }
+        return pr[pr.length - 1];
+      }
+      function jkPt(th, y, off) {
+        var pr = jkProf(y), d = (jkOff + (off || 0)) * u;
+        return [Math.sin(th) * (pr[1] * bulk * u + d), y * u,
+                pr[4] * u + Math.cos(th) * (pr[2] * bulk * u + d)];
+      }
+      function jkOpen(y) { return .6 + Math.max(0, (.56 - y)) * .85; } // abertura em V
+      g3Patch(function (uu, vv) {
+        var y = .575 - vv * .42, a = jkOpen(y);
+        return jkPt(a + uu * (Math.PI * 2 - a * 2), y,
+          Math.sin(vv * Math.PI) * .004 + vv * vv * .006);
+      }, 30, 12, scoutJacket, torso, .007 * u);
+      g3Patch(function (uu, vv) { // pala bege dos ombros/costas
+        var y = .575 - vv * .085, a = jkOpen(y) + .06;
+        return jkPt(a + uu * (Math.PI * 2 - a * 2), y, .006);
+      }, 30, 4, scoutTan, torso, .006 * u);
+      [-1, 1].forEach(function (sd) { // lapela bege descendo a abertura
+        var lap = [];
+        for (var li = 0; li <= 8; li++) {
+          var ly = .545 - li / 8 * .385;
+          lap.push(jkPt(sd * jkOpen(ly), ly, .006));
+        }
+        g3Tube(lap, .009 * u, .008 * u, scoutTan, torso,
+          { rad: 7, tub: 20, flatX: 1.35, flatY: .5 });
+        var pk = jkPt(sd * 1.05, .34, .01); // bolso do peito com tampa
+        g3Ball(.026 * u, scoutJacketDark, pk[0], pk[1], pk[2], torso,
+          1.15, 1.3, .42).castShadow = false;
+        g3Ball(.008 * u, accentMat, pk[0], pk[1] + .018 * u, pk[2] + .012 * u,
+          torso).castShadow = false;
+      });
+      var hemPts = [];
+      for (var hi = 0; hi <= 24; hi++) {
+        var ha = jkOpen(.16) + hi / 24 * (Math.PI * 2 - jkOpen(.16) * 2);
+        hemPts.push(jkPt(ha, .16, .008));
+      }
+      g3Tube(hemPts, .009 * u, .009 * u, scoutJacketDark, torso,
+        { rad: 6, tub: 40, flatY: .6 }); // barra da jaqueta curta
+      // gola alta teal atras e nas laterais, queixo livre na frente
+      g3Sculpt(P([[.525, fem ? .108 : .122, fem ? .08 : .09, 0, -.008],
+                  [.575, fem ? .1 : .114, fem ? .074 : .084, 0, -.01],
+                  [.625, fem ? .088 : .1, fem ? .066 : .076, 0, -.012]]),
+        g3SideMat(scoutJacket), torso,
+        { detail: det, th0: .72, th1: Math.PI * 2 - .72 });
+      if (!o.armor) { /* camisa creme em V das folhas, aparecendo
+         inteira na abertura da jaqueta */
+        g3Patch(function (uu, vv) {
+          var y = .545 - vv * .4, a = jkOpen(y) - .04;
+          return jkPt((uu - .5) * 2 * a, y, .008 - Math.abs(uu - .5) * .006);
+        }, 12, 12, scoutCream, torso, .005 * u);
+        g3Patch(function (uu, vv) { // decote em V: pele no topo da camisa
+          var wdt = (.026 - vv * .02) * u;
+          return [(uu - .5) * 2 * wdt, (.565 - vv * .085) * u,
+                  ((fem ? .098 : .108) - vv * .004) * u];
+        }, 6, 6, skin, torso, .004 * u);
+      }
+    }
     // cinto esculpido com fivela e bolsinhas
-    var beltY = fem ? .135 : .085;
-    g3Sculpt(P([[beltY - .042, fem ? .119 : .139, fem ? .092 : .104, 0, 0],
-                [beltY, fem ? .123 : .143, fem ? .095 : .107, 0, 0],
-                [beltY + .042, fem ? .117 : .137, fem ? .09 : .102, 0, 0]]),
-      leather, torso, { detail: det });
+    var beltY = fem ? .135 : .095;
+    g3Sculpt(P([[beltY - .046, fem ? .122 : .142, fem ? .095 : .107, 0, 0],
+                [beltY, fem ? .126 : .146, fem ? .098 : .11, 0, 0],
+                [beltY + .046, fem ? .12 : .14, fem ? .093 : .105, 0, 0]]),
+      scoutOutfit ? scoutStrap : leather, torso, { detail: det });
     g3Patch(function (uu, vv) {
       return [(uu - .5) * .078 * u, (beltY + (vv - .5) * .062) * u,
               ((fem ? .095 : .107) + Math.sin(uu * Math.PI) * .008) * u];
@@ -38117,8 +38239,9 @@ three/build/three.module.js:
     [-1, 1].forEach(function (sd) { // bolsinhas do cinto
       var px = sd * (fem ? .116 : .128) * bulk * u, py = (beltY - .075) * u, pz = .077 * u;
       g3Sculpt(P([[ -.055,.036,.026,0,0],[-.02,.042,.03,0,0],[.03,.04,.029,0,0],[.055,.034,.025,0,0]]),
-        leather, torso, { detail: det, x: px, y: py, z: pz, capB: -.012 * u });
-      g3Sculpt(P([[.028,.043,.031,0,0],[.058,.037,.027,0,0]]), clothDark, torso,
+        scoutOutfit ? scoutTan : leather, torso, { detail: det, x: px, y: py, z: pz, capB: -.012 * u });
+      g3Sculpt(P([[.028,.043,.031,0,0],[.058,.037,.027,0,0]]),
+        scoutOutfit ? scoutCanvasDark : clothDark, torso,
         { detail: det, x: px, y: py, z: pz });
       g3Ball(.011 * u, accentMat, px, py + .02 * u, pz + .03 * u, torso).castShadow = false;
     });
@@ -38238,11 +38361,11 @@ three/build/three.module.js:
          mochila de sucata dele e ganha as mesmas alças. */
       var strapOut = o.armor ? .016 : 0; // alça por cima da couraça
       if (!o.toolPack) {
-        g3Sculpt(P([[.1,.122,.058,0,-.156],[.19,.144,.07,0,-.162],[.35,.146,.072,0,-.162],
-                    [.45,.132,.064,0,-.156],[.5,.104,.05,0,-.15]]),
+        g3Sculpt(P([[.08,.13,.062,0,-.16],[.18,.154,.075,0,-.166],[.35,.157,.077,0,-.166],
+                    [.46,.142,.068,0,-.16],[.515,.11,.054,0,-.154]]),
           scoutCanvas, torso, { detail: det, capT: .02 * u, capB: -.02 * u,
             disp: function (th, y) { return Math.sin(th * 8 + y * 14) * .0022 * u; } }); // 1.0.56 mochila redonda de lona
-        g3Sculpt(P([[.4,.148,.074,0,-.162],[.48,.132,.064,0,-.156],[.52,.106,.051,0,-.15]]),
+        g3Sculpt(P([[.4,.158,.079,0,-.166],[.485,.142,.068,0,-.16],[.53,.112,.055,0,-.154]]),
           scoutCanvasDark, torso, { detail: det }); // tampa da mochila
         g3Sculpt(P([[.16,.082,.03,0,-.222],[.24,.09,.034,0,-.226],[.32,.082,.03,0,-.222]]),
           scoutCanvasDark, torso, { detail: det, capB: -.01 * u }); // bolso de tras das folhas
@@ -38269,9 +38392,9 @@ three/build/three.module.js:
                 [sd * (fem ? .1 : .108) * bulk * u, .47 * u, ((fem ? .082 : .092) + strapOut) * u],
                 [sd * (fem ? .094 : .102) * bulk * u, .28 * u, ((fem ? .092 : .104) + strapOut) * u],
                 [sd * (fem ? .09 : .098) * bulk * u, .13 * u, ((fem ? .088 : .1) + strapOut) * u]],
-               .019 * u, .019 * u, scoutCanvasDark, torso, { rad: 7, flatX: 1.5, flatY: .5 });
-        g3Ball(.015 * u, accentMat, sd * (fem ? .094 : .102) * bulk * u, .3 * u,
-          ((fem ? .106 : .118) + strapOut) * u, torso, 1.15, 1.3, .5)
+               .013 * u, .013 * u, scoutTan, torso, { rad: 7, flatX: 1.45, flatY: .5 });
+        g3Ball(.009 * u, accentMat, sd * (fem ? .094 : .102) * bulk * u, .3 * u,
+          ((fem ? .106 : .118) + strapOut) * u, torso, 1.15, 1.3, .35)
           .castShadow = false; // fivela da alça no peito
       });
       // tira de peito ligando as alças, com fivela central
@@ -38279,29 +38402,9 @@ three/build/three.module.js:
               [0, .398 * u, ((fem ? .1 : .112) + strapOut) * u],
               [(fem ? .096 : .104) * bulk * u, .405 * u, ((fem ? .09 : .1) + strapOut) * u]],
              .011 * u, .011 * u, scoutStrap, torso, { rad: 6, flatY: .55 });
-      g3Ball(.014 * u, accentMat, 0, .398 * u, ((fem ? .108 : .12) + strapOut) * u,
+      g3Ball(.01 * u, accentMat, 0, .398 * u, ((fem ? .108 : .12) + strapOut) * u,
         torso, 1.25, 1, .5).castShadow = false;
-      // gola de lona das folhas, aparecendo no pescoço sobre a peça
-      if (!o.robe) g3Sculpt(P([[.53, fem ? .1 : .115, fem ? .068 : .079, 0, -.008],
-                               [.565, fem ? .089 : .102, fem ? .06 : .071, 0, -.01],
-                               [.592, fem ? .072 : .083, fem ? .052 : .061, 0, -.012]]),
-        scoutCanvasDark, torso, { detail: det }); // 1.0.56 gola baixa, queixo livre
-    }
-    if (o.scout && !o.armor && !o.robe) { /* camada das folhas: camisa
-       clara aparecendo na abertura da jaqueta/tunica */
-      g3Patch(function (uu, vv) {
-        var wdt = (.026 + vv * .03) * u;
-        return [(uu - .5) * 2 * wdt, (.465 - vv * .31) * u,
-                ((fem ? .09 : .1) + vv * .004 -
-                 Math.pow(Math.abs(uu - .5) * 2, 2) * .012) * u];
-      }, 8, 10, g3Mat("#e6dbc4", .9, 0, { tex: "cloth", bump: .025 }), torso, .005 * u);
-      [-1, 1].forEach(function (sd) { // borda da abertura
-        g3Tube([[sd * .028 * u, .465 * u, (fem ? .094 : .104) * u],
-                [sd * .042 * u, .31 * u, (fem ? .096 : .106) * u],
-                [sd * .058 * u, .16 * u, (fem ? .092 : .102) * u]],
-               .006 * u, .006 * u, clothDark, torso, { rad: 5, tub: 10 })
-          .castShadow = false;
-      });
+      // (gola teal da jaqueta ja desenhada no tronco — 1.0.57)
     }
     if (o.herbBasket) { // cesto de ervas nas costas
       g3Sculpt(P([[.14,.112,.112,0,-.195],[.24,.14,.14,0,-.2],[.4,.152,.152,0,-.2],
@@ -38368,7 +38471,7 @@ three/build/three.module.js:
       sh.position.set(side * shW, shoulderY - hipY, 0);
       torso.add(sh);
       var armMat = o.armor && o.sleeves ? mail : o.sleeves || o.robe ? cloth : skin; // malha sob a placa
-      var deltMat = o.armor ? steel : o.pauldron ? clothDark : armMat;
+      var deltMat = scoutOutfit ? scoutJacket : o.armor ? steel : o.pauldron ? clothDark : armMat;
       g3Sculpt(P([[ -.16,.026,.03,side * .005,0],[-.09,.038,.042,side * .008,0],
                   [-.02,.046,.05,side * .01,0],[.04,.039,.042,side * .006,0],
                   [.075,.023,.027,0,0]]),
@@ -38396,13 +38499,13 @@ three/build/three.module.js:
            ombro da referencia — raio menor, topo mais baixo e
            altura comprimida (.72): placa sobre o deltoide, nunca
            cone pontudo acima da linha do ombro. */
-        var R = (.054 + li2 * .004) * pdS * bulk * u; // 1.0.56 ombreira larga e baixa das folhas
+        var R = (.046 + li2 * .004) * pdS * bulk * u; // 1.0.57 ombreira baixa, sem cone
           var aTop = .72 - li2 * .2, aBot = .08 - li2 * .2;
           var cx = side * (.002 + li2 * .005) * u, cy = (-li2 * .019) * u;
           function pdPt(beta, alpha, rr) {
             var ca = Math.cos(alpha);
             return [cx + side * ca * Math.cos(beta) * rr,
-                    cy + Math.sin(alpha) * rr * .4, // 1.0.56 topo achatado, nunca cone acima do ombro
+                    cy + Math.sin(alpha) * rr * .22, // topo achatado na rampa do ombro
                     Math.cos(alpha) * Math.sin(beta) * rr * .98];
           }
           g3Patch(function (uu, vv) {
@@ -38448,7 +38551,8 @@ three/build/three.module.js:
       }), armMat, sh, { detail: det, capT: .025 * u,
         disp: function (th, y) {
           var yy = y / u;
-          return g3G(th, .68) * g3G(yy + .15, .11) * (fem ? .009 : .014) * u   // bíceps
+          return g3G(th, .68) * g3G(yy + .15, .11) * (fem ? .009 : .014) *
+            (scoutOutfit ? .45 : 1) * u   // bíceps (suave sob a manga)
             + g3G(g3AngD(th, side * .62), .34) * g3G(yy + .27, .07) * .006 * u // braquial
             + g3G(g3AngD(th, Math.PI - side * .55), .44) * g3G(yy + .15, .12) * (fem ? .007 : .012) * u // triceps lateral
             + g3G(g3AngD(th, Math.PI + side * .45), .4) * g3G(yy + .18, .13) * (fem ? .006 : .01) * u   // triceps longo
@@ -38457,6 +38561,18 @@ three/build/three.module.js:
             + ((o.sleeves || o.robe) && !o.armor
                ? Math.sin(th * 7 + yy * 9) * .0034 * u * g3G(yy + .2, .16) : 0); // dobra da manga
         } });
+      if (scoutOutfit) { /* manga teal da jaqueta ate o cotovelo,
+         com painel bege no ombro — por cima da placa do braco,
+         que continua aparecendo no antebraco/manopla */
+        var slProf = upperProf.map(function (p) {
+          return [Math.max(p[0], -.3) * u, (p[1] + .01) * ab * bulk * u,
+                  (p[2] + .01) * ab * bulk * u, 0, (p[3] || 0) * u];
+        });
+        g3Sculpt(slProf, scoutJacket, sh, { detail: det, capT: .02 * u,
+          disp: function (th, y) {
+            return Math.sin(th * 7 + y * 9) * .003 * u * g3G(y / u + .2, .16);
+          } });
+      }
       if (o.armor) { /* REREBRACE 1.0.43: placa do braco seguindo o
         biceps, bordas viradas em cima e embaixo, crista externa --
         sem filete em anel solto em volta do braco. */
@@ -38519,18 +38635,24 @@ three/build/three.module.js:
             - g3G(g3AngD(th, side * 1.35), .16) * g3G(yy + .18, .13) * .003 * u // sulco lateral
             + g3G(th, .34) * g3G(yy + .27, .035) * .0025 * u;                   // tendoes do pulso
         } });
-      if (o.scout) { /* folhas: manga arregaçada com punho dobrado
-         e luva sem dedos de couro — 1.0.54 o punho de lona e a
-         tira da luva aparecem também sobre a manopla da armadura */
-        if (!o.armor) g3Sculpt(P([[ -.145,.047,.05,0,0],[-.105,.052,.055,0,0],[-.07,.048,.051,0,0]]),
-          clothDark, elbow, { detail: det,
-            disp: function (th) { return Math.sin(th * 6) * .0025 * u; } });
+      if (o.scout) { /* 1.0.57 manga 3/4 das folhas: punho bege
+         dobrado logo abaixo do cotovelo e luva sem dedos escura
+         no pulso/dorso da mao, dedos de fora */
+        if (scoutOutfit) {
+          g3Sculpt(P([[ -.16, fem ? .044 : .052, fem ? .047 : .055, 0, 0],
+                      [-.115, fem ? .05 : .058, fem ? .053 : .061, 0, 0],
+                      [-.075, fem ? .047 : .055, fem ? .05 : .058, 0, 0]]),
+            scoutTan, elbow, { detail: det,
+              disp: function (th) { return Math.sin(th * 6) * .0028 * u; } });
+          g3RingTube((fem ? .05 : .058) * bulk * u, (fem ? .053 : .061) * bulk * u,
+            -.118 * u, .007 * u, scoutJacketDark, elbow, {}).castShadow = false;
+        }
         var cuffR = o.armor ? .006 : 0;
-        g3Sculpt(P([[ -.315,.026 + cuffR,.028 + cuffR,0,0],
-                    [-.285,.03 + cuffR,.032 + cuffR,0,0],
-                    [-.255,.032 + cuffR,.034 + cuffR,0,0]]),
-          scoutCanvasDark, elbow, { detail: det });
-        g3RingTube((.031 + cuffR) * bulk * u, (.033 + cuffR) * bulk * u, -.262 * u, .007 * u,
+        g3Sculpt(P([[ -.318,.027 + cuffR,.029 + cuffR,0,0],
+                    [-.288,.031 + cuffR,.033 + cuffR,0,0],
+                    [-.258,.033 + cuffR,.035 + cuffR,0,0]]),
+          scoutGlove, elbow, { detail: det }); // punho da luva sem dedos
+        g3RingTube((.032 + cuffR) * bulk * u, (.034 + cuffR) * bulk * u, -.264 * u, .007 * u,
           scoutStrap, elbow, {}).castShadow = false; // tira da luva
       }
       if (o.armor) { /* COTOVELEIRA + ANTEBRACO 1.0.43: copo do
@@ -38586,7 +38708,7 @@ three/build/three.module.js:
       }
       // ---------- mão esculpida: punho fechado no cabo (1.0.44) ----------
       var hand = new THREE.Group(); hand.position.y = -.298 * u; elbow.add(hand);
-      hand.scale.set(1.06, 1.1, 1.06); // 1.0.45 mao adulta, dedos com corpo
+      hand.scale.set(1.0, 1.02, 1.0); // mao proporcional das folhas
       var handMat = o.armor ? steel : skin; // manopla clara, nao garra escura
       var holdsWeapon = !!o.weapon && side === weaponSide0;
       var holdsShield = !!o.shield && side === -1 && o.weapon !== "bow";
@@ -38603,6 +38725,10 @@ three/build/three.module.js:
           } });
       g3Ball(.029 * bulk * u, handMat, -side * .027 * u, -.044 * u, .014 * u, hand,
         .82, 1.15, .85); // tênar (polegar)
+      if (o.scout && !o.armor) // dorso da luva sem dedos, dedos livres
+        g3Sculpt(P([[ -.07,.036,.024,0,-.004],[-.035,.042,.027,0,-.005],
+                    [.008,.036,.025,0,-.006]]),
+          scoutGlove, hand, { detail: det, th0: .55, th1: Math.PI * 2 - .55 });
       if (fist) {
         /* PUNHO DE VERDADE: quatro dedos enrolados em arco em volta do
            cabo (falanges seguindo a circunferencia, nos no dorso,
@@ -38747,7 +38873,7 @@ three/build/three.module.js:
     /* MEDICAO 1.0.40 (referencias): cabeca ~1/6,8 da altura, rosto
        oval largura/altura ~0,66, queixo pequeno afunilando da
        mandibula -- nao bloco largo embaixo nem rosto comprido. */
-    head.scale.set(fem ? 1.14 : 1.12, fem ? .97 : .99, fem ? 1.05 : 1.07); // 1.0.56 cabeca ~1/7 das folhas, rosto oval legivel
+    head.scale.set(fem ? 1.08 : 1.07, fem ? .99 : 1.0, fem ? 1.04 : 1.06); // 1.0.57 rosto oval das folhas, mandibula afunilando
     neck.add(head);
     /* DETALHE 1.0.37: rosto esculpido das referencias -- mandibula
        afunilando de verdade ate um queixo pequeno e redondo (nada de
@@ -38805,19 +38931,22 @@ three/build/three.module.js:
       /* OLHOS 1.0.42 (referencia): iris alta e oval preenchendo a
          altura do olho e encostando na palpebra de cima, branco so
          nos cantinhos, brilho pequeno -- nada de bola de boneca. */
-      var ex = sd * .041 * u, ey = .101 * u, ez = .08 * u; // 1.0.56 olhos das folhas: grandes e amendoados
-      var ew = g3Ball((fem ? .0188 : .0192) * u, g3Mat("#f8f2e8", .22), ex, ey, ez, head,
-        1.3, fem ? .82 : .78, .38);
+      var ex = sd * .038 * u, ey = .1 * u, ez = .08 * u; // 1.0.57 olho amendoado das folhas, sem bola de boneca
+      var ew = g3Ball((fem ? .0162 : .0166) * u, g3Mat("#f8f2e8", .22), ex, ey, ez, head,
+        1.38, fem ? .8 : .76, .38);
       ew.castShadow = false; eyeMeshes.push(ew);
-      var ei = g3Ball((fem ? .0154 : .0158) * u, eyeMat, ex, ey + .0008 * u, ez + .0052 * u, head, .88, 1.28, .42);
+      var ei = g3Ball((fem ? .0128 : .0132) * u, eyeMat, ex, ey + .0012 * u, ez + .0048 * u, head, .95, 1.12, .42);
       ei.castShadow = false; eyeMeshes.push(ei);
       if (det) // luz quente na metade de baixo da iris
-        g3Ball(.0078 * u, g3Mat(shade(o.eyeColor || "#3a2415", 64), .3),
-          ex, ey - .0058 * u, ez + .008 * u, head, .82, .66, .38).castShadow = false;
-      g3Ball(.0076 * u, g3Mat("#120c08", .16), ex, ey + .0012 * u, ez + .0106 * u, head, .88, 1.18, .42)
+        g3Ball(.0058 * u, g3Mat(shade(o.eyeColor || "#3a2415", 64), .3),
+          ex, ey - .0042 * u, ez + .0076 * u, head, .85, .62, .38).castShadow = false;
+      g3Ball(.0054 * u, g3Mat("#120c08", .16), ex, ey + .0014 * u, ez + .0094 * u, head, .9, 1.1, .42)
         .castShadow = false;
-      g3Ball(.0024 * u, g3Mat("#ffffff", .08), ex - sd * .0036 * u, ey + .0072 * u,
-        ez + .0122 * u, head).castShadow = false; // brilho vivo do olho da referencia
+      g3Ball(.0019 * u, g3Mat("#ffffff", .08), ex - sd * .003 * u, ey + .0056 * u,
+        ez + .011 * u, head).castShadow = false; // brilho vivo do olho da referencia
+      // palpebra superior de pele, so um fio sobre o topo da iris
+      g3Ball((fem ? .0168 : .0172) * u, skin, ex, ey + .0135 * u, ez + .0016 * u, head,
+        1.32, .42, .38).castShadow = false;
       if (det)
         g3Ball(.0012 * u, g3Mat("#ffffff", .08), ex + sd * .004 * u, ey - .0056 * u,
           ez + .0104 * u, head).castShadow = false;
@@ -38825,16 +38954,16 @@ three/build/three.module.js:
       var lashPts = [], foldPts = [], lowPts = [];
       for (var li3 = 0; li3 <= 8; li3++) {
         var lt = li3 / 8 - .5, out = lt * sd; // -0.5 canto interno, +0.5 externo
-        lashPts.push([ex + lt * .052 * u,
-                      ey + (.0146 - Math.pow(Math.abs(lt) * 2, 2) * .0052 +
-                            Math.max(0, out) * .005) * u,
+        lashPts.push([ex + lt * .047 * u,
+                      ey + (.0122 - Math.pow(Math.abs(lt) * 2, 2) * .0046 +
+                            Math.max(0, out) * .0042) * u,
                       ez + (.0075 - Math.abs(lt) * .007) * u]);
-        foldPts.push([ex + lt * .043 * u,
-                      ey + (.0205 - Math.pow(Math.abs(lt) * 2, 2) * .0044 +
+        foldPts.push([ex + lt * .04 * u,
+                      ey + (.0178 - Math.pow(Math.abs(lt) * 2, 2) * .004 +
                             Math.max(0, out) * .0032) * u,
                       ez + (.004 - Math.abs(lt) * .006) * u]);
-        lowPts.push([ex + lt * .038 * u,
-                     ey - (.0124 - Math.pow(Math.abs(lt) * 2, 2) * .0034) * u,
+        lowPts.push([ex + lt * .035 * u,
+                     ey - (.0106 - Math.pow(Math.abs(lt) * 2, 2) * .003) * u,
                      ez + (.006 - Math.abs(lt) * .005) * u]);
       }
       g3Tube(lashPts, .0026 * u, .0026 * u, g3Mat("#241610", .62), head,
@@ -38865,12 +38994,12 @@ three/build/three.module.js:
       var browPts = [];
       for (var bi2 = 0; bi2 <= 8; bi2++) {
         var bt = bi2 / 8;
-        browPts.push([(sd * (.013 + bt * .052)) * u,
-                      ((fem ? .132 : .13) + Math.sin(bt * Math.PI * .82) *
-                         (fem ? .005 : .004) - bt * bt * .004) * u,
+        browPts.push([(sd * (.012 + bt * .05)) * u,
+                      ((fem ? .13 : .127) + Math.sin(bt * Math.PI * .7) *
+                         (fem ? .0045 : .0028) - bt * bt * .0035) * u,
                       ((fem ? .088 : .091) - bt * bt * .02) * u]);
       }
-      g3Tube(browPts, (fem ? .0038 : .0044) * u, (fem ? .0015 : .0017) * u,
+      g3Tube(browPts, (fem ? .004 : .005) * u, (fem ? .0016 : .002) * u,
         hairDark, head, { rad: 6, tub: 16, flatY: .78,
           radius: function (t) { return (fem ? .0038 : .0044) * u *
             (0.45 + Math.sin(Math.min(1, t * 1.2) * Math.PI * .66) * .68) *
@@ -38893,10 +39022,14 @@ three/build/three.module.js:
        nascem da superficie, asinha discreta e sombra curta embaixo.
        Visivel de frente e de lado, sem peca saliente. */
     var noseZ = fem ? .082 : .0885;
-    g3Tube([[0, .092 * u, (noseZ - .007) * u], [0, .072 * u, (noseZ - .001) * u],
-            [0, .058 * u, (noseZ + .0012) * u]], .0034 * u, .0042 * u, skin, head,
-           { rad: 7, tub: 10, flatX: .72 }); // dorso rente a pele (1.0.41)
-    g3Ball(.0042 * u, skin, 0, .054 * u, (noseZ + .0004) * u, head, 1.05, .78, .46); // ponta
+    g3Tube([[0, .096 * u, (noseZ - .008) * u], [0, .074 * u, (noseZ - .001) * u],
+            [0, .059 * u, (noseZ + .0022) * u]], .0042 * u, .0052 * u, skin, head,
+           { rad: 7, tub: 10, flatX: .7 }); // dorso do nariz das folhas
+    g3Ball(.0052 * u, skin, 0, .055 * u, (noseZ + .0012) * u, head, 1.08, .8, .5); // ponta
+    [-1, 1].forEach(function (sd) { // asinhas do nariz
+      g3Ball(.0044 * u, skin, sd * .0072 * u, .049 * u, (noseZ - .001) * u, head,
+        .9, .72, .55).castShadow = false;
+    });
     [-1, 1].forEach(function (sd) {
       g3Ball(.0018 * u, g3Mat("#7a4c38", .85), sd * .0048 * u, .0458 * u,
         (noseZ + .0005) * u, head, 1, .58, .4).castShadow = false; // narina
@@ -38911,16 +39044,16 @@ three/build/three.module.js:
     var lipLite = g3Mat(o.face === "maquiagem" ? "#cf5a70" : fem ? "#bc7260" : "#9a6650", .42);
     var mouthY = .0215, mouthZ = fem ? .0825 : .0885;
     [-1, 1].forEach(function (sd) { // labio superior: dois lobos do arco
-      g3Ball(.0072 * u, lipMat, sd * .0066 * u, (mouthY + .0026) * u,
-        (mouthZ - .0022) * u, head, 1.22, .4, .28).castShadow = false;
+      g3Ball(.0084 * u, lipMat, sd * .0078 * u, (mouthY + .0028) * u,
+        (mouthZ - .0022) * u, head, 1.3, .44, .3).castShadow = false;
     });
-    g3Ball(.0092 * u, lipLite, 0, (mouthY - .003) * u, (mouthZ - .0016) * u, head,
-      1.34, .44, .3).castShadow = false; // labio inferior macio, sem bolinha (1.0.42)
-    g3Tube([[-(fem ? .017 : .018) * u, (mouthY + .0018) * u, (mouthZ - .0024) * u],
-            [-(fem ? .0084 : .0088) * u, (mouthY - .0004) * u, (mouthZ + .0022) * u],
-            [0, (mouthY - .0008) * u, (mouthZ + .0028) * u],
-            [(fem ? .0084 : .0088) * u, (mouthY - .0004) * u, (mouthZ + .0022) * u],
-            [(fem ? .017 : .018) * u, (mouthY + .0018) * u, (mouthZ - .0024) * u]],
+    g3Ball(.0106 * u, lipLite, 0, (mouthY - .0034) * u, (mouthZ - .0014) * u, head,
+      1.42, .48, .32).castShadow = false; // labio inferior cheio das folhas
+    g3Tube([[-(fem ? .02 : .021) * u, (mouthY + .002) * u, (mouthZ - .0026) * u],
+            [-(fem ? .0098 : .0102) * u, (mouthY - .0004) * u, (mouthZ + .0024) * u],
+            [0, (mouthY - .0009) * u, (mouthZ + .003) * u],
+            [(fem ? .0098 : .0102) * u, (mouthY - .0004) * u, (mouthZ + .0024) * u],
+            [(fem ? .02 : .021) * u, (mouthY + .002) * u, (mouthZ - .0026) * u]],
            .0012 * u, .0012 * u, g3Mat("#6e4238", .8), head,
            { rad: 5, tub: 16, flatY: .55,
              radius: function (t) { return .0012 * u *
@@ -39083,17 +39216,17 @@ three/build/three.module.js:
               var hash = ((fr * 53 + layer * 31) % 9) / 8;
               var fx2 = frT * (fem ? .15 : .156) + (layer - 1) * .007;
               var sweep = (fem ? .03 : .055) * (.3 + layer * .35);
-              var tipY = (fem ? .148 : .14) + hash * .04 -
-                Math.abs(frT) * .008 + (2 - layer) * .014 -
-                frT * (fem ? .034 : .052);
+              var tipY = (fem ? .156 : .148) + hash * .048 -
+                Math.abs(frT) * .01 + (2 - layer) * .014 -
+                frT * (fem ? .03 : .05);
               hairLock([fx2 * .62, .272 - Math.abs(frT) * .03 + (2 - layer) * .008,
                         .056 - (2 - layer) * .009],
                        [fx2 * .92 + sweep * .45, .232 - Math.abs(frT) * .012,
                         .102 - (2 - layer) * .008],
                        [fx2 + sweep, tipY, .106 - Math.abs(frT) * .018 - (2 - layer) * .007],
-                       (fem ? .058 : .062) - layer * .003,
+                       (fem ? .066 : .074) - layer * .003,
                        (fr + layer) % 2 ? hairDark : hairMat,
-                       [frT * .5, .3, 1], head, .0095);
+                       [frT * .5, .3, 1], head, .013);
             }
           });
           [-1, 1].forEach(function (sd) {
@@ -39102,14 +39235,14 @@ three/build/three.module.js:
                alturas diferentes ate a mandibula/pescoco. */
             for (var sl = 0; sl < (lite ? 3 : 5); sl++) { // 1.0.56 lateral larga e curta, sem fio de vassoura
               var wave = ((sl * 37) % 5 - 2) * .0035;
-              var tipY2 = fem ? (style === "rabo" || style === "coque" ? .038 - (sl % 3) * .012 : -.01 - (sl % 3) * .016) : .088 + (sl % 3) * .016 - sl * .003; // 1.0.56 Lyra: lateral curta, rabo atras
+              var tipY2 = fem ? (style === "rabo" || style === "coque" ? .072 - (sl % 3) * .012 : .01 - (sl % 3) * .016) : .112 + (sl % 3) * .014 - sl * .003; // lateral curta das folhas
               hairLock([sd * (.062 + sl * .009), .256 - sl * .01, .056 - sl * .03],
                        [sd * .122, .188 - sl * .009, .05 - sl * .031],
                        [sd * (.112 + wave), tipY2, .044 - sl * .032],
-                       .046, sl % 2 ? hairDark : hairMat, [sd, .18, .3], head, .007);
+                       .056, sl % 2 ? hairDark : hairMat, [sd, .18, .3], head, .0095);
             }
-            hairLock([sd * .072, .246, .072], [sd * .122, .164, .068],
-              [sd * .112, fem ? -.01 : .048, .054], .032,
+            hairLock([sd * .072, .246, .072], [sd * .122, .17, .068],
+              [sd * .112, fem ? .04 : .09, .054], .034,
               hairMat, [sd, .15, .55], head, .006); // mecha da tempora
             if (!fem) hairLock([sd * .09, .15, .044], [sd * .096, .1, .046],
               [sd * .092, .055, .043], .018, hairMat, [sd, 0, .4], head, .005); // costeletas
@@ -39130,16 +39263,23 @@ three/build/three.module.js:
             var sT = sp / (topN - 1) - .5, sx0 = sT * .128;
             var lift = ((sp * 29) % 5) * .004;
             hairLock([sx0 * .56, .252, .058],
-                     [sx0 * 1.04, (fem ? .3 : .312) + lift - Math.abs(sT) * .026, -.004],
-                     [sx0 * 1.4, (fem ? .262 : .272) - Math.abs(sT) * .034, -.112],
-                     .05, sp % 2 ? hairDark : hairMat, [sT * .7, 1, -.1], head, .007);
+                     [sx0 * 1.04, (fem ? .312 : .332) + lift - Math.abs(sT) * .026, -.004],
+                     [sx0 * 1.42, (fem ? .27 : .284) - Math.abs(sT) * .034, -.114],
+                     .06, sp % 2 ? hairDark : hairMat, [sT * .7, 1, -.1], head, .0095);
+          }
+          if (!fem && style === "curto") for (var spk = 0; spk < 5; spk++) {
+            var skT = spk / 4 - .5;
+            hairLock([skT * .07, .27, .03 - Math.abs(skT) * .03],
+                     [skT * .11, .365 - Math.abs(skT) * .05, -.03],
+                     [skT * .15, .31 - Math.abs(skT) * .04, -.115],
+                     .052, spk % 2 ? hairDark : hairMat, [skT * .6, 1, -.15], head, .009);
           }
           for (var sp2 = 0; sp2 < (lite ? 0 : 6); sp2++) {
             var sT2 = sp2 / 7 - .5, sx2 = sT2 * .104;
             hairLock([sx2 * .48, .26, .064],
-                     [sx2 * 1.0, (fem ? .306 : .318) - Math.abs(sT2) * .024 + ((sp2 * 17) % 3) * .003, .004],
-                     [sx2 * 1.36, (fem ? .27 : .28) - Math.abs(sT2) * .03, -.11],
-                     .046, sp2 % 2 ? hairMat : hairDark, [sT2 * .7, 1, -.06], head, .0066);
+                     [sx2 * 1.0, (fem ? .318 : .338) - Math.abs(sT2) * .024 + ((sp2 * 17) % 3) * .003, .004],
+                     [sx2 * 1.38, (fem ? .278 : .292) - Math.abs(sT2) * .03, -.112],
+                     .054, sp2 % 2 ? hairMat : hairDark, [sT2 * .7, 1, -.06], head, .009);
           }
           for (var cb = 0; cb < (lite ? 5 : 9); cb++) {
             var cT = cb / ((lite ? 5 : 9) - 1) - .5, cx2 = cT * .126;
@@ -39204,18 +39344,18 @@ three/build/three.module.js:
           });
         } else if (style === "rabo") {
           hairSway = new THREE.Group();
-          hairSway.position.set(0, .23 * u, -.075 * u); head.add(hairSway);
-          for (var pw = 0; pw < (lite ? 4 : 6); pw++) {
-            var pT = pw / ((lite ? 4 : 6) - 1) - .5, px2 = pT * .07;
-            hairLock([px2 * .35, .012, -.008],
-                     [px2 + .01, -.27, -.078],
-                     [px2 * .55, -.52 - ((pw * 31) % 3) * .03, -.04],
-                     .052, pw % 2 ? hairDark : hairMat, [pT * .6, .1, -1], hairSway); // 1.0.56 rabo cheio da Lyra
+          hairSway.position.set(0, .255 * u, -.07 * u); head.add(hairSway);
+          for (var pw = 0; pw < (lite ? 4 : 7); pw++) {
+            var pT = pw / ((lite ? 4 : 7) - 1) - .5, px2 = pT * .082;
+            hairLock([px2 * .35, .02, -.008],
+                     [px2 + .014, -.2, -.13],
+                     [px2 * .55, -.46 - ((pw * 31) % 3) * .03, -.1],
+                     .062, pw % 2 ? hairDark : hairMat, [pT * .6, .1, -1], hairSway, .009); // rabo alto e cheio da Lyra
           }
           g3Ball(.03 * u, accentMat, 0, -.005 * u, -.005 * u, hairSway);
           if (det) [-1, 1].forEach(function (sd) { // fios soltos no rosto
-            hairLock([sd * .07, .17, .045], [sd * .088, .05, .04],
-              [sd * .082, -.09, .028], .016, hairDark, [sd * .5, 0, .8], head, .0035);
+            hairLock([sd * .07, .17, .045], [sd * .088, .08, .04],
+              [sd * .084, .0, .03], .018, hairDark, [sd * .5, 0, .8], head, .0035);
           });
         } else if (style === "coque") {
           g3Sculpt(P([[.222,.036,.038,0,-.053],[.264,.049,.051,0,-.056],[.306,.034,.036,0,-.054]]),
@@ -39223,7 +39363,7 @@ three/build/three.module.js:
               disp: function (th, y) { return Math.sin(th * 13 + y * 22) * .0026 * u; } });
           if (det) [-1, 1].forEach(function (sd) {
             hairLock([sd * .068, .16, .05], [sd * .086, .04, .042],
-              [sd * .08, -.07, .03], .016, hairDark, [sd * .5, 0, .8], head, .0035);
+              [sd * .082, .01, .032], .018, hairDark, [sd * .5, 0, .8], head, .0035);
           });
         } else if (style === "moicano") {
           for (var mi = 0; mi < 7; mi++)
@@ -39447,22 +39587,35 @@ three/build/three.module.js:
       g3Ball(.02 * u, accentMat, 0, .148 * u, .096 * u, head, 1, 1.25, .55)
         .castShadow = false;
     }
-    if (o.goggles) {
+    if (o.goggles) { /* oculos de explorador das folhas: empurrados
+       para a testa, as duas lentes inteiras sobre a linha do
+       cabelo, ponte no meio e tira de couro em volta da cabeca */
+      var gogFrame = g3Mat("#8a6a3e", .38, .7);
       [-1, 1].forEach(function (sd) {
         var gpts = [];
-        for (var gi2 = 0; gi2 <= 18; gi2++) {
-          var ga = gi2 / 18 * Math.PI * 2;
-          gpts.push([sd * .041 * u + Math.cos(ga) * .031 * u,
-                     .198 * u + Math.sin(ga) * .031 * u, .1 * u]); // 1.0.56 oculos das folhas na testa, sobre a franja
+        for (var gi2 = 0; gi2 <= 20; gi2++) {
+          var ga = gi2 / 20 * Math.PI * 2;
+          gpts.push([sd * .04 * u + Math.cos(ga) * .03 * u,
+                     .218 * u + Math.sin(ga) * .03 * u,
+                     (.104 - Math.abs(Math.cos(ga)) * .006) * u]);
         }
-        g3Tube(gpts, .011 * u, .011 * u, g3Mat("#b98d4f", .32, .85), head,
-          { tub: 36, rad: 7 });
-        g3Ball(.026 * u, g3Mat("#7ab8d8", .14, .25), sd * .041 * u, .212 * u, .096 * u,
-          head, 1, 1, .42);
+        g3Tube(gpts, .0095 * u, .0095 * u, gogFrame, head, { tub: 40, rad: 7 });
+        g3Ball(.0255 * u, g3Mat("#6fb6cf", .12, .3), sd * .04 * u, .218 * u,
+          .1 * u, head, 1, 1, .4);
+        g3Ball(.008 * u, g3Mat("#dff4ff", .1), sd * .032 * u, .23 * u,
+          .112 * u, head, 1, 1, .4).castShadow = false; // brilho da lente
+        g3Tube([[sd * .068 * u, .218 * u, .098 * u],
+                [sd * .104 * u, .21 * u, .04 * u],
+                [sd * .108 * u, .202 * u, -.045 * u],
+                [sd * .07 * u, .198 * u, -.1 * u]],
+               .011 * u, .011 * u, scoutStrap, head, { rad: 6, flatY: .55 });
       });
-      g3Tube([[-.098 * u, .192 * u, .026 * u], [0, .2 * u, .08 * u],
-              [.098 * u, .192 * u, .026 * u]], .012 * u, .012 * u, leather, head,
-             { rad: 6, flatY: .6 });
+      g3Tube([[-.012 * u, .224 * u, .108 * u], [0, .228 * u, .112 * u],
+              [.012 * u, .224 * u, .108 * u]], .007 * u, .007 * u, gogFrame, head,
+             { rad: 6 }); // ponte
+      g3Tube([[-.07 * u, .198 * u, -.1 * u], [0, .194 * u, -.122 * u],
+              [.07 * u, .198 * u, -.1 * u]], .011 * u, .011 * u, scoutStrap, head,
+             { rad: 6, flatY: .55 }); // tira atras da cabeca
     }
     if (o.antlers) [-1, 1].forEach(function (sd) {
       var antMat = g3Mat("#c9b896", .82, 0, { tex: "leather", bump: .02 });
@@ -39710,7 +39863,11 @@ three/build/three.module.js:
     o.detail = !light; o.clsId = clsId;
     o.contactShadow = true; // sombra de contato do herói (assenta no chão)
     o.armBulk = gender === "feminino" ? 1.0 : 1.08; // 1.0.56 braco com volume de manga/placa das folhas
-    o.scout = true; // 1.0.53 kit das folhas de referencia: mochila/alcas, joelheira, bolsa na coxa, luvas, camadas
+    o.scout = true; // 1.0.57 modelo das folhas Aero/Lyra em toda classe
+    o.scoutTint = skinVis ? skinVis.cloth
+      : { guerreiro: "#2f828c", mago: "#2f828c", arqueiro: "#3d7a68",
+          ladino: "#2c4f57", necromante: "#274b52", invocador: "#2e6f8e",
+          sucateiro: "#2f828c" }[clsId] || "#2f828c";
     o.weaponScale = 1.0;
     o.pauldron = o.pauldron || null;
     var heroCloth = { guerreiro: "#6e4630", mago: "#3a3460", arqueiro: "#4d5c38",
@@ -39898,7 +40055,8 @@ three/build/three.module.js:
     if (n.role === "mercadora") { o.scarf = true; o.accent = "#c96a8a"; }
     if (n.role === "curandeira") { o.herbBasket = true; o.sash = true; o.accent = "#a8c48a"; }
     if (n.role === "aldeao" && n.dress) o.scarf = true;
-    if (!o.armor && !o.robe && !o.dress) o.scout = true; // 1.0.56 aldeao no mesmo modelo das folhas
+    if (!o.armor && !o.robe && !o.dress) o.scout = true; // aldeao no modelo das folhas
+    o.scoutTint = n.cloth || "#2f828c";
     if (n.role === "mercadora" || n.role === "curandeira") o.scout = true;
     return g3Humanoid(o);
   }
@@ -41761,13 +41919,13 @@ three/build/three.module.js:
     var idlePose = model.userData._idlePose || (model.userData._idlePose = {});
     Object.assign(idlePose, {
       rShX: -swing * .82 * amp + (swing * .5 - .07 + breath * .018) * (1 - amp),
-      rShZ: .085 + Math.abs(Math.sin(phase)) * .04 * amp + breath * .012 * (1 - amp),
+      rShZ: .155 + Math.abs(Math.sin(phase)) * .04 * amp + breath * .012 * (1 - amp),
       rElX: -.34 - .14 * amp - Math.max(0, -Math.sin(phase - .45)) * .42 * amp -
         Math.sin(phase - 1.15) * .07 * amp,
       rHaX: -Math.sin(phase - .7) * .34 * amp + breath * .05 * (1 - amp),
       rHaZ: Math.sin(phase - .7) * .1 * amp,
       lShX: swing * .82 * amp + (-swing * .5 - .07 - breath * .018) * (1 - amp),
-      lShZ: -.085 - Math.abs(Math.cos(phase)) * .04 * amp - breath * .012 * (1 - amp),
+      lShZ: -.155 - Math.abs(Math.cos(phase)) * .04 * amp - breath * .012 * (1 - amp),
       lElX: -.34 - .14 * amp - Math.max(0, Math.sin(phase - .45)) * .42 * amp +
         Math.sin(phase - 1.15) * .07 * amp,
       lElZ: 0,
@@ -44316,6 +44474,32 @@ three/build/three.module.js:
               armor: { id: "armor_plate", rarity: "divino", ench: { type: "velocidade" } },
               boots: { id: "boots_iron", rarity: "epico", ench: { type: "velocidade" } } });
             cam.position.set(0, 1.42, 6.4); cam.lookAt(0, 1.0, 0);
+          } else if (kind === "scoutm" || kind === "scoutf") {
+            // modelo das folhas sem equipado: frente, lado e costas
+            var sg = kind === "scoutf" ? "feminino" : "masculino";
+            [-1.25, 0, 1.25].forEach(function (x, i) {
+              var m = g3Humanoid({ gender: sg, scout: true, goggles: true,
+                detail: true, contactShadow: true,
+                hairStyle: sg === "feminino" ? "rabo" : "curto",
+                hair: "#6b4a2a", skin: "#eeb287", eyeColor: "#4a2e18",
+                cloth: "#2f828c", clothDark: "#1f5a63", accent: "#c8a24e",
+                bulk: sg === "feminino" ? .99 : 1.03,
+                armBulk: sg === "feminino" ? 1.0 : 1.08,
+                height: sg === "feminino" ? 1.72 : 1.8 });
+              m.position.x = x; m.rotation.y = [0, -Math.PI / 2, Math.PI][i];
+              sc.add(m);
+              g3AnimateHumanoid(m, {}, { moving: false, phase: 0, baseY: 0, seed: 2 });
+              if (m.userData.parts && m.userData.parts.eyes)
+                m.userData.parts.eyes.forEach(function (em) {
+                  if (em.userData._sy0) em.scale.y = em.userData._sy0;
+                });
+              m.position.x = x; m.rotation.y = [0, -Math.PI / 2, Math.PI][i];
+            });
+            cam.position.set(0, 1.36, 5.0); cam.lookAt(0, 1.0, 0);
+          } else if (kind === "scoutrosto") {
+            hero("sucateiro", "masculino", -.44, .12);
+            hero("sucateiro", "feminino", .44, -.12);
+            cam.position.set(0, 1.7, 1.62); cam.lookAt(0, 1.63, 0);
           } else if (kind === "classes") {
             ["guerreiro","mago","arqueiro","ladino","necromante","invocador","sucateiro"]
               .forEach(function (c, i) { hero(c, i % 2 ? "feminino" : "masculino", (i - 3) * 1.05, 0); });
